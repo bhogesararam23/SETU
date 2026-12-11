@@ -4,23 +4,23 @@
   "source": "traffic_combustion",
   "lever": "signal_retiming",
   "owner": "traffic_police_its_operator",
-  "dispatched_at": "2026-09-30 20:00:00",
+  "dispatched_at": "2026-09-22 19:00:00",
   "recheck_at": null,
-  "trigger_value": 36.64791567838628,
-  "trigger_sigma": 3.6523964023838267,
+  "trigger_value": 36.7437634342373,
+  "trigger_sigma": 3.437992046244613,
   "threshold": 15.0,
   "evidence": {
     "posterior": {
       "construction": 0.0,
-      "open_burning": 0.0,
+      "open_burning": 0.0003,
       "road_dust": 0.0,
       "secondary": 0.0,
-      "traffic_combustion": 1.0,
-      "mixed": 0.0,
+      "traffic_combustion": 0.9988,
+      "mixed": 0.0009,
       "regional_background": 0.0
     },
-    "coarse_ratio": 0.33,
-    "wind_from_deg": 233.0,
+    "coarse_ratio": 0.11,
+    "wind_from_deg": 172.0,
     "lever_effect_pct": 21.0,
     "lever_half_life_min": null,
     "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
@@ -28,6 +28,6 @@
     "provenance": "digital-twin"
   },
   "requires_signoff": true,
-  "priority": 0.3031,
-  "rank": 31
+  "priority": 0.304,
+  "rank": 29
 }

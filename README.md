@@ -102,15 +102,15 @@ over 1,772 hours of real Rajkot background:| | Raw sensor | Calibrated |
   3.5 pitches (mean 1.8 km, out to 2.5 km), Pearson r between distance and error
   **+0.248**. Transfer is not co-location in disguise, and that is the number
   which would have shown it if it were.
-- **Attribution** — 0.600 accuracy on 15,451 node-hours against 0.200 chance;
-  0.838 above a 0.60 posterior, on 66.8% of hours. The model declines to name a
-  source on 53.4% of hours rather than guessing, and 84.3% of the hours the twin
+- **Attribution** — 0.597 accuracy on 15,451 node-hours against 0.200 chance;
+  0.837 above a 0.60 posterior, on 66.7% of hours. The model declines to name a
+  source on 53.3% of hours rather than guessing, and 84.3% of the hours the twin
   labelled background or mixed stay unnamed — the reject class is what keeps the
   other numbers from being confabulation. Coefficient signs are scored against
   every published direction the grid can test, and 15 of 25 agree; the 10 that
   do not are in the report rather than tuned away.
-- **Forecast** — 1 h RMSE 1.44 vs persistence 2.15 over 69,680 node-hours.
-- **Response** — over the full 40-node grid: 8,047 dispatches, 62,833 suppressed,
+- **Forecast** — pooled skill against persistence is −0.028 / −0.092 / −0.016 at 1/3/6 h. The model loses to persistence across the full evaluation window; only the nearest walk-forward fold is positive. See `results/VALIDATION.md` for the decay curve and under-nominal forecast interval coverage.
+- **Response** — over the full 40-node grid: 8,060 dispatches, 62,820 suppressed,
   every one carrying a logged gate reason. That is 2.7 dispatches per zone per
   day, and the suppression ledger's gate-by-gate costs are in the report rather
   than smoothed over. The figure used to read 739/3,299, which was wrong: a
@@ -136,6 +136,7 @@ export PYTHONPATH=src    # or pip install -e .
 pytest                       # full offline test suite
 python -m setu check         # fast end-to-end run, headline numbers to stdout
 python -m setu run           # full run, writes results/VALIDATION.md + .json
+python -m setu verify        # replay the committed run and compare every quoted number
 python -m setu serve         # operator console on http://127.0.0.1:8090
 python -m setu probe-upstream  # which data sources are reachable from here
 python -m setu bom           # lever table, gates, and the do-not-build list
@@ -158,6 +159,13 @@ is a real finding about a clean season, and it is reported as such.
 `data/fixtures/upstream/` is a committed snapshot of the real Open-Meteo
 responses used by the reproducible validation run. It allows the full pipeline
 to be re-run without credentials or network access.
+
+`python -m setu verify` runs the same replay and then *checks* it: the fresh
+payload is compared field by field with `results/validation.json` - input
+fingerprint, window, counts and gate totals exactly, measured quantities within
+a stated tolerance - and exits non-zero if a quoted number moved. That is the
+job the CI replay runs, so "the results reproduce" is enforced rather than
+remembered.
 
 ## The operator console
 

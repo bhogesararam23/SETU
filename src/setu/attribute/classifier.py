@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import log_loss
+from threadpoolctl import threadpool_limits
 
 from ..config import Signature
 from ..errors import ConfigError
@@ -212,13 +213,22 @@ class SourceClassifier:
         # scikit-learn removed `multi_class` in 1.9 - multinomial is now the
         # only behaviour for lbfgs with more than two classes. Fall back for
         # older installs so a clone works either way.
-        common = dict(C=self.c_param, max_iter=2000, class_weight="balanced",
-                      random_state=self.random_state)
+        # A loose optimizer stop can leave runner-dependent coefficient drift
+        # large enough to flip source labels at the response posterior floor.
+        # Tight convergence makes the fitted convex objective materially less
+        # sensitive to floating-point differences between CI hosts.
+        common = dict(C=self.c_param, max_iter=10000, tol=1e-10,
+                      class_weight="balanced", random_state=self.random_state)
         try:
             self._model = LogisticRegression(**common)
         except TypeError:  # pragma: no cover - depends on installed version
             self._model = LogisticRegression(multi_class="multinomial", **common)
-        self._model.fit((X - self._mu) / self._sd, y)
+        # BLAS/OpenMP reductions can vary at the last bits with the runner's
+        # thread schedule. Those tiny posterior changes cross hard response
+        # gates and move integer dispatch counts. Keep this scientific decision
+        # boundary single-threaded so an identical input yields identical labels.
+        with threadpool_limits(limits=1):
+            self._model.fit((X - self._mu) / self._sd, y)
         return self
 
     def _align(self, features: pd.DataFrame, labels: pd.Series
@@ -235,7 +245,9 @@ class SourceClassifier:
             raise ConfigError("call fit() first")
         X = features.loc[:, list(ATTR_FEATURES)].astype(float).to_numpy()
         Z = (np.nan_to_num(X, nan=0.0) - self._mu) / self._sd
-        p = self._model.predict_proba(Z)
+        # Match the deterministic execution policy used during fitting.
+        with threadpool_limits(limits=1):
+            p = self._model.predict_proba(Z)
         # sklearn sorts the label set it fitted, and reject labels interleave
         # with the sources alphabetically - so everything below indexes by
         # name, never by position.

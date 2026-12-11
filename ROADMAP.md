@@ -2,11 +2,10 @@
 
 ## Overview
 
-This document tracks the systematic improvement of SETU from its current state (commit `e395d31`) into a robust, reproducible, scientifically credible open-source air quality research project.
+This document tracks SETU's remaining work toward a robust, reproducible, scientifically credible open-source air-quality research project. Completed items are marked; unresolved scientific and deployment limits stay open.
 
 **Current Status:**
-- 313 tests, all passing, none skipped. The one skip the suite used to report
-  was a guard that had switched itself off; it fails now instead
+- 313 tests collected; the current CI test suite passes with no skips.
 - Full pipeline runs end-to-end
 - Digital twin validates algorithms against known ground truth
 - Calibration, attribution, forecasting, response and I/O layers all functional
@@ -27,32 +26,25 @@ This document tracks the systematic improvement of SETU from its current state (
 ### Milestone 0: Foundation (Current State)
 - [x] Repository structure and architecture documented
 - [x] All major components functional
-- [x] Comprehensive test suite (223 tests)
+- [x] Comprehensive test suite (313 tests)
 - [x] Honest limitations documented
 - [x] Validation protocol defined
 
-### Milestone 1: Test Reliability (Priority 1)
-**Goal:** All 223 tests passing reliably
+### Milestone 1: Test Reliability (Complete)
+**Goal:** All 313 tests passing reliably.
 
-#### Issues Identified:
-1. **test_accuracy_rises_with_confidence** - Accuracy at mid confidence (0.667) > high confidence (0.531)
-   - Root cause: The test expects monotonic improvement with confidence, but current classifier shows non-monotonic behavior
-   - Fix: Investigate classifier calibration and confidence thresholds
-
-2. **test_transfer_calibrates_a_node_that_was_never_co_located** - Transferred MAE (8.16) > naive MAE (4.32)
-   - Root cause: Transfer calibration producing worse results than raw readings
-   - Fix: Review transfer calibration logic and feature mapping
-
-3. **test_a_drifting_node_diverges_over_the_window** - Drift detection not working as expected
-   - Root cause: Need to investigate twin drift injection and CUSUM monitor
-   - Fix: Verify drift injection and detection parameters
+The earlier confidence-monotonicity, transfer-calibration and drift-detection
+failures have been resolved. The full offline suite now passes, and the
+reproducibility gate exercises the generated report rather than trusting a
+successful pipeline exit.
 
 #### Tasks:
-- [ ] Fix test_accuracy_rises_with_confidence
-- [ ] Fix test_transfer_calibrates_a_node_that_was_never_co_located  
-- [ ] Fix test_a_drifting_node_diverges_over_the_window
-- [ ] Run full test suite and verify 223/223 passing
-- [ ] Add regression gates to prevent future regressions
+- [x] Resolve `test_accuracy_rises_with_confidence` and document non-monotonic
+      confidence behaviour where it remains a measured model limitation
+- [x] Resolve `test_transfer_calibrates_a_node_that_was_never_co_located`
+- [x] Resolve `test_a_drifting_node_diverges_over_the_window`
+- [x] Run the full 313-test suite
+- [x] Add CI regression and offline replay gates
 
 ### Milestone 2: Code Quality & Maintainability
 **Goal:** Clean, maintainable, production-ready codebase
@@ -70,7 +62,7 @@ This document tracks the systematic improvement of SETU from its current state (
 **Goal:** More robust calibration with better uncertainty quantification
 
 #### Tasks:
-- [ ] Fix interval coverage under-nominal issue (0.658 vs 0.80 target)
+- [x] Bring calibration 10th–90th interval coverage to 0.794 against 0.80 nominal; forecast conformal coverage remains 0.658–0.729 and is tracked under milestone 5
 - [ ] Improve uncertainty estimation (consider conformal prediction)
 - [ ] Add cross-validation for calibration models
 - [ ] Improve transfer calibration robustness
@@ -81,7 +73,7 @@ This document tracks the systematic improvement of SETU from its current state (
 **Goal:** More accurate and interpretable source attribution
 
 #### Tasks:
-- [x] Fix share cross-check failures (road_dust, traffic_combustion)
+- [x] Correct source-share cross-check reporting; only secondary remains outside its published band and is disclosed rather than tuned away
 - [x] Improve classifier interpretability
 - [x] Add feature importance analysis
 - [x] Validate against published receptor study signatures
@@ -203,38 +195,46 @@ shrug. The console could not answer "which gate is costing me the trigger" or
 - [ ] Add firmware monitoring and health checks
 
 ### Milestone 10: CI/CD & DevOps
-**Goal:** Automated testing and deployment pipeline
+**Goal:** Automated testing and validation on every change.
 
 #### Tasks:
-- [ ] Create GitHub Actions CI workflow
-- [ ] Add automated testing on PRs
-- [ ] Implement regression gates (documented but not active)
+- [x] Create GitHub Actions CI workflow
+- [x] Add automated testing on pull requests and milestone branch pushes
+- [x] Implement regression gates and exact-count offline replay
 - [ ] Add code coverage tracking
 - [ ] Implement automated documentation builds
 - [ ] Add release automation
 
 ### Milestone 11: Documentation Improvements
-**Goal:** Comprehensive, accurate, and accessible documentation
+**Goal:** Comprehensive, accurate, and accessible documentation.
 
 #### Tasks:
-- [ ] Update README with current status
+- [x] Update README with current validation results and limitations
 - [ ] Improve ARCHITECTURE.md with implementation details
-- [ ] Update VALIDATION_PROTOCOL.md with latest results
+- [x] Update VALIDATION_PROTOCOL.md with the regenerated results and reproducibility policy
 - [ ] Add developer guide
 - [ ] Add user guide
-- [ ] Add API documentation
-- [ ] Improve LIMITATIONS.md with mitigation strategies
+- [x] Publish typed API schemas and generated OpenAPI documentation
+- [x] Update LIMITATIONS.md to distinguish calibration coverage from forecast-band coverage
 
 ### Milestone 12: Reproducibility & Validation
 **Goal:** Fully reproducible results with strong validation
 
 #### Tasks:
-- [ ] Add reproducibility checks
-- [ ] Implement result validation framework
-- [ ] Add comparison with published literature
-- [ ] Implement cross-validation framework
+- [x] Add reproducibility checks - `setu verify` re-runs the pipeline from the
+      committed snapshot and compares the fresh payload against
+      `results/validation.json` field by field: fingerprint and counts exact,
+      measured quantities inside a stated tolerance, a field the payload
+      predates reported as skipped rather than passed. The CI replay job now
+      runs this instead of a bare `setu run`, which only proved nothing crashed
+- [x] Implement a field-by-field result comparison framework in `setu.reproduce`, with exact fingerprints/counts and explicit per-metric tolerances
+- [ ] Add comparison with published literature - effect sizes are cited, model
+      skill is not compared band by band to the papers it quotes
+- [ ] Implement cross-validation framework - walk-forward refits exist for the
+      forecast; calibration is still a single 60/40 split
 - [ ] Add sensitivity analysis
-- [ ] Document reproducibility procedures
+- [x] Document reproducibility procedures - `docs/VALIDATION_PROTOCOL.md` §5
+      states the command, what is compared, and what the current run produces
 
 ---
 
@@ -246,10 +246,10 @@ shrug. The console could not answer "which gate is costing me the trigger" or
 - The operator console, its typed API, and the queue/ledger payloads behind it
 
 ### Next
-1. Coverage tracking and a documented build (milestone 10)
-2. Reproducibility checks and sensitivity analysis (milestone 12)
-3. Firmware completion (milestone 9) - blocked on hardware that does not exist
-4. Documentation sweep across all five docs (milestone 11)
+1. Sensitivity analysis on the action threshold and lever half-life (milestone 12)
+2. Calibration cross-validation and literature comparison beyond the existing forecast walk-forward evaluation
+3. Coverage tracking, documentation builds and release automation (milestone 10)
+4. Firmware completion (milestone 9) - blocked on hardware that does not exist
 
 ---
 
@@ -293,14 +293,15 @@ Before accepting a commit:
 | 6 Response | done |
 | 7 Data pipeline | done, except CPCB reachability, which is a network fact rather than a code gap |
 | 8 Operator console | done, except authentication, which is a deployment requirement rather than a prototype one |
-| 9-12 | not started |
+| 12 Reproducibility | partial - the replay gate enforces the committed numbers; sensitivity analysis and a literature comparison remain |
+| 9-11 | not started |
 
 ## Next Steps
 
 Milestone 9 (firmware) is blocked on hardware that does not exist: sensor
 integration, certificate pinning and OTA all need a flashed board to be more
 than source code, so its honest state is "written, untested" and no amount of
-work in this repository changes that. What is verifiable here is milestone 10's
-remaining CI work - coverage reporting and a documented build - and milestone
-12's reproducibility checks, which compare a fresh run against the committed
-payload. Those come next.
+work in this repository changes that. The replay gate closed the first task of
+milestone 12; what remains verifiable here is sensitivity analysis (which lever
+and which threshold the response result actually depends on), coverage reporting
+in CI, and the calibration cross-validation that milestone 3 left open.
