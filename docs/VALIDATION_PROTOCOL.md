@@ -129,6 +129,16 @@ window makes the split boundary itself look like a step change.
 **Fixed seeds.** `random_state=20261010` on every estimator. A run that cannot
 be reproduced is a run that cannot be audited.
 
+**Deterministic classifier convergence.** The source classifier uses the
+multinomial logistic objective with `max_iter=10000` and `tol=1e-10`, and both
+fit and posterior evaluation are constrained to one numerical thread with
+`threadpoolctl`. CI fixes Python hash iteration and numerical thread counts.
+This is deliberately stricter than scikit-learn's default stopping tolerance:
+the previous early stop left small host-dependent coefficient differences that
+crossed the 0.45 actionability boundary. The full validation package is
+regenerated from the committed offline snapshot whenever this convergence rule
+changes; the replay gate still compares counts exactly.
+
 **Refusal is a return value.** `ResponseEngine.update()` returns an `Action` or a
 `Suppressed`, never `None`. Suppressions are counted by reason and the counts
 must sum to the total — CI asserts this.
