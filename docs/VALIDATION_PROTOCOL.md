@@ -50,7 +50,7 @@ it, the baseline it is scored against, and the pass rule agreed before running.
 | **Claim** | The interval attached to each reading is honest enough to gate a dispatch on. |
 | **Test** | Two extra quantile regressions at the 10th and 90th percentile; count the share of held-out truths inside the band. Nominal coverage 0.80. |
 | **Pass rule** | Coverage within ~0.05 of nominal. |
-| **Result** | **0.658** — under-nominal, so this claim is currently **failed and reported**, not tuned. σ is derived from the 10–90 range via Z = 2.5631 and inherits the same shortfall. |
+| **Result** | **0.794** — within 0.006 of nominal 0.80 on the synthetic held-out window. σ is derived from the 10–90 range via Z = 2.5631. This does not establish real-world sensor coverage. |
 | **Consequence** | The uncertainty gate still refuses to dispatch when the band straddles the action level, but it refuses ~14% less often than it should. `docs/LIMITATIONS.md` §6. |
 
 ### Calibration transfer
@@ -72,7 +72,7 @@ it, the baseline it is scored against, and the pass rule agreed before running.
 | **Test** | 5-class posterior over 22,720 node-hours, scored against the twin's injected-mode argmax. Chance level 0.200. |
 | **Baselines** | Chance (0.200); prior-only (the published share vector); a fixed coarse/ultrafine threshold rule, which is what the current literature actually does. |
 | **Pass rule** | Accuracy materially above chance **and** coefficient signs matching the published size signatures. Both are required: above-chance accuracy with anti-physics signs would be a shortcut, not a classifier. |
-| **Result** | 0.600 accuracy against 0.20 chance; 0.838 above a 0.60 posterior on 66.8% of hours; log loss 1.7935; signs match (coarse count ratio +1.257 on dust, −0.803 on burning). |
+| **Result** | 0.597 accuracy against 0.20 chance; 0.837 above a 0.60 posterior on 66.7% of hours; log loss 1.8110; signs match (coarse count ratio +1.271 on dust, −0.974 on burning). |
 | **Honest caveat** | The labels come from the generator (§7). This is a proof that the features carry source information, not that they identify real-world sources. |
 
 ### Forecast
@@ -95,7 +95,7 @@ it, the baseline it is scored against, and the pass rule agreed before running.
 | **Test** | Both arms get the same passes per day. Roster spaces them from a 05:00 shift start; trigger places them on hours the grid actually breaches. Coverage compared per lever using its measured half-life. |
 | **Baselines** | The roster, at equal cost. Scored on genuinely episodic breach hours (construction, open burning) **and** on the continuous road-dust case. |
 | **Pass rule** | Positive gain on short-lived levers, ~zero on a 20-hour suppressant. A positive gain on the suppressant would mean the comparison is rigged. |
-| **Result** | +0.12 and +0.18 on the 62-min and 150-min levers, **0.00** on the ~20 h suppressant, **+0.00** on chronic road dust. The suppressant saturates - it needs 1 pass of the 2 it is given, so that row is a saturated lever and not a draw. Over the full grid: 8,047 dispatches and 62,833 suppressions, each carrying the gate from the ordered chain that refused it (source 25,717, hysteresis 26,586, dwell 5,502, persistence 3,029, uncertainty 1,999) and, where a clock will clear it, the time it could next pass. |
+| **Result** | +0.12 and +0.18 on the 62-min and 150-min levers, **0.00** on the ~20 h suppressant, **+0.00** on chronic road dust. The suppressant saturates - it needs 1 pass of the 2 it is given, so that row is a saturated lever and not a draw. Over the full grid: 8,060 dispatches and 62,820 suppressions, each carrying the gate from the ordered chain that refused it (source 25,735, hysteresis 26,586, dwell 5,486, persistence 3,020, uncertainty 1,993) and, where a clock will clear it, the time it could next pass. |
 | **Effect measurement** | `measure_effect` refuses to score an intervention without native-cadence data, and takes an untreated-node control so a sea breeze that clears the grid is not scored as a successful sweep. Hourly input is unscorable and the test asserts that. On the twin, 40 sampled dispatches return `insufficient_data` 40 times, which is the correct null: the twin simulates no intervention, and a positive effect here would mean the framework was reading weather. |
 
 ### Drift
@@ -223,8 +223,8 @@ decimal without anything being wrong. A field the committed payload predates is
 reported as skipped rather than silently passed.
 
 The current committed output reproduces on all 12 comparable checks: 1,772
-hours, 40 nodes, MAE 10.41 → 3.21, attribution 0.600, 8,047 dispatches and
-62,833 suppressions. The counts reported here moved twice during development and
+hours, 40 nodes, MAE 10.41 → 3.21, attribution 0.597, 8,060 dispatches and
+62,820 suppressions. The counts reported here moved twice during development and
 both moves were real: a `len(rows) > 4000` guard meant to bound the *displayed*
 sample was sitting inside the engine loop, so the run scored roughly three nodes
 and reported them as forty; and the sample spread that replaced it changed what
@@ -257,7 +257,7 @@ Reported because they are the part a reviewer trusts most.
    published receptor ranges. Cause is known: the twin's injection rates were
    never tuned to a published apportionment. Until they are, source *shares* are
    not a validated quantity — only the *ranking* and the coefficient signs are.
-2. **Interval coverage 0.658 vs 0.80 nominal.**
+2. **Forecast interval coverage remains 0.658–0.729 against 0.80 nominal.**
 3. **Season transfer fails**: 40/40 drift alarms; a four-month-old calibration
    does not survive a monsoon-to-post-monsoon change.
 4. **Equal-cost gain is 0.00** for long-lived levers and for chronic road dust —
