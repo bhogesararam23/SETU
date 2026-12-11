@@ -15,6 +15,7 @@ starlette>=0.37
 numpy>=1.26
 pandas>=2.0,<3
 scikit-learn>=1.4
+threadpoolctl>=3.5,<4
 
 # Dev / verification only. The pipeline itself does not import pytest.
 pytest>=8.0
