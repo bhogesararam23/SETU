@@ -253,10 +253,10 @@ see we would notice.
 
 Reported because they are the part a reviewer trusts most.
 
-1. **Share cross-check fails** for `road_dust` and `traffic_combustion` against
-   published receptor ranges. Cause is known: the twin's injection rates were
-   never tuned to a published apportionment. Until they are, source *shares* are
-   not a validated quantity — only the *ranking* and the coefficient signs are.
+1. **Share cross-check fails** for `secondary` against published receptor
+   ranges. Cause is known: the twin's injection rates were never tuned to a
+   published apportionment. Until they are, source *shares* are not a validated
+   quantity — only the *ranking* and the coefficient signs are.
 2. **Forecast interval coverage remains 0.658–0.729 against 0.80 nominal.**
 3. **Season transfer fails**: 40/40 drift alarms; a four-month-old calibration
    does not survive a monsoon-to-post-monsoon change.
