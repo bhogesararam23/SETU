@@ -109,7 +109,7 @@ over 1,772 hours of real Rajkot background:| | Raw sensor | Calibrated |
   other numbers from being confabulation. Coefficient signs are scored against
   every published direction the grid can test, and 15 of 25 agree; the 10 that
   do not are in the report rather than tuned away.
-- **Forecast** — 1 h RMSE 1.44 vs persistence 2.15 over 69,680 node-hours.
+- **Forecast** — pooled skill against persistence is −0.028 / −0.092 / −0.016 at 1/3/6 h. The model loses to persistence across the full evaluation window; only the nearest walk-forward fold is positive. See `results/VALIDATION.md` for the decay curve and under-nominal forecast interval coverage.
 - **Response** — over the full 40-node grid: 8,047 dispatches, 62,833 suppressed,
   every one carrying a logged gate reason. That is 2.7 dispatches per zone per
   day, and the suppression ledger's gate-by-gate costs are in the report rather
