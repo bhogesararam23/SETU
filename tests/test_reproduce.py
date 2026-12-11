@@ -190,7 +190,7 @@ def test_verify_exits_non_zero_and_says_which_number_moved(tmp_path, monkeypatch
 
     path = tmp_path / "validation.json"
     path.write_text(json.dumps(base_payload()), encoding="utf-8")
-    monkeypatch.setattr(cli, "run_pipeline", lambda *a, **k: fake_result(8046))
+    monkeypatch.setattr(cli, "run_pipeline", lambda *a, **k: fake_result(8059))
 
     rc = cli._cmd_verify(SimpleNamespace(
         site="rajkot", days=92, nodes=None, threshold=None,
