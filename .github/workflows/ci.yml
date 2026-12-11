@@ -120,3 +120,24 @@ jobs:
           # fails on a moved count, a moved digest, or a metric outside its
           # stated tolerance. The action level is read from the payload.
           python -m setu verify --days 92
+
+      # Preserve the freshly generated report even when verify fails, so a
+      # changed model can be reviewed and its baseline regenerated from output.
+      - name: Regenerate validation snapshot for review
+        if: always()
+        env:
+          PYTHONPATH: src
+          SETU_CACHE_DIR: data/fixtures/upstream
+          SETU_OFFLINE: 1
+        run: python -m setu run --days 92 --threshold 15
+
+      - name: Upload regenerated validation snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: setu-validation-${{ github.run_id }}
+          path: |
+            results/validation.json
+            results/validation.md
+            results/evidence/*.json
+          if-no-files-found: error
