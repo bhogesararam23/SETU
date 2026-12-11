@@ -266,7 +266,7 @@ Reported because they are the part a reviewer trusts most.
    `readBme()` and `readWind()` are documented stubs; `client.setInsecure()` is
    an unresolved TODO.
 6. **Evaluated against our own generator** for attribution — see §2.
-7. **The engine dispatches 2.7 times per zone per day.** 8,047 dispatches over 40 zones and 74 days. The dwell gate is the only thing limiting re-dosing, and a ward sanitation supervisor receiving three work orders a day for the same stretch of road is a plausible failure mode that this prototype cannot test without a real roster. At 15 µg/m³ the trigger is being asked to act on a level most of the window exceeds, which is why milestone 5's finding matters: without a forecast that beats persistence, the queue is reacting to now.
+7. **The engine dispatches 2.7 times per zone per day.** 8,060 dispatches over 40 zones and 74 days. The dwell gate is the only thing limiting re-dosing, and a ward sanitation supervisor receiving three work orders a day for the same stretch of road is a plausible failure mode that this prototype cannot test without a real roster. At 15 µg/m³ the trigger is being asked to act on a level most of the window exceeds, which is why milestone 5's finding matters: without a forecast that beats persistence, the queue is reacting to now.
 8. **`instrumented_nodes: 40` is an engineering choice, not a permit.** A 320 m
    lattice over 4 km² is what the BOM and the deployment story support; no
    municipal permission has been sought.
