@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import log_loss
+from threadpoolctl import threadpool_limits
 
 from ..config import Signature
 from ..errors import ConfigError
@@ -218,7 +219,12 @@ class SourceClassifier:
             self._model = LogisticRegression(**common)
         except TypeError:  # pragma: no cover - depends on installed version
             self._model = LogisticRegression(multi_class="multinomial", **common)
-        self._model.fit((X - self._mu) / self._sd, y)
+        # BLAS/OpenMP reductions can vary at the last bits with the runner's
+        # thread schedule. Those tiny posterior changes cross hard response
+        # gates and move integer dispatch counts. Keep this scientific decision
+        # boundary single-threaded so an identical input yields identical labels.
+        with threadpool_limits(limits=1):
+            self._model.fit((X - self._mu) / self._sd, y)
         return self
 
     def _align(self, features: pd.DataFrame, labels: pd.Series
@@ -235,7 +241,9 @@ class SourceClassifier:
             raise ConfigError("call fit() first")
         X = features.loc[:, list(ATTR_FEATURES)].astype(float).to_numpy()
         Z = (np.nan_to_num(X, nan=0.0) - self._mu) / self._sd
-        p = self._model.predict_proba(Z)
+        # Match the deterministic execution policy used during fitting.
+        with threadpool_limits(limits=1):
+            p = self._model.predict_proba(Z)
         # sklearn sorts the label set it fitted, and reject labels interleave
         # with the sources alphabetically - so everything below indexes by
         # name, never by position.
