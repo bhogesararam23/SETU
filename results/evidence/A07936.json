@@ -4,23 +4,23 @@
   "source": "road_dust",
   "lever": "vacuum_sweeping",
   "owner": "ward_sanitation_supervisor",
-  "dispatched_at": "2026-08-26 17:00:00",
-  "recheck_at": "2026-08-26 18:52:30",
-  "trigger_value": 41.34483807028406,
-  "trigger_sigma": 3.9203046679228564,
+  "dispatched_at": "2026-08-25 17:00:00",
+  "recheck_at": "2026-08-25 18:52:30",
+  "trigger_value": 41.29707745275048,
+  "trigger_sigma": 3.9203331418079697,
   "threshold": 15.0,
   "evidence": {
     "posterior": {
       "construction": 0.0,
       "open_burning": 0.0,
-      "road_dust": 0.8163,
+      "road_dust": 0.9017,
       "secondary": 0.0,
       "traffic_combustion": 0.0,
       "mixed": 0.0,
-      "regional_background": 0.1837
+      "regional_background": 0.0983
     },
-    "coarse_ratio": 0.667,
-    "wind_from_deg": 285.0,
+    "coarse_ratio": 0.682,
+    "wind_from_deg": 273.0,
     "lever_effect_pct": 24.0,
     "lever_half_life_min": 150.0,
     "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
@@ -28,6 +28,6 @@
     "provenance": "digital-twin"
   },
   "requires_signoff": true,
-  "priority": 0.3441,
-  "rank": 7
+  "priority": 0.3794,
+  "rank": 2
 }

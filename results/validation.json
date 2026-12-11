@@ -56,7 +56,7 @@
         "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=22.3039&longitude=70.7962&hourly=pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,ozone,sulphur_dioxide,dust,aerosol_optical_depth&past_days=92&forecast_days=0&timezone=Asia/Kolkata&wind_speed_unit=ms",
         "fetched_at_iso": "2026-10-10T21:41:02Z",
         "from_cache": true,
-        "age_seconds": 1650748.3,
+        "age_seconds": 5312124.4,
         "stale": true
       },
       {
@@ -64,7 +64,7 @@
         "url": "https://api.open-meteo.com/v1/forecast?latitude=22.3039&longitude=70.7962&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,surface_pressure,boundary_layer_height&past_days=92&forecast_days=0&timezone=Asia/Kolkata&wind_speed_unit=ms",
         "fetched_at_iso": "2026-10-10T21:41:04Z",
         "from_cache": true,
-        "age_seconds": 1650747.1,
+        "age_seconds": 5312123.2,
         "stale": true
       }
     ],
@@ -102,8 +102,8 @@
       "directory": "data/fixtures/upstream",
       "entries": 8,
       "bytes": 668133,
-      "oldest_age_hours": 458.9,
-      "newest_age_hours": 457.8,
+      "oldest_age_hours": 1476.0,
+      "newest_age_hours": 1474.9,
       "offline_only": true
     },
     "sources": {
@@ -2459,16 +2459,16 @@
       "traffic_combustion"
     ],
     "scorable_hours": 15451,
-    "accuracy": 0.5997,
+    "accuracy": 0.5974,
     "chance": 0.2,
-    "accuracy_above_060": 0.8381,
-    "share_of_hours_above_060": 0.6675,
-    "log_loss": 1.7935,
-    "abstained": 0.5337,
+    "accuracy_above_060": 0.8369,
+    "share_of_hours_above_060": 0.6674,
+    "log_loss": 1.811,
+    "abstained": 0.5334,
     "background_rejection": {
       "hours": 12909,
-      "declined": 0.8432,
-      "misnamed": 0.1568
+      "declined": 0.8431,
+      "misnamed": 0.1569
     },
     "classes_fitted": [
       "construction",
@@ -2479,50 +2479,50 @@
     ],
     "classes_excluded_for_no_training_data": [],
     "sign_check": {
-      "coarse_count_ratio_on_dust": 1.257,
-      "coarse_count_ratio_on_burning": -0.803,
-      "rh_on_secondary": 5.791
+      "coarse_count_ratio_on_dust": 1.271,
+      "coarse_count_ratio_on_burning": -0.974,
+      "rh_on_secondary": 5.733
     },
     "feature_importance": [
       {
         "feature": "rh_frac",
-        "importance_mean": 0.1942,
+        "importance_mean": 0.1939,
         "importance_std": 0.0013
       },
       {
         "feature": "no2_excess",
-        "importance_mean": 0.1284,
-        "importance_std": 0.0023
+        "importance_mean": 0.1274,
+        "importance_std": 0.0021
       },
       {
         "feature": "co_excess",
-        "importance_mean": 0.0604,
-        "importance_std": 0.0011
+        "importance_mean": 0.0595,
+        "importance_std": 0.001
       },
       {
         "feature": "log_coarse_count_ratio",
-        "importance_mean": 0.051,
+        "importance_mean": 0.0503,
         "importance_std": 0.0012
       },
       {
         "feature": "coarse_ratio",
-        "importance_mean": 0.035,
-        "importance_std": 0.0013
-      },
-      {
-        "feature": "hour_cos",
-        "importance_mean": 0.023,
-        "importance_std": 0.0016
+        "importance_mean": 0.0348,
+        "importance_std": 0.0012
       },
       {
         "feature": "hour_sin",
-        "importance_mean": 0.0219,
-        "importance_std": 0.0008
+        "importance_mean": 0.0208,
+        "importance_std": 0.0007
+      },
+      {
+        "feature": "hour_cos",
+        "importance_mean": 0.0196,
+        "importance_std": 0.0017
       },
       {
         "feature": "o3_excess",
-        "importance_mean": 0.0009,
-        "importance_std": 0.0008
+        "importance_mean": 0.0007,
+        "importance_std": 0.0007
       },
       {
         "feature": "upwind_coarse_ratio",
@@ -2531,102 +2531,102 @@
       },
       {
         "feature": "so2_excess",
-        "importance_mean": -0.0016,
+        "importance_mean": -0.0026,
         "importance_std": 0.0007
       },
       {
         "feature": "coarse_ugm3",
-        "importance_mean": -0.0056,
+        "importance_mean": -0.0062,
         "importance_std": 0.0008
       },
       {
         "feature": "wind_speed_ms",
-        "importance_mean": -0.0071,
+        "importance_mean": -0.0074,
         "importance_std": 0.0008
       }
     ],
     "confidence_calibration": {
-      "ece": 0.1266,
+      "ece": 0.1281,
       "bins": [
         {
           "bin_lo": 0.0,
           "bin_hi": 0.1,
-          "n": 10794,
+          "n": 10797,
           "mean_confidence": 0.0148,
-          "accuracy": 0.1072,
-          "gap": 0.0924
+          "accuracy": 0.1069,
+          "gap": 0.0921
         },
         {
           "bin_lo": 0.1,
           "bin_hi": 0.2,
-          "n": 1234,
-          "mean_confidence": 0.1447,
-          "accuracy": 0.2042,
-          "gap": 0.0596
+          "n": 1240,
+          "mean_confidence": 0.1443,
+          "accuracy": 0.2105,
+          "gap": 0.0662
         },
         {
           "bin_lo": 0.2,
           "bin_hi": 0.3,
-          "n": 1186,
-          "mean_confidence": 0.2477,
-          "accuracy": 0.3592,
-          "gap": 0.1115
+          "n": 1193,
+          "mean_confidence": 0.2475,
+          "accuracy": 0.3705,
+          "gap": 0.123
         },
         {
           "bin_lo": 0.3,
           "bin_hi": 0.4,
-          "n": 982,
-          "mean_confidence": 0.3503,
-          "accuracy": 0.332,
-          "gap": 0.0183
+          "n": 990,
+          "mean_confidence": 0.3502,
+          "accuracy": 0.3101,
+          "gap": 0.0401
         },
         {
           "bin_lo": 0.4,
           "bin_hi": 0.5,
-          "n": 1195,
-          "mean_confidence": 0.4522,
-          "accuracy": 0.3774,
-          "gap": 0.0748
+          "n": 1157,
+          "mean_confidence": 0.4527,
+          "accuracy": 0.3933,
+          "gap": 0.0595
         },
         {
           "bin_lo": 0.5,
           "bin_hi": 0.6,
-          "n": 1183,
-          "mean_confidence": 0.5501,
-          "accuracy": 0.3474,
-          "gap": 0.2026
+          "n": 1211,
+          "mean_confidence": 0.549,
+          "accuracy": 0.3278,
+          "gap": 0.2212
         },
         {
           "bin_lo": 0.6,
           "bin_hi": 0.7,
-          "n": 1177,
-          "mean_confidence": 0.6486,
-          "accuracy": 0.4189,
-          "gap": 0.2298
+          "n": 1199,
+          "mean_confidence": 0.649,
+          "accuracy": 0.4204,
+          "gap": 0.2286
         },
         {
           "bin_lo": 0.7,
           "bin_hi": 0.8,
-          "n": 1205,
+          "n": 1209,
           "mean_confidence": 0.7503,
-          "accuracy": 0.4398,
-          "gap": 0.3105
+          "accuracy": 0.4458,
+          "gap": 0.3045
         },
         {
           "bin_lo": 0.8,
           "bin_hi": 0.9,
-          "n": 1447,
-          "mean_confidence": 0.8503,
-          "accuracy": 0.6406,
-          "gap": 0.2096
+          "n": 1457,
+          "mean_confidence": 0.8513,
+          "accuracy": 0.6397,
+          "gap": 0.2116
         },
         {
           "bin_lo": 0.9,
           "bin_hi": 1.0,
-          "n": 7957,
-          "mean_confidence": 0.9786,
-          "accuracy": 0.8413,
-          "gap": 0.1373
+          "n": 7907,
+          "mean_confidence": 0.9788,
+          "accuracy": 0.8417,
+          "gap": 0.1371
         }
       ]
     },
@@ -2641,7 +2641,7 @@
           "feature": "coarse_ratio",
           "direction": "up",
           "strength": 1.0,
-          "coefficient": 7.0731,
+          "coefficient": 7.1779,
           "agrees": true,
           "note": ""
         },
@@ -2651,7 +2651,7 @@
           "feature": "coarse_ratio",
           "direction": "down",
           "strength": 0.7,
-          "coefficient": -7.0731,
+          "coefficient": -7.1779,
           "agrees": true,
           "note": ""
         },
@@ -2661,7 +2661,7 @@
           "feature": "wind_speed_ms",
           "direction": "up",
           "strength": 0.55,
-          "coefficient": -1.2061,
+          "coefficient": -1.2504,
           "agrees": false,
           "note": ""
         },
@@ -2681,7 +2681,7 @@
           "feature": "no2_excess",
           "direction": "flat",
           "strength": 0.05,
-          "coefficient": -1.7207,
+          "coefficient": -1.9397,
           "agrees": null,
           "note": "sign not required"
         },
@@ -2691,7 +2691,7 @@
           "feature": "co_excess",
           "direction": "flat",
           "strength": 0.05,
-          "coefficient": 1.7075,
+          "coefficient": 0.8218,
           "agrees": null,
           "note": "sign not required"
         },
@@ -2701,7 +2701,7 @@
           "feature": "coarse_ratio",
           "direction": "up",
           "strength": 0.9,
-          "coefficient": 1.3356,
+          "coefficient": 1.3237,
           "agrees": true,
           "note": ""
         },
@@ -2711,7 +2711,7 @@
           "feature": "coarse_ratio",
           "direction": "down",
           "strength": 0.6,
-          "coefficient": -1.3356,
+          "coefficient": -1.3237,
           "agrees": true,
           "note": ""
         },
@@ -2721,7 +2721,7 @@
           "feature": "co_excess",
           "direction": "up",
           "strength": 0.95,
-          "coefficient": 5.945,
+          "coefficient": 6.0404,
           "agrees": true,
           "note": ""
         },
@@ -2731,7 +2731,7 @@
           "feature": "no2_excess",
           "direction": "up",
           "strength": 0.45,
-          "coefficient": 0.9831,
+          "coefficient": 1.0262,
           "agrees": true,
           "note": ""
         },
@@ -2741,7 +2741,7 @@
           "feature": "rh_frac",
           "direction": "up",
           "strength": 0.3,
-          "coefficient": -0.4548,
+          "coefficient": -0.1732,
           "agrees": false,
           "note": ""
         },
@@ -2751,7 +2751,7 @@
           "feature": "wind_speed_ms",
           "direction": "down",
           "strength": 0.35,
-          "coefficient": 0.0883,
+          "coefficient": 0.2004,
           "agrees": false,
           "note": ""
         },
@@ -2761,7 +2761,7 @@
           "feature": "coarse_ratio",
           "direction": "up",
           "strength": 0.95,
-          "coefficient": -0.0582,
+          "coefficient": -0.0828,
           "agrees": false,
           "note": ""
         },
@@ -2771,7 +2771,7 @@
           "feature": "coarse_ratio",
           "direction": "down",
           "strength": 0.55,
-          "coefficient": 0.0582,
+          "coefficient": 0.0828,
           "agrees": false,
           "note": ""
         },
@@ -2781,7 +2781,7 @@
           "feature": "wind_speed_ms",
           "direction": "up",
           "strength": 0.7,
-          "coefficient": 0.4423,
+          "coefficient": 0.4224,
           "agrees": true,
           "note": ""
         },
@@ -2791,7 +2791,7 @@
           "feature": "no2_excess",
           "direction": "up",
           "strength": 0.35,
-          "coefficient": -0.3068,
+          "coefficient": -0.2699,
           "agrees": false,
           "note": ""
         },
@@ -2801,7 +2801,7 @@
           "feature": "co_excess",
           "direction": "up",
           "strength": 0.1,
-          "coefficient": -2.3459,
+          "coefficient": -2.2068,
           "agrees": false,
           "note": ""
         },
@@ -2811,7 +2811,7 @@
           "feature": "rh_frac",
           "direction": "down",
           "strength": 0.25,
-          "coefficient": -0.2443,
+          "coefficient": -0.2996,
           "agrees": true,
           "note": ""
         },
@@ -2821,7 +2821,7 @@
           "feature": "coarse_ratio",
           "direction": "up",
           "strength": 0.85,
-          "coefficient": 1.5778,
+          "coefficient": 1.6077,
           "agrees": true,
           "note": ""
         },
@@ -2831,7 +2831,7 @@
           "feature": "coarse_ratio",
           "direction": "down",
           "strength": 0.75,
-          "coefficient": -1.5778,
+          "coefficient": -1.6077,
           "agrees": true,
           "note": ""
         },
@@ -2841,7 +2841,7 @@
           "feature": "rh_frac",
           "direction": "up",
           "strength": 0.9,
-          "coefficient": 5.791,
+          "coefficient": 5.7335,
           "agrees": true,
           "note": ""
         },
@@ -2851,7 +2851,7 @@
           "feature": "so2_excess",
           "direction": "up",
           "strength": 0.5,
-          "coefficient": 0.0941,
+          "coefficient": 0.1335,
           "agrees": true,
           "note": ""
         },
@@ -2861,7 +2861,7 @@
           "feature": "o3_excess",
           "direction": "up",
           "strength": 0.45,
-          "coefficient": -0.3577,
+          "coefficient": -0.2977,
           "agrees": false,
           "note": ""
         },
@@ -2881,7 +2881,7 @@
           "feature": "coarse_ratio",
           "direction": "up",
           "strength": 0.6,
-          "coefficient": 0.9158,
+          "coefficient": 0.9294,
           "agrees": true,
           "note": ""
         },
@@ -2891,7 +2891,7 @@
           "feature": "no2_excess",
           "direction": "up",
           "strength": 0.95,
-          "coefficient": 1.8024,
+          "coefficient": 1.8421,
           "agrees": true,
           "note": ""
         },
@@ -2901,7 +2901,7 @@
           "feature": "co_excess",
           "direction": "up",
           "strength": 0.7,
-          "coefficient": 2.7159,
+          "coefficient": 2.9216,
           "agrees": true,
           "note": ""
         },
@@ -2911,7 +2911,7 @@
           "feature": "wind_speed_ms",
           "direction": "down",
           "strength": 0.4,
-          "coefficient": 0.3723,
+          "coefficient": 0.3804,
           "agrees": false,
           "note": ""
         }
@@ -3146,47 +3146,47 @@
     }
   ],
   "response": {
-    "actions": 8047,
-    "suppressed": 62833,
+    "actions": 8060,
+    "suppressed": 62820,
     "suppressed_by_reason": {
-      "unknown_source": 19204,
-      "persistence": 3029,
-      "dwell": 5502,
-      "refused_by_evidence": 6513,
+      "unknown_source": 19210,
+      "persistence": 3020,
+      "dwell": 5486,
+      "refused_by_evidence": 6525,
       "not_armed": 26586,
-      "uncertainty": 1999
+      "uncertainty": 1993
     },
     "suppressed_by_gate": {
-      "source": 25717,
-      "persistence": 3029,
-      "dwell": 5502,
+      "source": 25735,
+      "persistence": 3020,
+      "dwell": 5486,
       "hysteresis": 26586,
-      "uncertainty": 1999
+      "uncertainty": 1993
     },
-    "reschedulable": 10530,
+    "reschedulable": 10499,
     "actions_by_lever": {
-      "vacuum_sweeping": 4907,
-      "signal_retiming": 1878,
-      "patrol_open_burning": 925,
-      "site_notice": 337
+      "vacuum_sweeping": 4906,
+      "signal_retiming": 1872,
+      "patrol_open_burning": 943,
+      "site_notice": 339
     },
     "actions_by_owner": {
-      "ward_sanitation_supervisor": 4907,
-      "traffic_police_its_operator": 1878,
-      "solid_waste_and_fire_branch": 925,
-      "municipal_enforcement_cell": 337
+      "ward_sanitation_supervisor": 4906,
+      "traffic_police_its_operator": 1872,
+      "solid_waste_and_fire_branch": 943,
+      "municipal_enforcement_cell": 339
     },
     "ledger": [
       {
         "gate": 1,
         "name": "source",
         "description": "source identified with enough posterior to act on",
-        "total": 25717,
+        "total": 25735,
         "retryable": 0,
         "reasons": [
           {
             "reason": "unknown_source",
-            "count": 19204,
+            "count": 19210,
             "last_at": null,
             "last_retry_at": null,
             "retryable": false,
@@ -3194,7 +3194,7 @@
           },
           {
             "reason": "refused_by_evidence",
-            "count": 6513,
+            "count": 6525,
             "last_at": null,
             "last_retry_at": null,
             "retryable": false,
@@ -3206,12 +3206,12 @@
         "gate": 2,
         "name": "persistence",
         "description": "the breach survives the persistence window",
-        "total": 3029,
-        "retryable": 3029,
+        "total": 3020,
+        "retryable": 3020,
         "reasons": [
           {
             "reason": "persistence",
-            "count": 3029,
+            "count": 3020,
             "last_at": "2026-10-10 23:00:00",
             "last_retry_at": "2026-10-11 00:00:00",
             "retryable": true,
@@ -3223,12 +3223,12 @@
         "gate": 3,
         "name": "uncertainty",
         "description": "the calibrated interval excludes the threshold",
-        "total": 1999,
-        "retryable": 1999,
+        "total": 1993,
+        "retryable": 1993,
         "reasons": [
           {
             "reason": "uncertainty",
-            "count": 1999,
+            "count": 1993,
             "last_at": "2026-10-10 22:00:00",
             "last_retry_at": "2026-10-10 23:00:00",
             "retryable": true,
@@ -3240,12 +3240,12 @@
         "gate": 4,
         "name": "dwell",
         "description": "the lever's re-dose interval has elapsed",
-        "total": 5502,
-        "retryable": 5502,
+        "total": 5486,
+        "retryable": 5486,
         "reasons": [
           {
             "reason": "dwell",
-            "count": 5502,
+            "count": 5486,
             "last_at": "2026-10-10 23:00:00",
             "last_retry_at": "2026-10-10 23:30:00",
             "retryable": true,
@@ -3276,18 +3276,18 @@
     "zones_tracked": 40,
     "signoff_required": true,
     "schedule": {
-      "hours_with_demand": 756,
+      "hours_with_demand": 754,
       "peak_hour_demand": 40,
-      "peak_hour": "2026-08-25 19:00:00",
-      "mean_per_active_hour": 10.64,
-      "dispatches_sharing_an_hour": 7291
+      "peak_hour": "2026-09-19 19:00:00",
+      "mean_per_active_hour": 10.69,
+      "dispatches_sharing_an_hour": 7306
     },
     "queue": {
-      "total": 8047,
+      "total": 8060,
       "capacity_modelled": false,
       "items": [
         {
-          "id": "A07923",
+          "id": "A07935",
           "node": "rajkot-01",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -3299,9 +3299,9 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0011,
+              "construction": 0.001,
               "open_burning": 0.0,
-              "road_dust": 0.9565,
+              "road_dust": 0.9566,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
@@ -3320,7 +3320,7 @@
           "rank": 1
         },
         {
-          "id": "A07924",
+          "id": "A07936",
           "node": "rajkot-01",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -3334,11 +3334,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9019,
+              "road_dust": 0.9017,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0981
+              "regional_background": 0.0983
             },
             "coarse_ratio": 0.682,
             "wind_from_deg": 273.0,
@@ -3349,11 +3349,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3795,
+          "priority": 0.3794,
           "rank": 2
         },
         {
-          "id": "A07729",
+          "id": "A07740",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3367,10 +3367,10 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.0084,
+              "road_dust": 0.0086,
               "secondary": 0.0,
-              "traffic_combustion": 0.9861,
-              "mixed": 0.0045,
+              "traffic_combustion": 0.9857,
+              "mixed": 0.0047,
               "regional_background": 0.0009
             },
             "coarse_ratio": 0.615,
@@ -3382,11 +3382,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3507,
+          "priority": 0.3505,
           "rank": 3
         },
         {
-          "id": "A07720",
+          "id": "A07731",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3399,12 +3399,12 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0001,
-              "road_dust": 0.021,
+              "open_burning": 0.0,
+              "road_dust": 0.022,
               "secondary": 0.0001,
-              "traffic_combustion": 0.9451,
-              "mixed": 0.0225,
-              "regional_background": 0.0112
+              "traffic_combustion": 0.9422,
+              "mixed": 0.024,
+              "regional_background": 0.0117
             },
             "coarse_ratio": 0.604,
             "wind_from_deg": 286.0,
@@ -3415,11 +3415,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3499,
+          "priority": 0.3488,
           "rank": 4
         },
         {
-          "id": "A07915",
+          "id": "A07927",
           "node": "rajkot-01",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -3433,11 +3433,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8313,
+              "road_dust": 0.8306,
               "secondary": 0.0,
               "traffic_combustion": 0.0001,
               "mixed": 0.0,
-              "regional_background": 0.1687
+              "regional_background": 0.1693
             },
             "coarse_ratio": 0.659,
             "wind_from_deg": 272.0,
@@ -3448,11 +3448,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3469,
+          "priority": 0.3466,
           "rank": 5
         },
         {
-          "id": "A07916",
+          "id": "A07928",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3465,11 +3465,11 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0001,
+              "open_burning": 0.0,
               "road_dust": 0.0074,
               "secondary": 0.0003,
-              "traffic_combustion": 0.9526,
-              "mixed": 0.0393,
+              "traffic_combustion": 0.9523,
+              "mixed": 0.0396,
               "regional_background": 0.0003
             },
             "coarse_ratio": 0.527,
@@ -3481,11 +3481,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3458,
+          "priority": 0.3457,
           "rank": 6
         },
         {
-          "id": "A07936",
+          "id": "A07948",
           "node": "rajkot-01",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -3499,11 +3499,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8163,
+              "road_dust": 0.8164,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1837
+              "regional_background": 0.1835
             },
             "coarse_ratio": 0.667,
             "wind_from_deg": 285.0,
@@ -3518,7 +3518,7 @@
           "rank": 7
         },
         {
-          "id": "A07985",
+          "id": "A07997",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3551,7 +3551,7 @@
           "rank": 8
         },
         {
-          "id": "A07721",
+          "id": "A07732",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3567,8 +3567,8 @@
               "open_burning": 0.0,
               "road_dust": 0.0001,
               "secondary": 0.0004,
-              "traffic_combustion": 0.9378,
-              "mixed": 0.0617,
+              "traffic_combustion": 0.9375,
+              "mixed": 0.0619,
               "regional_background": 0.0
             },
             "coarse_ratio": 0.561,
@@ -3580,11 +3580,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3335,
+          "priority": 0.3334,
           "rank": 9
         },
         {
-          "id": "A07727",
+          "id": "A07738",
           "node": "rajkot-00",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -3598,11 +3598,11 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.9294,
+              "road_dust": 0.9298,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0705
+              "regional_background": 0.0701
             },
             "coarse_ratio": 0.734,
             "wind_from_deg": 258.0,
@@ -3613,11 +3613,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3304,
+          "priority": 0.3306,
           "rank": 10
         },
         {
-          "id": "A08020",
+          "id": "A08033",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3650,7 +3650,7 @@
           "rank": 11
         },
         {
-          "id": "A07917",
+          "id": "A07929",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3666,8 +3666,8 @@
               "open_burning": 0.0,
               "road_dust": 0.0014,
               "secondary": 0.0008,
-              "traffic_combustion": 0.8962,
-              "mixed": 0.1016,
+              "traffic_combustion": 0.8957,
+              "mixed": 0.102,
               "regional_background": 0.0001
             },
             "coarse_ratio": 0.503,
@@ -3679,11 +3679,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3148,
+          "priority": 0.3146,
           "rank": 12
         },
         {
-          "id": "A07989",
+          "id": "A08002",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3716,7 +3716,7 @@
           "rank": 13
         },
         {
-          "id": "A07741",
+          "id": "A07752",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3730,11 +3730,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.0846,
+              "road_dust": 0.0852,
               "secondary": 0.0,
-              "traffic_combustion": 0.8755,
-              "mixed": 0.0281,
-              "regional_background": 0.0118
+              "traffic_combustion": 0.8741,
+              "mixed": 0.029,
+              "regional_background": 0.0117
             },
             "coarse_ratio": 0.609,
             "wind_from_deg": 273.0,
@@ -3745,11 +3745,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3113,
+          "priority": 0.3108,
           "rank": 14
         },
         {
-          "id": "A08035",
+          "id": "A08048",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3782,7 +3782,7 @@
           "rank": 15
         },
         {
-          "id": "A07990",
+          "id": "A08003",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3815,7 +3815,7 @@
           "rank": 16
         },
         {
-          "id": "A08037",
+          "id": "A08050",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3848,7 +3848,7 @@
           "rank": 17
         },
         {
-          "id": "A07986",
+          "id": "A07998",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3861,10 +3861,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.002,
+              "open_burning": 0.0015,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.998,
+              "traffic_combustion": 0.9985,
               "mixed": 0.0,
               "regional_background": 0.0
             },
@@ -3877,11 +3877,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3075,
+          "priority": 0.3077,
           "rank": 18
         },
         {
-          "id": "A07825",
+          "id": "A07837",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3914,7 +3914,7 @@
           "rank": 19
         },
         {
-          "id": "A07815",
+          "id": "A07827",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3947,7 +3947,7 @@
           "rank": 20
         },
         {
-          "id": "A07823",
+          "id": "A07835",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -3980,7 +3980,7 @@
           "rank": 21
         },
         {
-          "id": "A07826",
+          "id": "A07838",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4013,7 +4013,7 @@
           "rank": 22
         },
         {
-          "id": "A07827",
+          "id": "A07839",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4046,7 +4046,40 @@
           "rank": 23
         },
         {
-          "id": "A07816",
+          "id": "A07818",
+          "node": "rajkot-00",
+          "source": "traffic_combustion",
+          "lever": "signal_retiming",
+          "owner": "traffic_police_its_operator",
+          "dispatched_at": "2026-09-29 21:00:00",
+          "recheck_at": null,
+          "trigger_value": 36.79838304485498,
+          "trigger_sigma": 3.3647180326892427,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.0,
+              "secondary": 0.0,
+              "traffic_combustion": 1.0,
+              "mixed": 0.0,
+              "regional_background": 0.0
+            },
+            "coarse_ratio": 0.333,
+            "wind_from_deg": 330.0,
+            "lever_effect_pct": 21.0,
+            "lever_half_life_min": null,
+            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.3052,
+          "rank": 24
+        },
+        {
+          "id": "A07828",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4076,43 +4109,10 @@
           },
           "requires_signoff": true,
           "priority": 0.3052,
-          "rank": 24
-        },
-        {
-          "id": "A07806",
-          "node": "rajkot-00",
-          "source": "traffic_combustion",
-          "lever": "signal_retiming",
-          "owner": "traffic_police_its_operator",
-          "dispatched_at": "2026-09-29 21:00:00",
-          "recheck_at": null,
-          "trigger_value": 36.79838304485498,
-          "trigger_sigma": 3.3647180326892427,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0002,
-              "road_dust": 0.0,
-              "secondary": 0.0,
-              "traffic_combustion": 0.9998,
-              "mixed": 0.0,
-              "regional_background": 0.0
-            },
-            "coarse_ratio": 0.333,
-            "wind_from_deg": 330.0,
-            "lever_effect_pct": 21.0,
-            "lever_half_life_min": null,
-            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.3051,
           "rank": 25
         },
         {
-          "id": "A07796",
+          "id": "A07807",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4125,10 +4125,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0001,
+              "open_burning": 0.0,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9999,
+              "traffic_combustion": 1.0,
               "mixed": 0.0,
               "regional_background": 0.0
             },
@@ -4145,7 +4145,7 @@
           "rank": 26
         },
         {
-          "id": "A07801",
+          "id": "A07813",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4178,7 +4178,7 @@
           "rank": 27
         },
         {
-          "id": "A07798",
+          "id": "A07809",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4191,10 +4191,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0012,
+              "open_burning": 0.001,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9988,
+              "traffic_combustion": 0.999,
               "mixed": 0.0,
               "regional_background": 0.0
             },
@@ -4211,7 +4211,7 @@
           "rank": 28
         },
         {
-          "id": "A07799",
+          "id": "A07811",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4224,11 +4224,11 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0008,
+              "open_burning": 0.0003,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9984,
-              "mixed": 0.0008,
+              "traffic_combustion": 0.9988,
+              "mixed": 0.0009,
               "regional_background": 0.0
             },
             "coarse_ratio": 0.11,
@@ -4240,11 +4240,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.3039,
+          "priority": 0.304,
           "rank": 29
         },
         {
-          "id": "A07797",
+          "id": "A07808",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4277,7 +4277,7 @@
           "rank": 30
         },
         {
-          "id": "A07811",
+          "id": "A07823",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4310,7 +4310,7 @@
           "rank": 31
         },
         {
-          "id": "A07807",
+          "id": "A07819",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4343,7 +4343,7 @@
           "rank": 32
         },
         {
-          "id": "A07800",
+          "id": "A07812",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4376,40 +4376,7 @@
           "rank": 33
         },
         {
-          "id": "A07874",
-          "node": "rajkot-01",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-09 17:00:00",
-          "recheck_at": "2026-08-09 18:52:30",
-          "trigger_value": 35.22680008630795,
-          "trigger_sigma": 2.7530022407335726,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.9285,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0,
-              "regional_background": 0.0714
-            },
-            "coarse_ratio": 0.614,
-            "wind_from_deg": 266.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.3005,
-          "rank": 34
-        },
-        {
-          "id": "A08027",
+          "id": "A08040",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4439,10 +4406,43 @@
           },
           "requires_signoff": true,
           "priority": 0.3005,
+          "rank": 34
+        },
+        {
+          "id": "A07886",
+          "node": "rajkot-01",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-09 17:00:00",
+          "recheck_at": "2026-08-09 18:52:30",
+          "trigger_value": 35.22680008630795,
+          "trigger_sigma": 2.7530022407335726,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.9284,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0,
+              "regional_background": 0.0716
+            },
+            "coarse_ratio": 0.614,
+            "wind_from_deg": 266.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.3004,
           "rank": 35
         },
         {
-          "id": "A08013",
+          "id": "A08026",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4455,10 +4455,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0001,
+              "open_burning": 0.0,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9999,
+              "traffic_combustion": 1.0,
               "mixed": 0.0,
               "regional_background": 0.0
             },
@@ -4475,7 +4475,7 @@
           "rank": 36
         },
         {
-          "id": "A07988",
+          "id": "A08001",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4488,11 +4488,11 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0009,
+              "open_burning": 0.0003,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9982,
-              "mixed": 0.0009,
+              "traffic_combustion": 0.9987,
+              "mixed": 0.001,
               "regional_background": 0.0
             },
             "coarse_ratio": 0.092,
@@ -4504,11 +4504,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2987,
+          "priority": 0.2989,
           "rank": 37
         },
         {
-          "id": "A08028",
+          "id": "A08041",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4541,7 +4541,7 @@
           "rank": 38
         },
         {
-          "id": "A08031",
+          "id": "A08044",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4574,7 +4574,7 @@
           "rank": 39
         },
         {
-          "id": "A02749",
+          "id": "A02756",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -4588,7 +4588,7 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9888,
+              "road_dust": 0.9889,
               "secondary": 0.0026,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
@@ -4607,7 +4607,7 @@
           "rank": 40
         },
         {
-          "id": "A08039",
+          "id": "A08052",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4640,7 +4640,7 @@
           "rank": 41
         },
         {
-          "id": "A08038",
+          "id": "A08051",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4673,7 +4673,7 @@
           "rank": 42
         },
         {
-          "id": "A07984",
+          "id": "A07996",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4706,7 +4706,7 @@
           "rank": 43
         },
         {
-          "id": "A08040",
+          "id": "A08053",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4722,8 +4722,8 @@
               "open_burning": 0.0014,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9969,
-              "mixed": 0.0017,
+              "traffic_combustion": 0.9966,
+              "mixed": 0.002,
               "regional_background": 0.0
             },
             "coarse_ratio": 0.364,
@@ -4735,11 +4735,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.296,
+          "priority": 0.2959,
           "rank": 44
         },
         {
-          "id": "A07684",
+          "id": "A07695",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4755,8 +4755,8 @@
               "open_burning": 0.0,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9832,
-              "mixed": 0.0168,
+              "traffic_combustion": 0.9836,
+              "mixed": 0.0164,
               "regional_background": 0.0
             },
             "coarse_ratio": 0.453,
@@ -4768,11 +4768,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2949,
+          "priority": 0.295,
           "rank": 45
         },
         {
-          "id": "A08014",
+          "id": "A08027",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4805,7 +4805,7 @@
           "rank": 46
         },
         {
-          "id": "A07822",
+          "id": "A07834",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4838,7 +4838,7 @@
           "rank": 47
         },
         {
-          "id": "A07828",
+          "id": "A07840",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4851,11 +4851,11 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0001,
+              "open_burning": 0.0002,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9997,
-              "mixed": 0.0002,
+              "traffic_combustion": 0.9996,
+              "mixed": 0.0003,
               "regional_background": 0.0
             },
             "coarse_ratio": 0.409,
@@ -4871,7 +4871,7 @@
           "rank": 48
         },
         {
-          "id": "A08034",
+          "id": "A08047",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4904,7 +4904,7 @@
           "rank": 49
         },
         {
-          "id": "A07819",
+          "id": "A07831",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -4937,7 +4937,7 @@
           "rank": 50
         },
         {
-          "id": "A03994",
+          "id": "A03998",
           "node": "rajkot-28",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -4951,11 +4951,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9722,
+              "road_dust": 0.9724,
               "secondary": 0.0032,
               "traffic_combustion": 0.0,
               "mixed": 0.0001,
-              "regional_background": 0.0245
+              "regional_background": 0.0243
             },
             "coarse_ratio": 0.645,
             "wind_from_deg": 259.0,
@@ -4970,7 +4970,7 @@
           "rank": 51
         },
         {
-          "id": "A02735",
+          "id": "A02742",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -4984,11 +4984,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9364,
+              "road_dust": 0.9363,
               "secondary": 0.0013,
               "traffic_combustion": 0.0,
-              "mixed": 0.0294,
-              "regional_background": 0.0329
+              "mixed": 0.0295,
+              "regional_background": 0.0328
             },
             "coarse_ratio": 0.601,
             "wind_from_deg": 299.0,
@@ -5003,7 +5003,7 @@
           "rank": 52
         },
         {
-          "id": "A04088",
+          "id": "A04092",
           "node": "rajkot-28",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5015,9 +5015,9 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0066,
+              "construction": 0.0063,
               "open_burning": 0.0,
-              "road_dust": 0.9875,
+              "road_dust": 0.9878,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
@@ -5032,11 +5032,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.28,
+          "priority": 0.2801,
           "rank": 53
         },
         {
-          "id": "A02796",
+          "id": "A02803",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5054,7 +5054,7 @@
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0003,
-              "regional_background": 0.0346
+              "regional_background": 0.0347
             },
             "coarse_ratio": 0.624,
             "wind_from_deg": 280.0,
@@ -5069,7 +5069,7 @@
           "rank": 54
         },
         {
-          "id": "A03982",
+          "id": "A03986",
           "node": "rajkot-28",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5086,8 +5086,8 @@
               "road_dust": 0.9785,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
-              "mixed": 0.0043,
-              "regional_background": 0.0172
+              "mixed": 0.0044,
+              "regional_background": 0.0171
             },
             "coarse_ratio": 0.655,
             "wind_from_deg": 326.0,
@@ -5102,7 +5102,40 @@
           "rank": 55
         },
         {
-          "id": "A02854",
+          "id": "A07739",
+          "node": "rajkot-00",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-25 17:00:00",
+          "recheck_at": "2026-08-25 18:52:30",
+          "trigger_value": 41.447497305232716,
+          "trigger_sigma": 3.928363099514251,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.6518,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0246,
+              "mixed": 0.0,
+              "regional_background": 0.3236
+            },
+            "coarse_ratio": 0.722,
+            "wind_from_deg": 273.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2758,
+          "rank": 56
+        },
+        {
+          "id": "A02861",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5114,9 +5147,9 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0141,
+              "construction": 0.0147,
               "open_burning": 0.0,
-              "road_dust": 0.981,
+              "road_dust": 0.9805,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
@@ -5131,11 +5164,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2759,
-          "rank": 56
+          "priority": 0.2757,
+          "rank": 57
         },
         {
-          "id": "A02869",
+          "id": "A02876",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5151,7 +5184,7 @@
               "open_burning": 0.0,
               "road_dust": 0.9921,
               "secondary": 0.0,
-              "traffic_combustion": 0.0002,
+              "traffic_combustion": 0.0001,
               "mixed": 0.0,
               "regional_background": 0.0076
             },
@@ -5165,10 +5198,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2752,
-          "rank": 57
+          "rank": 58
         },
         {
-          "id": "A04089",
+          "id": "A04093",
           "node": "rajkot-28",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5182,11 +5215,11 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.9738,
+              "road_dust": 0.974,
               "secondary": 0.0,
               "traffic_combustion": 0.0003,
               "mixed": 0.0,
-              "regional_background": 0.0257
+              "regional_background": 0.0256
             },
             "coarse_ratio": 0.733,
             "wind_from_deg": 273.0,
@@ -5198,43 +5231,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2746,
-          "rank": 58
-        },
-        {
-          "id": "A07728",
-          "node": "rajkot-00",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-25 17:00:00",
-          "recheck_at": "2026-08-25 18:52:30",
-          "trigger_value": 41.447497305232716,
-          "trigger_sigma": 3.928363099514251,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.6486,
-              "secondary": 0.0,
-              "traffic_combustion": 0.027,
-              "mixed": 0.0,
-              "regional_background": 0.3244
-            },
-            "coarse_ratio": 0.722,
-            "wind_from_deg": 273.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2744,
           "rank": 59
         },
         {
-          "id": "A04101",
+          "id": "A04105",
           "node": "rajkot-28",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5246,13 +5246,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0007,
+              "construction": 0.0006,
               "open_burning": 0.0,
-              "road_dust": 0.9702,
+              "road_dust": 0.9704,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0291
+              "regional_background": 0.0289
             },
             "coarse_ratio": 0.719,
             "wind_from_deg": 285.0,
@@ -5263,11 +5263,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2735,
+          "priority": 0.2736,
           "rank": 60
         },
         {
-          "id": "A06773",
+          "id": "A06779",
           "node": "rajkot-43",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5281,11 +5281,11 @@
             "posterior": {
               "construction": 0.0004,
               "open_burning": 0.0,
-              "road_dust": 0.9742,
+              "road_dust": 0.9744,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0254
+              "regional_background": 0.0252
             },
             "coarse_ratio": 0.745,
             "wind_from_deg": 258.0,
@@ -5296,11 +5296,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2725,
+          "priority": 0.2726,
           "rank": 61
         },
         {
-          "id": "A04079",
+          "id": "A04083",
           "node": "rajkot-28",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5318,7 +5318,7 @@
               "secondary": 0.0,
               "traffic_combustion": 0.0002,
               "mixed": 0.0,
-              "regional_background": 0.0398
+              "regional_background": 0.0397
             },
             "coarse_ratio": 0.712,
             "wind_from_deg": 272.0,
@@ -5333,7 +5333,7 @@
           "rank": 62
         },
         {
-          "id": "A07845",
+          "id": "A07857",
           "node": "rajkot-01",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5347,11 +5347,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9569,
+              "road_dust": 0.957,
               "secondary": 0.0001,
               "traffic_combustion": 0.0,
-              "mixed": 0.0045,
-              "regional_background": 0.0386
+              "mixed": 0.0046,
+              "regional_background": 0.0384
             },
             "coarse_ratio": 0.598,
             "wind_from_deg": 326.0,
@@ -5366,7 +5366,7 @@
           "rank": 63
         },
         {
-          "id": "A02855",
+          "id": "A02862",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5380,7 +5380,7 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9786,
+              "road_dust": 0.9787,
               "secondary": 0.0,
               "traffic_combustion": 0.0001,
               "mixed": 0.0,
@@ -5399,7 +5399,7 @@
           "rank": 64
         },
         {
-          "id": "A02886",
+          "id": "A02893",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5411,13 +5411,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0053,
+              "construction": 0.0049,
               "open_burning": 0.0,
-              "road_dust": 0.9869,
+              "road_dust": 0.9873,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0079
+              "regional_background": 0.0078
             },
             "coarse_ratio": 0.722,
             "wind_from_deg": 285.0,
@@ -5428,11 +5428,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2714,
+          "priority": 0.2715,
           "rank": 65
         },
         {
-          "id": "A02887",
+          "id": "A02894",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5446,11 +5446,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9473,
+              "road_dust": 0.9465,
               "secondary": 0.0001,
-              "traffic_combustion": 0.0071,
-              "mixed": 0.0184,
-              "regional_background": 0.0271
+              "traffic_combustion": 0.0074,
+              "mixed": 0.019,
+              "regional_background": 0.027
             },
             "coarse_ratio": 0.625,
             "wind_from_deg": 273.0,
@@ -5461,11 +5461,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2693,
+          "priority": 0.2691,
           "rank": 66
         },
         {
-          "id": "A06668",
+          "id": "A06674",
           "node": "rajkot-43",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5482,8 +5482,8 @@
               "road_dust": 0.9605,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
-              "mixed": 0.0096,
-              "regional_background": 0.0299
+              "mixed": 0.0099,
+              "regional_background": 0.0296
             },
             "coarse_ratio": 0.656,
             "wind_from_deg": 326.0,
@@ -5498,7 +5498,7 @@
           "rank": 67
         },
         {
-          "id": "A07812",
+          "id": "A07824",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -5511,10 +5511,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0004,
+              "open_burning": 0.0002,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9996,
+              "traffic_combustion": 0.9998,
               "mixed": 0.0,
               "regional_background": 0.0
             },
@@ -5527,11 +5527,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2685,
+          "priority": 0.2686,
           "rank": 68
         },
         {
-          "id": "A02942",
+          "id": "A02949",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5545,11 +5545,11 @@
             "posterior": {
               "construction": 0.0026,
               "open_burning": 0.0,
-              "road_dust": 0.9676,
+              "road_dust": 0.9677,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0002,
-              "regional_background": 0.0297
+              "regional_background": 0.0296
             },
             "coarse_ratio": 0.602,
             "wind_from_deg": 305.0,
@@ -5564,7 +5564,40 @@
           "rank": 69
         },
         {
-          "id": "A04499",
+          "id": "A06791",
+          "node": "rajkot-43",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-26 15:00:00",
+          "recheck_at": "2026-08-26 16:52:30",
+          "trigger_value": 32.483960893879356,
+          "trigger_sigma": 2.8524326205593056,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0051,
+              "open_burning": 0.0,
+              "road_dust": 0.9568,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0,
+              "regional_background": 0.0381
+            },
+            "coarse_ratio": 0.729,
+            "wind_from_deg": 263.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2677,
+          "rank": 70
+        },
+        {
+          "id": "A04505",
           "node": "rajkot-31",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5578,11 +5611,11 @@
             "posterior": {
               "construction": 0.001,
               "open_burning": 0.0,
-              "road_dust": 0.9768,
+              "road_dust": 0.977,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0222
+              "regional_background": 0.022
             },
             "coarse_ratio": 0.746,
             "wind_from_deg": 258.0,
@@ -5593,44 +5626,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2675,
-          "rank": 70
-        },
-        {
-          "id": "A06785",
-          "node": "rajkot-43",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-26 15:00:00",
-          "recheck_at": "2026-08-26 16:52:30",
-          "trigger_value": 32.483960893879356,
-          "trigger_sigma": 2.8524326205593056,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0054,
-              "open_burning": 0.0,
-              "road_dust": 0.9564,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0,
-              "regional_background": 0.0383
-            },
-            "coarse_ratio": 0.729,
-            "wind_from_deg": 263.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2675,
+          "priority": 0.2676,
           "rank": 71
         },
         {
-          "id": "A08021",
+          "id": "A08034",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -5643,10 +5643,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0004,
+              "open_burning": 0.0002,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9996,
+              "traffic_combustion": 0.9998,
               "mixed": 0.0,
               "regional_background": 0.0
             },
@@ -5659,11 +5659,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2675,
+          "priority": 0.2676,
           "rank": 72
         },
         {
-          "id": "A07671",
+          "id": "A07682",
           "node": "rajkot-00",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5677,11 +5677,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8474,
+              "road_dust": 0.848,
               "secondary": 0.0,
               "traffic_combustion": 0.0002,
               "mixed": 0.0002,
-              "regional_background": 0.1522
+              "regional_background": 0.1516
             },
             "coarse_ratio": 0.658,
             "wind_from_deg": 266.0,
@@ -5692,11 +5692,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2672,
+          "priority": 0.2674,
           "rank": 73
         },
         {
-          "id": "A06710",
+          "id": "A06716",
           "node": "rajkot-43",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5710,11 +5710,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9508,
+              "road_dust": 0.9509,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0001,
-              "regional_background": 0.0491
+              "regional_background": 0.0489
             },
             "coarse_ratio": 0.671,
             "wind_from_deg": 266.0,
@@ -5725,11 +5725,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2668,
+          "priority": 0.2669,
           "rank": 74
         },
         {
-          "id": "A05328",
+          "id": "A05334",
           "node": "rajkot-36",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5743,11 +5743,11 @@
             "posterior": {
               "construction": 0.0002,
               "open_burning": 0.0,
-              "road_dust": 0.9427,
+              "road_dust": 0.943,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0571
+              "regional_background": 0.0568
             },
             "coarse_ratio": 0.727,
             "wind_from_deg": 258.0,
@@ -5762,7 +5762,7 @@
           "rank": 75
         },
         {
-          "id": "A06335",
+          "id": "A06341",
           "node": "rajkot-41",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5776,11 +5776,11 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.9593,
+              "road_dust": 0.9595,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0406
+              "regional_background": 0.0403
             },
             "coarse_ratio": 0.742,
             "wind_from_deg": 258.0,
@@ -5791,11 +5791,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2662,
+          "priority": 0.2663,
           "rank": 76
         },
         {
-          "id": "A07508",
+          "id": "A07519",
           "node": "rajkot-48",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5809,11 +5809,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9369,
+              "road_dust": 0.9372,
               "secondary": 0.0,
               "traffic_combustion": 0.0018,
-              "mixed": 0.0002,
-              "regional_background": 0.0611
+              "mixed": 0.0003,
+              "regional_background": 0.0607
             },
             "coarse_ratio": 0.674,
             "wind_from_deg": 291.0,
@@ -5824,11 +5824,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2662,
+          "priority": 0.2663,
           "rank": 77
         },
         {
-          "id": "A07925",
+          "id": "A07937",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -5841,12 +5841,12 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0002,
-              "road_dust": 0.2143,
+              "open_burning": 0.0001,
+              "road_dust": 0.2161,
               "secondary": 0.0001,
-              "traffic_combustion": 0.7303,
-              "mixed": 0.0325,
-              "regional_background": 0.0227
+              "traffic_combustion": 0.7274,
+              "mixed": 0.0336,
+              "regional_background": 0.0228
             },
             "coarse_ratio": 0.569,
             "wind_from_deg": 297.0,
@@ -5857,11 +5857,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2659,
+          "priority": 0.2649,
           "rank": 78
         },
         {
-          "id": "A07415",
+          "id": "A07426",
           "node": "rajkot-48",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5875,11 +5875,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9623,
+              "road_dust": 0.9624,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0001,
-              "regional_background": 0.0376
+              "regional_background": 0.0375
             },
             "coarse_ratio": 0.67,
             "wind_from_deg": 266.0,
@@ -5894,7 +5894,7 @@
           "rank": 79
         },
         {
-          "id": "A02734",
+          "id": "A02741",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5908,7 +5908,7 @@
             "posterior": {
               "construction": 0.0005,
               "open_burning": 0.0,
-              "road_dust": 0.9899,
+              "road_dust": 0.99,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0002,
@@ -5923,11 +5923,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2636,
+          "priority": 0.2637,
           "rank": 80
         },
         {
-          "id": "A04392",
+          "id": "A04398",
           "node": "rajkot-31",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -5944,8 +5944,8 @@
               "road_dust": 0.962,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
-              "mixed": 0.008,
-              "regional_background": 0.03
+              "mixed": 0.0082,
+              "regional_background": 0.0297
             },
             "coarse_ratio": 0.657,
             "wind_from_deg": 326.0,
@@ -5960,40 +5960,7 @@
           "rank": 81
         },
         {
-          "id": "A01940",
-          "node": "rajkot-16",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-25 15:00:00",
-          "recheck_at": "2026-08-25 16:52:30",
-          "trigger_value": 32.86716709174568,
-          "trigger_sigma": 2.8303817520753354,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0003,
-              "open_burning": 0.0,
-              "road_dust": 0.9193,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0,
-              "regional_background": 0.0804
-            },
-            "coarse_ratio": 0.695,
-            "wind_from_deg": 258.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2628,
-          "rank": 82
-        },
-        {
-          "id": "A07719",
+          "id": "A07730",
           "node": "rajkot-00",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6007,11 +5974,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.6198,
+              "road_dust": 0.6214,
               "secondary": 0.0,
-              "traffic_combustion": 0.0153,
+              "traffic_combustion": 0.0142,
               "mixed": 0.0001,
-              "regional_background": 0.3647
+              "regional_background": 0.3643
             },
             "coarse_ratio": 0.701,
             "wind_from_deg": 272.0,
@@ -6022,11 +5989,44 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2623,
+          "priority": 0.2629,
+          "rank": 82
+        },
+        {
+          "id": "A01941",
+          "node": "rajkot-16",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-25 15:00:00",
+          "recheck_at": "2026-08-25 16:52:30",
+          "trigger_value": 32.86716709174568,
+          "trigger_sigma": 2.8303817520753354,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0003,
+              "open_burning": 0.0,
+              "road_dust": 0.9194,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0,
+              "regional_background": 0.0803
+            },
+            "coarse_ratio": 0.695,
+            "wind_from_deg": 258.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2628,
           "rank": 83
         },
         {
-          "id": "A06229",
+          "id": "A06235",
           "node": "rajkot-41",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6040,11 +6040,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9415,
+              "road_dust": 0.9416,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
-              "mixed": 0.0127,
-              "regional_background": 0.0457
+              "mixed": 0.013,
+              "regional_background": 0.0453
             },
             "coarse_ratio": 0.652,
             "wind_from_deg": 326.0,
@@ -6059,7 +6059,7 @@
           "rank": 84
         },
         {
-          "id": "A04436",
+          "id": "A04442",
           "node": "rajkot-31",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6073,11 +6073,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9509,
+              "road_dust": 0.9511,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0001,
-              "regional_background": 0.049
+              "regional_background": 0.0488
             },
             "coarse_ratio": 0.672,
             "wind_from_deg": 266.0,
@@ -6092,7 +6092,7 @@
           "rank": 85
         },
         {
-          "id": "A05242",
+          "id": "A05248",
           "node": "rajkot-36",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6106,11 +6106,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9234,
+              "road_dust": 0.9236,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
-              "mixed": 0.0125,
-              "regional_background": 0.064
+              "mixed": 0.0128,
+              "regional_background": 0.0635
             },
             "coarse_ratio": 0.634,
             "wind_from_deg": 326.0,
@@ -6121,44 +6121,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2604,
+          "priority": 0.2605,
           "rank": 86
         },
         {
-          "id": "A07937",
-          "node": "rajkot-01",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-26 19:00:00",
-          "recheck_at": "2026-08-26 20:52:30",
-          "trigger_value": 39.151254599911375,
-          "trigger_sigma": 3.845706357835728,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.6721,
-              "secondary": 0.0,
-              "traffic_combustion": 0.2593,
-              "mixed": 0.0393,
-              "regional_background": 0.0292
-            },
-            "coarse_ratio": 0.563,
-            "wind_from_deg": 273.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2597,
-          "rank": 87
-        },
-        {
-          "id": "A07492",
+          "id": "A07503",
           "node": "rajkot-48",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6172,11 +6139,11 @@
             "posterior": {
               "construction": 0.0008,
               "open_burning": 0.0,
-              "road_dust": 0.9753,
+              "road_dust": 0.9754,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0239
+              "regional_background": 0.0238
             },
             "coarse_ratio": 0.736,
             "wind_from_deg": 263.0,
@@ -6187,11 +6154,44 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2595,
+          "priority": 0.2596,
+          "rank": 87
+        },
+        {
+          "id": "A07949",
+          "node": "rajkot-01",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-26 19:00:00",
+          "recheck_at": "2026-08-26 20:52:30",
+          "trigger_value": 39.151254599911375,
+          "trigger_sigma": 3.845706357835728,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.6712,
+              "secondary": 0.0,
+              "traffic_combustion": 0.2595,
+              "mixed": 0.0403,
+              "regional_background": 0.029
+            },
+            "coarse_ratio": 0.563,
+            "wind_from_deg": 273.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2594,
           "rank": 88
         },
         {
-          "id": "A07357",
+          "id": "A07367",
           "node": "rajkot-48",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6203,13 +6203,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0013,
+              "construction": 0.0012,
               "open_burning": 0.0,
-              "road_dust": 0.9734,
+              "road_dust": 0.9737,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0014,
-              "regional_background": 0.0239
+              "regional_background": 0.0237
             },
             "coarse_ratio": 0.692,
             "wind_from_deg": 290.0,
@@ -6220,11 +6220,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.259,
+          "priority": 0.2591,
           "rank": 89
         },
         {
-          "id": "A02110",
+          "id": "A02112",
           "node": "rajkot-17",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6238,11 +6238,11 @@
             "posterior": {
               "construction": 0.0002,
               "open_burning": 0.0,
-              "road_dust": 0.9374,
+              "road_dust": 0.9375,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0624
+              "regional_background": 0.0623
             },
             "coarse_ratio": 0.709,
             "wind_from_deg": 258.0,
@@ -6253,11 +6253,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2589,
+          "priority": 0.259,
           "rank": 90
         },
         {
-          "id": "A05519",
+          "id": "A05525",
           "node": "rajkot-37",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6271,11 +6271,11 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.9368,
+              "road_dust": 0.937,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0631
+              "regional_background": 0.0629
             },
             "coarse_ratio": 0.721,
             "wind_from_deg": 258.0,
@@ -6286,11 +6286,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2587,
+          "priority": 0.2588,
           "rank": 91
         },
         {
-          "id": "A00834",
+          "id": "A00836",
           "node": "rajkot-08",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6304,11 +6304,11 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.9474,
+              "road_dust": 0.9473,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0525
+              "regional_background": 0.0526
             },
             "coarse_ratio": 0.695,
             "wind_from_deg": 258.0,
@@ -6319,44 +6319,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2586,
+          "priority": 0.2585,
           "rank": 92
         },
         {
-          "id": "A02856",
-          "node": "rajkot-22",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-24 19:00:00",
-          "recheck_at": "2026-08-24 20:52:30",
-          "trigger_value": 32.92772478616882,
-          "trigger_sigma": 2.3766956919805633,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0002,
-              "road_dust": 0.8987,
-              "secondary": 0.0012,
-              "traffic_combustion": 0.0339,
-              "mixed": 0.0348,
-              "regional_background": 0.0312
-            },
-            "coarse_ratio": 0.621,
-            "wind_from_deg": 286.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2578,
-          "rank": 93
-        },
-        {
-          "id": "A06962",
+          "id": "A06969",
           "node": "rajkot-45",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6370,11 +6337,11 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.9137,
+              "road_dust": 0.9139,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0862
+              "regional_background": 0.086
             },
             "coarse_ratio": 0.713,
             "wind_from_deg": 258.0,
@@ -6386,43 +6353,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2578,
-          "rank": 94
+          "rank": 93
         },
         {
-          "id": "A07481",
-          "node": "rajkot-48",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-24 17:00:00",
-          "recheck_at": "2026-08-24 18:52:30",
-          "trigger_value": 32.757276381375625,
-          "trigger_sigma": 2.242459070182107,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.9068,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0014,
-              "mixed": 0.0,
-              "regional_background": 0.0918
-            },
-            "coarse_ratio": 0.712,
-            "wind_from_deg": 272.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2576,
-          "rank": 95
-        },
-        {
-          "id": "A07493",
+          "id": "A07504",
           "node": "rajkot-48",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6436,11 +6370,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9068,
+              "road_dust": 0.9074,
               "secondary": 0.0,
-              "traffic_combustion": 0.0101,
+              "traffic_combustion": 0.0098,
               "mixed": 0.0001,
-              "regional_background": 0.083
+              "regional_background": 0.0828
             },
             "coarse_ratio": 0.683,
             "wind_from_deg": 295.0,
@@ -6451,11 +6385,77 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2576,
+          "priority": 0.2578,
+          "rank": 94
+        },
+        {
+          "id": "A07492",
+          "node": "rajkot-48",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-24 17:00:00",
+          "recheck_at": "2026-08-24 18:52:30",
+          "trigger_value": 32.757276381375625,
+          "trigger_sigma": 2.242459070182107,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.907,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0013,
+              "mixed": 0.0,
+              "regional_background": 0.0917
+            },
+            "coarse_ratio": 0.712,
+            "wind_from_deg": 272.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2577,
+          "rank": 95
+        },
+        {
+          "id": "A02863",
+          "node": "rajkot-22",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-24 19:00:00",
+          "recheck_at": "2026-08-24 20:52:30",
+          "trigger_value": 32.92772478616882,
+          "trigger_sigma": 2.3766956919805633,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.8978,
+              "secondary": 0.0011,
+              "traffic_combustion": 0.0339,
+              "mixed": 0.0358,
+              "regional_background": 0.0313
+            },
+            "coarse_ratio": 0.621,
+            "wind_from_deg": 286.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2575,
           "rank": 96
         },
         {
-          "id": "A06325",
+          "id": "A06331",
           "node": "rajkot-41",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6473,7 +6473,7 @@
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0725
+              "regional_background": 0.0726
             },
             "coarse_ratio": 0.721,
             "wind_from_deg": 262.0,
@@ -6488,7 +6488,7 @@
           "rank": 97
         },
         {
-          "id": "A07818",
+          "id": "A07830",
           "node": "rajkot-00",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -6521,7 +6521,7 @@
           "rank": 98
         },
         {
-          "id": "A01758",
+          "id": "A01760",
           "node": "rajkot-15",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6535,7 +6535,7 @@
             "posterior": {
               "construction": 0.0003,
               "open_burning": 0.0,
-              "road_dust": 0.9152,
+              "road_dust": 0.9153,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
@@ -6550,11 +6550,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.257,
+          "priority": 0.2571,
           "rank": 99
         },
         {
-          "id": "A06334",
+          "id": "A06340",
           "node": "rajkot-41",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6566,13 +6566,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0012,
+              "construction": 0.0011,
               "open_burning": 0.0,
-              "road_dust": 0.9252,
+              "road_dust": 0.9256,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0736
+              "regional_background": 0.0733
             },
             "coarse_ratio": 0.73,
             "wind_from_deg": 256.0,
@@ -6583,11 +6583,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2568,
+          "priority": 0.2569,
           "rank": 100
         },
         {
-          "id": "A06786",
+          "id": "A06792",
           "node": "rajkot-43",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6601,11 +6601,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9166,
+              "road_dust": 0.9173,
               "secondary": 0.0,
               "traffic_combustion": 0.0003,
               "mixed": 0.0,
-              "regional_background": 0.083
+              "regional_background": 0.0824
             },
             "coarse_ratio": 0.72,
             "wind_from_deg": 285.0,
@@ -6616,11 +6616,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2564,
+          "priority": 0.2566,
           "rank": 101
         },
         {
-          "id": "A06347",
+          "id": "A06353",
           "node": "rajkot-41",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6632,13 +6632,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0012,
+              "construction": 0.0011,
               "open_burning": 0.0,
-              "road_dust": 0.9228,
+              "road_dust": 0.9232,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.076
+              "regional_background": 0.0756
             },
             "coarse_ratio": 0.725,
             "wind_from_deg": 263.0,
@@ -6649,11 +6649,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2561,
+          "priority": 0.2562,
           "rank": 102
         },
         {
-          "id": "A05274",
+          "id": "A05280",
           "node": "rajkot-36",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6667,11 +6667,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8942,
+              "road_dust": 0.8945,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0001,
-              "regional_background": 0.1056
+              "regional_background": 0.1054
             },
             "coarse_ratio": 0.65,
             "wind_from_deg": 266.0,
@@ -6686,7 +6686,7 @@
           "rank": 103
         },
         {
-          "id": "A08030",
+          "id": "A08043",
           "node": "rajkot-01",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -6719,7 +6719,7 @@
           "rank": 104
         },
         {
-          "id": "A00826",
+          "id": "A00828",
           "node": "rajkot-08",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6733,11 +6733,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9363,
+              "road_dust": 0.9361,
               "secondary": 0.0,
               "traffic_combustion": 0.0001,
               "mixed": 0.0,
-              "regional_background": 0.0636
+              "regional_background": 0.0638
             },
             "coarse_ratio": 0.659,
             "wind_from_deg": 272.0,
@@ -6752,7 +6752,7 @@
           "rank": 105
         },
         {
-          "id": "A07491",
+          "id": "A07502",
           "node": "rajkot-48",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6764,9 +6764,9 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0102,
+              "construction": 0.0099,
               "open_burning": 0.0,
-              "road_dust": 0.9735,
+              "road_dust": 0.9738,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
@@ -6785,7 +6785,7 @@
           "rank": 106
         },
         {
-          "id": "A05340",
+          "id": "A05346",
           "node": "rajkot-36",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6797,13 +6797,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0032,
+              "construction": 0.003,
               "open_burning": 0.0,
-              "road_dust": 0.9022,
+              "road_dust": 0.9028,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0946
+              "regional_background": 0.0943
             },
             "coarse_ratio": 0.709,
             "wind_from_deg": 263.0,
@@ -6814,11 +6814,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2549,
+          "priority": 0.2551,
           "rank": 107
         },
         {
-          "id": "A07726",
+          "id": "A07737",
           "node": "rajkot-00",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6832,11 +6832,11 @@
             "posterior": {
               "construction": 0.0004,
               "open_burning": 0.0,
-              "road_dust": 0.8488,
+              "road_dust": 0.8494,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1508
+              "regional_background": 0.1502
             },
             "coarse_ratio": 0.722,
             "wind_from_deg": 256.0,
@@ -6847,11 +6847,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2547,
+          "priority": 0.2549,
           "rank": 108
         },
         {
-          "id": "A04500",
+          "id": "A04506",
           "node": "rajkot-31",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6865,11 +6865,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9279,
+              "road_dust": 0.9284,
               "secondary": 0.0,
-              "traffic_combustion": 0.0021,
+              "traffic_combustion": 0.002,
               "mixed": 0.0,
-              "regional_background": 0.0699
+              "regional_background": 0.0695
             },
             "coarse_ratio": 0.734,
             "wind_from_deg": 273.0,
@@ -6880,11 +6880,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2542,
+          "priority": 0.2543,
           "rank": 109
         },
         {
-          "id": "A07935",
+          "id": "A07947",
           "node": "rajkot-01",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6896,13 +6896,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0003,
+              "construction": 0.0002,
               "open_burning": 0.0,
-              "road_dust": 0.843,
+              "road_dust": 0.8427,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1567
+              "regional_background": 0.157
             },
             "coarse_ratio": 0.677,
             "wind_from_deg": 263.0,
@@ -6917,7 +6917,7 @@
           "rank": 110
         },
         {
-          "id": "A07914",
+          "id": "A07926",
           "node": "rajkot-01",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6931,11 +6931,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8864,
+              "road_dust": 0.8857,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1136
+              "regional_background": 0.1143
             },
             "coarse_ratio": 0.672,
             "wind_from_deg": 262.0,
@@ -6946,11 +6946,44 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2541,
+          "priority": 0.254,
           "rank": 111
         },
         {
-          "id": "A04026",
+          "id": "A00847",
+          "node": "rajkot-08",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-26 13:00:00",
+          "recheck_at": "2026-08-26 14:52:30",
+          "trigger_value": 31.933059235101624,
+          "trigger_sigma": 2.511590237602606,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0102,
+              "open_burning": 0.0,
+              "road_dust": 0.9377,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0,
+              "regional_background": 0.0521
+            },
+            "coarse_ratio": 0.681,
+            "wind_from_deg": 269.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.254,
+          "rank": 112
+        },
+        {
+          "id": "A04030",
           "node": "rajkot-28",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -6964,10 +6997,10 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8864,
+              "road_dust": 0.8863,
               "secondary": 0.0001,
               "traffic_combustion": 0.0001,
-              "mixed": 0.0008,
+              "mixed": 0.0009,
               "regional_background": 0.1126
             },
             "coarse_ratio": 0.621,
@@ -6979,44 +7012,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2539,
-          "rank": 112
-        },
-        {
-          "id": "A00845",
-          "node": "rajkot-08",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-26 13:00:00",
-          "recheck_at": "2026-08-26 14:52:30",
-          "trigger_value": 31.933059235101624,
-          "trigger_sigma": 2.511590237602606,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0114,
-              "open_burning": 0.0,
-              "road_dust": 0.9366,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0,
-              "regional_background": 0.052
-            },
-            "coarse_ratio": 0.681,
-            "wind_from_deg": 269.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
           "priority": 0.2538,
           "rank": 113
         },
         {
-          "id": "A02305",
+          "id": "A02308",
           "node": "rajkot-18",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7030,11 +7030,11 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.8987,
+              "road_dust": 0.8988,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1012
+              "regional_background": 0.1011
             },
             "coarse_ratio": 0.705,
             "wind_from_deg": 258.0,
@@ -7049,40 +7049,7 @@
           "rank": 114
         },
         {
-          "id": "A05320",
-          "node": "rajkot-36",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-24 15:00:00",
-          "recheck_at": "2026-08-24 16:52:30",
-          "trigger_value": 32.439621811292,
-          "trigger_sigma": 2.4367899270621654,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.9073,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0,
-              "regional_background": 0.0926
-            },
-            "coarse_ratio": 0.705,
-            "wind_from_deg": 262.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2532,
-          "rank": 115
-        },
-        {
-          "id": "A02038",
+          "id": "A02040",
           "node": "rajkot-17",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7096,11 +7063,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9159,
+              "road_dust": 0.9161,
               "secondary": 0.0001,
               "traffic_combustion": 0.0,
-              "mixed": 0.0106,
-              "regional_background": 0.0735
+              "mixed": 0.0108,
+              "regional_background": 0.073
             },
             "coarse_ratio": 0.613,
             "wind_from_deg": 326.0,
@@ -7111,11 +7078,77 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.253,
+          "priority": 0.2531,
+          "rank": 115
+        },
+        {
+          "id": "A05326",
+          "node": "rajkot-36",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-24 15:00:00",
+          "recheck_at": "2026-08-24 16:52:30",
+          "trigger_value": 32.439621811292,
+          "trigger_sigma": 2.4367899270621654,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.9072,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0,
+              "regional_background": 0.0927
+            },
+            "coarse_ratio": 0.705,
+            "wind_from_deg": 262.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2531,
           "rank": 116
         },
         {
-          "id": "A07480",
+          "id": "A06780",
+          "node": "rajkot-43",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-25 17:00:00",
+          "recheck_at": "2026-08-25 18:52:30",
+          "trigger_value": 32.483960893879356,
+          "trigger_sigma": 2.8524326205593056,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.9049,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0032,
+              "mixed": 0.0,
+              "regional_background": 0.0919
+            },
+            "coarse_ratio": 0.733,
+            "wind_from_deg": 273.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2531,
+          "rank": 117
+        },
+        {
+          "id": "A07491",
           "node": "rajkot-48",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7145,10 +7178,10 @@
           },
           "requires_signoff": true,
           "priority": 0.253,
-          "rank": 117
+          "rank": 118
         },
         {
-          "id": "A07319",
+          "id": "A07329",
           "node": "rajkot-47",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7178,43 +7211,10 @@
           },
           "requires_signoff": true,
           "priority": 0.253,
-          "rank": 118
-        },
-        {
-          "id": "A06774",
-          "node": "rajkot-43",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-25 17:00:00",
-          "recheck_at": "2026-08-25 18:52:30",
-          "trigger_value": 32.483960893879356,
-          "trigger_sigma": 2.8524326205593056,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.9041,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0035,
-              "mixed": 0.0,
-              "regional_background": 0.0924
-            },
-            "coarse_ratio": 0.733,
-            "wind_from_deg": 273.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2529,
           "rank": 119
         },
         {
-          "id": "A07718",
+          "id": "A07729",
           "node": "rajkot-00",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7228,11 +7228,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.859,
+              "road_dust": 0.8591,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.141
+              "regional_background": 0.1409
             },
             "coarse_ratio": 0.712,
             "wind_from_deg": 262.0,
@@ -7243,11 +7243,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2528,
+          "priority": 0.2529,
           "rank": 120
         },
         {
-          "id": "A00436",
+          "id": "A00438",
           "node": "rajkot-05",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7280,7 +7280,7 @@
           "rank": 121
         },
         {
-          "id": "A01838",
+          "id": "A01840",
           "node": "rajkot-15",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7313,7 +7313,7 @@
           "rank": 122
         },
         {
-          "id": "A01877",
+          "id": "A01878",
           "node": "rajkot-16",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7327,11 +7327,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8863,
+              "road_dust": 0.8866,
               "secondary": 0.0001,
               "traffic_combustion": 0.0,
-              "mixed": 0.0107,
-              "regional_background": 0.1029
+              "mixed": 0.0109,
+              "regional_background": 0.1024
             },
             "coarse_ratio": 0.598,
             "wind_from_deg": 326.0,
@@ -7342,11 +7342,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2525,
+          "priority": 0.2526,
           "rank": 123
         },
         {
-          "id": "A05440",
+          "id": "A05446",
           "node": "rajkot-37",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7360,11 +7360,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.907,
+              "road_dust": 0.9073,
               "secondary": 0.0001,
               "traffic_combustion": 0.0,
-              "mixed": 0.0133,
-              "regional_background": 0.0796
+              "mixed": 0.0136,
+              "regional_background": 0.079
             },
             "coarse_ratio": 0.627,
             "wind_from_deg": 326.0,
@@ -7375,11 +7375,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2525,
+          "priority": 0.2526,
           "rank": 124
         },
         {
-          "id": "A02919",
+          "id": "A02926",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7412,7 +7412,7 @@
           "rank": 125
         },
         {
-          "id": "A02198",
+          "id": "A02201",
           "node": "rajkot-17",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7429,7 +7429,7 @@
               "road_dust": 0.0,
               "secondary": 0.0,
               "traffic_combustion": 0.9999,
-              "mixed": 0.0,
+              "mixed": 0.0001,
               "regional_background": 0.0
             },
             "coarse_ratio": 0.31,
@@ -7445,7 +7445,7 @@
           "rank": 126
         },
         {
-          "id": "A07638",
+          "id": "A07649",
           "node": "rajkot-00",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7459,11 +7459,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8881,
+              "road_dust": 0.8885,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
-              "mixed": 0.0215,
-              "regional_background": 0.0903
+              "mixed": 0.022,
+              "regional_background": 0.0894
             },
             "coarse_ratio": 0.643,
             "wind_from_deg": 326.0,
@@ -7474,11 +7474,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2521,
+          "priority": 0.2522,
           "rank": 127
         },
         {
-          "id": "A04598",
+          "id": "A04605",
           "node": "rajkot-31",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7511,7 +7511,7 @@
           "rank": 128
         },
         {
-          "id": "A04292",
+          "id": "A04297",
           "node": "rajkot-30",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7523,13 +7523,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0001,
+              "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8803,
+              "road_dust": 0.8805,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1197
+              "regional_background": 0.1194
             },
             "coarse_ratio": 0.705,
             "wind_from_deg": 258.0,
@@ -7544,7 +7544,7 @@
           "rank": 129
         },
         {
-          "id": "A07031",
+          "id": "A07039",
           "node": "rajkot-45",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7577,7 +7577,40 @@
           "rank": 130
         },
         {
-          "id": "A02724",
+          "id": "A01653",
+          "node": "rajkot-13",
+          "source": "traffic_combustion",
+          "lever": "signal_retiming",
+          "owner": "traffic_police_its_operator",
+          "dispatched_at": "2026-09-22 19:00:00",
+          "recheck_at": null,
+          "trigger_value": 33.010531192980146,
+          "trigger_sigma": 2.8218451459661975,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0006,
+              "road_dust": 0.0,
+              "secondary": 0.0001,
+              "traffic_combustion": 0.9975,
+              "mixed": 0.0018,
+              "regional_background": 0.0
+            },
+            "coarse_ratio": 0.092,
+            "wind_from_deg": 172.0,
+            "lever_effect_pct": 21.0,
+            "lever_half_life_min": null,
+            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2515,
+          "rank": 131
+        },
+        {
+          "id": "A02731",
           "node": "rajkot-22",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7595,7 +7628,7 @@
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.007
+              "regional_background": 0.0069
             },
             "coarse_ratio": 0.663,
             "wind_from_deg": 274.0,
@@ -7607,43 +7640,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2514,
-          "rank": 131
-        },
-        {
-          "id": "A01651",
-          "node": "rajkot-13",
-          "source": "traffic_combustion",
-          "lever": "signal_retiming",
-          "owner": "traffic_police_its_operator",
-          "dispatched_at": "2026-09-22 19:00:00",
-          "recheck_at": null,
-          "trigger_value": 33.010531192980146,
-          "trigger_sigma": 2.8218451459661975,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0019,
-              "road_dust": 0.0,
-              "secondary": 0.0001,
-              "traffic_combustion": 0.9964,
-              "mixed": 0.0016,
-              "regional_background": 0.0
-            },
-            "coarse_ratio": 0.092,
-            "wind_from_deg": 172.0,
-            "lever_effect_pct": 21.0,
-            "lever_half_life_min": null,
-            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2512,
           "rank": 132
         },
         {
-          "id": "A01659",
+          "id": "A01661",
           "node": "rajkot-13",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7676,7 +7676,7 @@
           "rank": 133
         },
         {
-          "id": "A06418",
+          "id": "A06425",
           "node": "rajkot-41",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7709,7 +7709,7 @@
           "rank": 134
         },
         {
-          "id": "A05404",
+          "id": "A05410",
           "node": "rajkot-36",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7742,7 +7742,7 @@
           "rank": 135
         },
         {
-          "id": "A04189",
+          "id": "A04194",
           "node": "rajkot-28",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7775,7 +7775,7 @@
           "rank": 136
         },
         {
-          "id": "A01653",
+          "id": "A01655",
           "node": "rajkot-13",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7808,7 +7808,40 @@
           "rank": 137
         },
         {
-          "id": "A05726",
+          "id": "A01694",
+          "node": "rajkot-15",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-07-30 18:00:00",
+          "recheck_at": "2026-07-30 19:52:30",
+          "trigger_value": 32.65073911008346,
+          "trigger_sigma": 2.9491879706846227,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.8862,
+              "secondary": 0.0001,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0108,
+              "regional_background": 0.1029
+            },
+            "coarse_ratio": 0.598,
+            "wind_from_deg": 326.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2503,
+          "rank": 138
+        },
+        {
+          "id": "A05732",
           "node": "rajkot-38",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -7820,7 +7853,7 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0001,
+              "construction": 0.0,
               "open_burning": 0.0,
               "road_dust": 0.8724,
               "secondary": 0.0,
@@ -7838,10 +7871,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2503,
-          "rank": 138
+          "rank": 139
         },
         {
-          "id": "A04356",
+          "id": "A04362",
           "node": "rajkot-30",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7871,43 +7904,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2503,
-          "rank": 139
-        },
-        {
-          "id": "A01692",
-          "node": "rajkot-15",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-07-30 18:00:00",
-          "recheck_at": "2026-07-30 19:52:30",
-          "trigger_value": 32.65073911008346,
-          "trigger_sigma": 2.9491879706846227,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.8858,
-              "secondary": 0.0001,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0106,
-              "regional_background": 0.1034
-            },
-            "coarse_ratio": 0.598,
-            "wind_from_deg": 326.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2502,
           "rank": 140
         },
         {
-          "id": "A05595",
+          "id": "A05602",
           "node": "rajkot-37",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7940,7 +7940,7 @@
           "rank": 141
         },
         {
-          "id": "A04349",
+          "id": "A04355",
           "node": "rajkot-30",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -7973,7 +7973,7 @@
           "rank": 142
         },
         {
-          "id": "A00722",
+          "id": "A00725",
           "node": "rajkot-07",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8006,7 +8006,7 @@
           "rank": 143
         },
         {
-          "id": "A02370",
+          "id": "A02375",
           "node": "rajkot-18",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8039,7 +8039,7 @@
           "rank": 144
         },
         {
-          "id": "A04359",
+          "id": "A04365",
           "node": "rajkot-30",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8072,7 +8072,7 @@
           "rank": 145
         },
         {
-          "id": "A00756",
+          "id": "A00759",
           "node": "rajkot-08",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -8086,11 +8086,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9369,
+              "road_dust": 0.9371,
               "secondary": 0.0001,
               "traffic_combustion": 0.0,
-              "mixed": 0.0063,
-              "regional_background": 0.0567
+              "mixed": 0.0064,
+              "regional_background": 0.0564
             },
             "coarse_ratio": 0.598,
             "wind_from_deg": 326.0,
@@ -8101,11 +8101,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2496,
+          "priority": 0.2497,
           "rank": 146
         },
         {
-          "id": "A06271",
+          "id": "A06277",
           "node": "rajkot-41",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -8119,11 +8119,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8994,
+              "road_dust": 0.8999,
               "secondary": 0.0,
               "traffic_combustion": 0.0001,
               "mixed": 0.0002,
-              "regional_background": 0.1002
+              "regional_background": 0.0998
             },
             "coarse_ratio": 0.668,
             "wind_from_deg": 266.0,
@@ -8134,11 +8134,44 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2496,
+          "priority": 0.2497,
           "rank": 147
         },
         {
-          "id": "A07298",
+          "id": "A01818",
+          "node": "rajkot-15",
+          "source": "traffic_combustion",
+          "lever": "signal_retiming",
+          "owner": "traffic_police_its_operator",
+          "dispatched_at": "2026-09-22 19:00:00",
+          "recheck_at": null,
+          "trigger_value": 32.87175033910875,
+          "trigger_sigma": 2.9252584001259105,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0004,
+              "road_dust": 0.0,
+              "secondary": 0.0,
+              "traffic_combustion": 0.9982,
+              "mixed": 0.0014,
+              "regional_background": 0.0
+            },
+            "coarse_ratio": 0.092,
+            "wind_from_deg": 172.0,
+            "lever_effect_pct": 21.0,
+            "lever_half_life_min": null,
+            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2497,
+          "rank": 148
+        },
+        {
+          "id": "A07307",
           "node": "rajkot-47",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8168,43 +8201,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2496,
-          "rank": 148
-        },
-        {
-          "id": "A01815",
-          "node": "rajkot-15",
-          "source": "traffic_combustion",
-          "lever": "signal_retiming",
-          "owner": "traffic_police_its_operator",
-          "dispatched_at": "2026-09-22 19:00:00",
-          "recheck_at": null,
-          "trigger_value": 32.87175033910875,
-          "trigger_sigma": 2.9252584001259105,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0013,
-              "road_dust": 0.0,
-              "secondary": 0.0,
-              "traffic_combustion": 0.9974,
-              "mixed": 0.0012,
-              "regional_background": 0.0
-            },
-            "coarse_ratio": 0.092,
-            "wind_from_deg": 172.0,
-            "lever_effect_pct": 21.0,
-            "lever_half_life_min": null,
-            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2496,
           "rank": 149
         },
         {
-          "id": "A07301",
+          "id": "A07311",
           "node": "rajkot-47",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8237,7 +8237,7 @@
           "rank": 150
         },
         {
-          "id": "A02529",
+          "id": "A02535",
           "node": "rajkot-20",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8270,7 +8270,7 @@
           "rank": 151
         },
         {
-          "id": "A07739",
+          "id": "A07750",
           "node": "rajkot-00",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -8284,11 +8284,11 @@
             "posterior": {
               "construction": 0.0005,
               "open_burning": 0.0,
-              "road_dust": 0.8297,
+              "road_dust": 0.8307,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1698
+              "regional_background": 0.1688
             },
             "coarse_ratio": 0.717,
             "wind_from_deg": 263.0,
@@ -8299,11 +8299,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2489,
+          "priority": 0.2492,
           "rank": 152
         },
         {
-          "id": "A04512",
+          "id": "A04518",
           "node": "rajkot-31",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -8317,11 +8317,11 @@
             "posterior": {
               "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.9085,
+              "road_dust": 0.9092,
               "secondary": 0.0,
               "traffic_combustion": 0.0004,
               "mixed": 0.0,
-              "regional_background": 0.091
+              "regional_background": 0.0904
             },
             "coarse_ratio": 0.72,
             "wind_from_deg": 285.0,
@@ -8332,11 +8332,44 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2488,
+          "priority": 0.249,
           "rank": 153
         },
         {
-          "id": "A05208",
+          "id": "A00717",
+          "node": "rajkot-07",
+          "source": "traffic_combustion",
+          "lever": "signal_retiming",
+          "owner": "traffic_police_its_operator",
+          "dispatched_at": "2026-09-22 19:00:00",
+          "recheck_at": null,
+          "trigger_value": 32.80394017927547,
+          "trigger_sigma": 2.9592412651839437,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0004,
+              "road_dust": 0.0,
+              "secondary": 0.0,
+              "traffic_combustion": 0.9984,
+              "mixed": 0.0012,
+              "regional_background": 0.0
+            },
+            "coarse_ratio": 0.092,
+            "wind_from_deg": 172.0,
+            "lever_effect_pct": 21.0,
+            "lever_half_life_min": null,
+            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2489,
+          "rank": 154
+        },
+        {
+          "id": "A05214",
           "node": "rajkot-35",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8366,10 +8399,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2488,
-          "rank": 154
+          "rank": 155
         },
         {
-          "id": "A00755",
+          "id": "A00758",
           "node": "rajkot-08",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -8383,50 +8416,17 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.9366,
+              "road_dust": 0.9367,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0005,
-              "regional_background": 0.0628
+              "regional_background": 0.0627
             },
             "coarse_ratio": 0.645,
             "wind_from_deg": 272.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
             "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2487,
-          "rank": 155
-        },
-        {
-          "id": "A00714",
-          "node": "rajkot-07",
-          "source": "traffic_combustion",
-          "lever": "signal_retiming",
-          "owner": "traffic_police_its_operator",
-          "dispatched_at": "2026-09-22 19:00:00",
-          "recheck_at": null,
-          "trigger_value": 32.80394017927547,
-          "trigger_sigma": 2.9592412651839437,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0011,
-              "road_dust": 0.0,
-              "secondary": 0.0,
-              "traffic_combustion": 0.9978,
-              "mixed": 0.001,
-              "regional_background": 0.0
-            },
-            "coarse_ratio": 0.092,
-            "wind_from_deg": 172.0,
-            "lever_effect_pct": 21.0,
-            "lever_half_life_min": null,
-            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8449,11 +8449,11 @@
             "posterior": {
               "construction": 0.0001,
               "open_burning": 0.0,
-              "road_dust": 0.8711,
+              "road_dust": 0.8713,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1288
+              "regional_background": 0.1286
             },
             "coarse_ratio": 0.695,
             "wind_from_deg": 258.0,
@@ -8468,40 +8468,7 @@
           "rank": 157
         },
         {
-          "id": "A00835",
-          "node": "rajkot-08",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-25 17:00:00",
-          "recheck_at": "2026-08-25 18:52:30",
-          "trigger_value": 31.933059235101624,
-          "trigger_sigma": 2.511590237602606,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.9171,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0,
-              "regional_background": 0.0829
-            },
-            "coarse_ratio": 0.682,
-            "wind_from_deg": 273.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2485,
-          "rank": 158
-        },
-        {
-          "id": "A07325",
+          "id": "A07335",
           "node": "rajkot-47",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8531,10 +8498,76 @@
           },
           "requires_signoff": true,
           "priority": 0.2485,
+          "rank": 158
+        },
+        {
+          "id": "A00837",
+          "node": "rajkot-08",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-25 17:00:00",
+          "recheck_at": "2026-08-25 18:52:30",
+          "trigger_value": 31.933059235101624,
+          "trigger_sigma": 2.511590237602606,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.9169,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0,
+              "regional_background": 0.0831
+            },
+            "coarse_ratio": 0.682,
+            "wind_from_deg": 273.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2484,
           "rank": 159
         },
         {
-          "id": "A07021",
+          "id": "A06901",
+          "node": "rajkot-45",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-07-30 18:00:00",
+          "recheck_at": "2026-07-30 19:52:30",
+          "trigger_value": 32.614241134849145,
+          "trigger_sigma": 2.9272312102245697,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.8811,
+              "secondary": 0.0001,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0166,
+              "regional_background": 0.1021
+            },
+            "coarse_ratio": 0.618,
+            "wind_from_deg": 326.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2483,
+          "rank": 160
+        },
+        {
+          "id": "A07028",
           "node": "rajkot-45",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8564,10 +8597,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2483,
-          "rank": 160
+          "rank": 161
         },
         {
-          "id": "A07024",
+          "id": "A07032",
           "node": "rajkot-45",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8597,10 +8630,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2483,
-          "rank": 161
+          "rank": 162
         },
         {
-          "id": "A04197",
+          "id": "A04202",
           "node": "rajkot-28",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8630,10 +8663,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2483,
-          "rank": 162
+          "rank": 163
         },
         {
-          "id": "A05221",
+          "id": "A05227",
           "node": "rajkot-35",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8663,43 +8696,43 @@
           },
           "requires_signoff": true,
           "priority": 0.2483,
-          "rank": 163
+          "rank": 164
         },
         {
-          "id": "A06894",
-          "node": "rajkot-45",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-07-30 18:00:00",
-          "recheck_at": "2026-07-30 19:52:30",
-          "trigger_value": 32.614241134849145,
-          "trigger_sigma": 2.9272312102245697,
+          "id": "A05206",
+          "node": "rajkot-35",
+          "source": "traffic_combustion",
+          "lever": "signal_retiming",
+          "owner": "traffic_police_its_operator",
+          "dispatched_at": "2026-09-22 19:00:00",
+          "recheck_at": null,
+          "trigger_value": 32.771385577838764,
+          "trigger_sigma": 2.8676818177002144,
           "threshold": 15.0,
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.8807,
+              "open_burning": 0.0005,
+              "road_dust": 0.0,
               "secondary": 0.0001,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0163,
-              "regional_background": 0.1029
+              "traffic_combustion": 0.9978,
+              "mixed": 0.0016,
+              "regional_background": 0.0
             },
-            "coarse_ratio": 0.618,
-            "wind_from_deg": 326.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "coarse_ratio": 0.092,
+            "wind_from_deg": 172.0,
+            "lever_effect_pct": 21.0,
+            "lever_half_life_min": null,
+            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
           "priority": 0.2482,
-          "rank": 164
+          "rank": 165
         },
         {
-          "id": "A00426",
+          "id": "A00427",
           "node": "rajkot-05",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8729,43 +8762,10 @@
           },
           "requires_signoff": true,
           "priority": 0.248,
-          "rank": 165
-        },
-        {
-          "id": "A05200",
-          "node": "rajkot-35",
-          "source": "traffic_combustion",
-          "lever": "signal_retiming",
-          "owner": "traffic_police_its_operator",
-          "dispatched_at": "2026-09-22 19:00:00",
-          "recheck_at": null,
-          "trigger_value": 32.771385577838764,
-          "trigger_sigma": 2.8676818177002144,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0017,
-              "road_dust": 0.0,
-              "secondary": 0.0001,
-              "traffic_combustion": 0.9968,
-              "mixed": 0.0014,
-              "regional_background": 0.0
-            },
-            "coarse_ratio": 0.092,
-            "wind_from_deg": 172.0,
-            "lever_effect_pct": 21.0,
-            "lever_half_life_min": null,
-            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.248,
           "rank": 166
         },
         {
-          "id": "A00429",
+          "id": "A00431",
           "node": "rajkot-05",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8798,7 +8798,7 @@
           "rank": 167
         },
         {
-          "id": "A04606",
+          "id": "A04613",
           "node": "rajkot-31",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8831,7 +8831,7 @@
           "rank": 168
         },
         {
-          "id": "A04572",
+          "id": "A04578",
           "node": "rajkot-31",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8864,7 +8864,7 @@
           "rank": 169
         },
         {
-          "id": "A04576",
+          "id": "A04583",
           "node": "rajkot-31",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8897,7 +8897,7 @@
           "rank": 170
         },
         {
-          "id": "A00130",
+          "id": "A00131",
           "node": "rajkot-02",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8930,40 +8930,7 @@
           "rank": 171
         },
         {
-          "id": "A02795",
-          "node": "rajkot-22",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-09 16:00:00",
-          "recheck_at": "2026-08-09 17:52:30",
-          "trigger_value": 30.93058088335609,
-          "trigger_sigma": 1.585596069520791,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.972,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0,
-              "regional_background": 0.028
-            },
-            "coarse_ratio": 0.658,
-            "wind_from_deg": 271.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2478,
-          "rank": 172
-        },
-        {
-          "id": "A01812",
+          "id": "A01814",
           "node": "rajkot-15",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -8993,10 +8960,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2478,
-          "rank": 173
+          "rank": 172
         },
         {
-          "id": "A00716",
+          "id": "A00719",
           "node": "rajkot-07",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9009,10 +8976,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0002,
+              "open_burning": 0.0001,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9996,
+              "traffic_combustion": 0.9997,
               "mixed": 0.0002,
               "regional_background": 0.0
             },
@@ -9026,10 +8993,76 @@
           },
           "requires_signoff": true,
           "priority": 0.2478,
+          "rank": 173
+        },
+        {
+          "id": "A02802",
+          "node": "rajkot-22",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-09 16:00:00",
+          "recheck_at": "2026-08-09 17:52:30",
+          "trigger_value": 30.93058088335609,
+          "trigger_sigma": 1.585596069520791,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.972,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0,
+              "regional_background": 0.028
+            },
+            "coarse_ratio": 0.658,
+            "wind_from_deg": 271.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2477,
           "rank": 174
         },
         {
-          "id": "A00833",
+          "id": "A07751",
+          "node": "rajkot-00",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-08-26 17:00:00",
+          "recheck_at": "2026-08-26 18:52:30",
+          "trigger_value": 41.447497305232716,
+          "trigger_sigma": 3.9283565742653197,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.5853,
+              "secondary": 0.0,
+              "traffic_combustion": 0.0083,
+              "mixed": 0.0,
+              "regional_background": 0.4064
+            },
+            "coarse_ratio": 0.708,
+            "wind_from_deg": 285.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2477,
+          "rank": 175
+        },
+        {
+          "id": "A00835",
           "node": "rajkot-08",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -9041,13 +9074,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0013,
+              "construction": 0.0012,
               "open_burning": 0.0,
-              "road_dust": 0.9151,
+              "road_dust": 0.9149,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.0835
+              "regional_background": 0.0839
             },
             "coarse_ratio": 0.682,
             "wind_from_deg": 256.0,
@@ -9059,10 +9092,43 @@
           },
           "requires_signoff": true,
           "priority": 0.2476,
-          "rank": 175
+          "rank": 176
         },
         {
-          "id": "A01816",
+          "id": "A07310",
+          "node": "rajkot-47",
+          "source": "traffic_combustion",
+          "lever": "signal_retiming",
+          "owner": "traffic_police_its_operator",
+          "dispatched_at": "2026-09-22 19:00:00",
+          "recheck_at": null,
+          "trigger_value": 32.73373305633148,
+          "trigger_sigma": 2.9257072365856516,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0006,
+              "road_dust": 0.0,
+              "secondary": 0.0001,
+              "traffic_combustion": 0.9975,
+              "mixed": 0.0019,
+              "regional_background": 0.0
+            },
+            "coarse_ratio": 0.092,
+            "wind_from_deg": 172.0,
+            "lever_effect_pct": 21.0,
+            "lever_half_life_min": null,
+            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2476,
+          "rank": 177
+        },
+        {
+          "id": "A01819",
           "node": "rajkot-15",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9092,10 +9158,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2476,
-          "rank": 176
+          "rank": 178
         },
         {
-          "id": "A07034",
+          "id": "A07042",
           "node": "rajkot-45",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9125,10 +9191,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2476,
-          "rank": 177
+          "rank": 179
         },
         {
-          "id": "A01516",
+          "id": "A01517",
           "node": "rajkot-12",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9158,10 +9224,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2475,
-          "rank": 178
+          "rank": 180
         },
         {
-          "id": "A02173",
+          "id": "A02175",
           "node": "rajkot-17",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9191,43 +9257,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2474,
-          "rank": 179
+          "rank": 181
         },
         {
-          "id": "A07300",
-          "node": "rajkot-47",
-          "source": "traffic_combustion",
-          "lever": "signal_retiming",
-          "owner": "traffic_police_its_operator",
-          "dispatched_at": "2026-09-22 19:00:00",
-          "recheck_at": null,
-          "trigger_value": 32.73373305633148,
-          "trigger_sigma": 2.9257072365856516,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.002,
-              "road_dust": 0.0,
-              "secondary": 0.0001,
-              "traffic_combustion": 0.9963,
-              "mixed": 0.0016,
-              "regional_background": 0.0
-            },
-            "coarse_ratio": 0.092,
-            "wind_from_deg": 172.0,
-            "lever_effect_pct": 21.0,
-            "lever_half_life_min": null,
-            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2474,
-          "rank": 180
-        },
-        {
-          "id": "A02177",
+          "id": "A02180",
           "node": "rajkot-17",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9257,10 +9290,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2474,
-          "rank": 181
+          "rank": 182
         },
         {
-          "id": "A00440",
+          "id": "A00442",
           "node": "rajkot-05",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9290,10 +9323,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2474,
-          "rank": 182
+          "rank": 183
         },
         {
-          "id": "A01842",
+          "id": "A01844",
           "node": "rajkot-15",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9323,10 +9356,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2473,
-          "rank": 183
+          "rank": 184
         },
         {
-          "id": "A02373",
+          "id": "A02378",
           "node": "rajkot-18",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9356,10 +9389,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2473,
-          "rank": 184
+          "rank": 185
         },
         {
-          "id": "A07337",
+          "id": "A07347",
           "node": "rajkot-47",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9389,10 +9422,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2472,
-          "rank": 185
+          "rank": 186
         },
         {
-          "id": "A02360",
+          "id": "A02364",
           "node": "rajkot-18",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9422,10 +9455,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2471,
-          "rank": 186
+          "rank": 187
         },
         {
-          "id": "A05408",
+          "id": "A05414",
           "node": "rajkot-36",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9455,10 +9488,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2471,
-          "rank": 187
+          "rank": 188
         },
         {
-          "id": "A04370",
+          "id": "A04376",
           "node": "rajkot-30",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9474,8 +9507,8 @@
               "open_burning": 0.0,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9997,
-              "mixed": 0.0003,
+              "traffic_combustion": 0.9998,
+              "mixed": 0.0002,
               "regional_background": 0.0
             },
             "coarse_ratio": 0.289,
@@ -9488,10 +9521,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2471,
-          "rank": 188
+          "rank": 189
         },
         {
-          "id": "A04346",
+          "id": "A04351",
           "node": "rajkot-30",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9521,10 +9554,10 @@
           },
           "requires_signoff": true,
           "priority": 0.247,
-          "rank": 189
+          "rank": 190
         },
         {
-          "id": "A01817",
+          "id": "A01820",
           "node": "rajkot-15",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9537,10 +9570,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0002,
+              "open_burning": 0.0001,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9995,
+              "traffic_combustion": 0.9996,
               "mixed": 0.0002,
               "regional_background": 0.0
             },
@@ -9554,10 +9587,76 @@
           },
           "requires_signoff": true,
           "priority": 0.2469,
-          "rank": 190
+          "rank": 191
         },
         {
-          "id": "A02384",
+          "id": "A00302",
+          "node": "rajkot-05",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-07-30 18:00:00",
+          "recheck_at": "2026-07-30 19:52:30",
+          "trigger_value": 32.312920890359806,
+          "trigger_sigma": 2.922982342032072,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.8911,
+              "secondary": 0.0001,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0114,
+              "regional_background": 0.0974
+            },
+            "coarse_ratio": 0.624,
+            "wind_from_deg": 326.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2468,
+          "rank": 192
+        },
+        {
+          "id": "A06863",
+          "node": "rajkot-43",
+          "source": "traffic_combustion",
+          "lever": "signal_retiming",
+          "owner": "traffic_police_its_operator",
+          "dispatched_at": "2026-09-29 23:00:00",
+          "recheck_at": null,
+          "trigger_value": 32.62593899147236,
+          "trigger_sigma": 2.826270584737472,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.0,
+              "secondary": 0.0,
+              "traffic_combustion": 0.9999,
+              "mixed": 0.0001,
+              "regional_background": 0.0
+            },
+            "coarse_ratio": 0.35,
+            "wind_from_deg": 280.0,
+            "lever_effect_pct": 21.0,
+            "lever_half_life_min": null,
+            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2468,
+          "rank": 193
+        },
+        {
+          "id": "A02389",
           "node": "rajkot-18",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9587,43 +9686,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2468,
-          "rank": 191
+          "rank": 194
         },
         {
-          "id": "A00301",
-          "node": "rajkot-05",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-07-30 18:00:00",
-          "recheck_at": "2026-07-30 19:52:30",
-          "trigger_value": 32.312920890359806,
-          "trigger_sigma": 2.922982342032072,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.8908,
-              "secondary": 0.0001,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0111,
-              "regional_background": 0.098
-            },
-            "coarse_ratio": 0.624,
-            "wind_from_deg": 326.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2467,
-          "rank": 192
-        },
-        {
-          "id": "A07302",
+          "id": "A07312",
           "node": "rajkot-47",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9636,10 +9702,10 @@
           "evidence": {
             "posterior": {
               "construction": 0.0,
-              "open_burning": 0.0002,
+              "open_burning": 0.0001,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9996,
+              "traffic_combustion": 0.9997,
               "mixed": 0.0002,
               "regional_background": 0.0
             },
@@ -9653,43 +9719,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2467,
-          "rank": 193
+          "rank": 195
         },
         {
-          "id": "A06856",
-          "node": "rajkot-43",
-          "source": "traffic_combustion",
-          "lever": "signal_retiming",
-          "owner": "traffic_police_its_operator",
-          "dispatched_at": "2026-09-29 23:00:00",
-          "recheck_at": null,
-          "trigger_value": 32.62593899147236,
-          "trigger_sigma": 2.826270584737472,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.0,
-              "secondary": 0.0,
-              "traffic_combustion": 0.9999,
-              "mixed": 0.0001,
-              "regional_background": 0.0
-            },
-            "coarse_ratio": 0.35,
-            "wind_from_deg": 280.0,
-            "lever_effect_pct": 21.0,
-            "lever_half_life_min": null,
-            "lever_source": "Ang et al., AAAI-13 Fall Symposium (SURTRAC)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2467,
-          "rank": 194
-        },
-        {
-          "id": "A00371",
+          "id": "A00372",
           "node": "rajkot-05",
           "source": "road_dust",
           "lever": "vacuum_sweeping",
@@ -9701,13 +9734,13 @@
           "threshold": 15.0,
           "evidence": {
             "posterior": {
-              "construction": 0.0001,
+              "construction": 0.0,
               "open_burning": 0.0,
-              "road_dust": 0.8898,
+              "road_dust": 0.8903,
               "secondary": 0.0,
               "traffic_combustion": 0.0,
               "mixed": 0.0,
-              "regional_background": 0.1101
+              "regional_background": 0.1097
             },
             "coarse_ratio": 0.718,
             "wind_from_deg": 258.0,
@@ -9718,11 +9751,11 @@
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
-          "priority": 0.2465,
-          "rank": 195
+          "priority": 0.2466,
+          "rank": 196
         },
         {
-          "id": "A04350",
+          "id": "A04356",
           "node": "rajkot-30",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9738,7 +9771,7 @@
               "open_burning": 0.0001,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9997,
+              "traffic_combustion": 0.9998,
               "mixed": 0.0002,
               "regional_background": 0.0
             },
@@ -9752,10 +9785,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2465,
-          "rank": 196
+          "rank": 197
         },
         {
-          "id": "A02204",
+          "id": "A02207",
           "node": "rajkot-17",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9785,43 +9818,10 @@
           },
           "requires_signoff": true,
           "priority": 0.2465,
-          "rank": 197
-        },
-        {
-          "id": "A07740",
-          "node": "rajkot-00",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-08-26 17:00:00",
-          "recheck_at": "2026-08-26 18:52:30",
-          "trigger_value": 41.447497305232716,
-          "trigger_sigma": 3.9283565742653197,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.5823,
-              "secondary": 0.0,
-              "traffic_combustion": 0.0091,
-              "mixed": 0.0,
-              "regional_background": 0.4086
-            },
-            "coarse_ratio": 0.708,
-            "wind_from_deg": 285.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2464,
           "rank": 198
         },
         {
-          "id": "A00715",
+          "id": "A00718",
           "node": "rajkot-07",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9837,7 +9837,7 @@
               "open_burning": 0.0,
               "road_dust": 0.0,
               "secondary": 0.0,
-              "traffic_combustion": 0.9999,
+              "traffic_combustion": 1.0,
               "mixed": 0.0,
               "regional_background": 0.0
             },
@@ -9854,7 +9854,7 @@
           "rank": 199
         },
         {
-          "id": "A03114",
+          "id": "A03122",
           "node": "rajkot-23",
           "source": "traffic_combustion",
           "lever": "signal_retiming",
@@ -9899,7 +9899,7 @@
   },
   "sample_actions": [
     {
-      "id": "A07626",
+      "id": "A07637",
       "node": "rajkot-00",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -9913,11 +9913,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9622,
+          "road_dust": 0.9625,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0378
+          "regional_background": 0.0375
         },
         "coarse_ratio": 0.661,
         "wind_from_deg": 251.0,
@@ -9939,7 +9939,7 @@
       "retry_at": "2026-07-29 05:00:00"
     },
     {
-      "id": "A07834",
+      "id": "A07846",
       "node": "rajkot-01",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -9953,11 +9953,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9331,
+          "road_dust": 0.9333,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0669
+          "regional_background": 0.0667
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -9993,11 +9993,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9007,
+          "road_dust": 0.9012,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0993
+          "regional_background": 0.0988
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10008,7 +10008,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.1181
+      "priority": 0.1182
     },
     {
       "node": "rajkot-02",
@@ -10019,7 +10019,7 @@
       "retry_at": null
     },
     {
-      "id": "A00153",
+      "id": "A00154",
       "node": "rajkot-03",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10033,11 +10033,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.8847,
+          "road_dust": 0.8852,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.1153
+          "regional_background": 0.1148
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10059,7 +10059,7 @@
       "retry_at": null
     },
     {
-      "id": "A00291",
+      "id": "A00292",
       "node": "rajkot-05",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10073,11 +10073,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9456,
+          "road_dust": 0.9459,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0544
+          "regional_background": 0.0541
         },
         "coarse_ratio": 0.642,
         "wind_from_deg": 251.0,
@@ -10088,7 +10088,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.1272
+      "priority": 0.1273
     },
     {
       "node": "rajkot-05",
@@ -10099,7 +10099,7 @@
       "retry_at": "2026-07-29 05:00:00"
     },
     {
-      "id": "A00464",
+      "id": "A00465",
       "node": "rajkot-06",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10113,11 +10113,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.871,
+          "road_dust": 0.8716,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.129
+          "regional_background": 0.1284
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10128,7 +10128,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.1177
+      "priority": 0.1178
     },
     {
       "node": "rajkot-06",
@@ -10139,7 +10139,7 @@
       "retry_at": null
     },
     {
-      "id": "A00603",
+      "id": "A00604",
       "node": "rajkot-07",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10153,11 +10153,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.8717,
+          "road_dust": 0.8721,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.1283
+          "regional_background": 0.1279
         },
         "coarse_ratio": 0.608,
         "wind_from_deg": 258.0,
@@ -10168,7 +10168,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.0824
+      "priority": 0.0825
     },
     {
       "node": "rajkot-07",
@@ -10179,7 +10179,7 @@
       "retry_at": null
     },
     {
-      "id": "A00745",
+      "id": "A00748",
       "node": "rajkot-08",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10193,11 +10193,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.8575,
+          "road_dust": 0.8577,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.1425
+          "regional_background": 0.1423
         },
         "coarse_ratio": 0.608,
         "wind_from_deg": 258.0,
@@ -10219,7 +10219,7 @@
       "retry_at": null
     },
     {
-      "id": "A00927",
+      "id": "A00929",
       "node": "rajkot-10",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10233,11 +10233,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.8759,
+          "road_dust": 0.8763,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.1241
+          "regional_background": 0.1237
         },
         "coarse_ratio": 0.608,
         "wind_from_deg": 258.0,
@@ -10259,7 +10259,7 @@
       "retry_at": null
     },
     {
-      "id": "A01156",
+      "id": "A01157",
       "node": "rajkot-11",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10273,11 +10273,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.8531,
+          "road_dust": 0.8536,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.1469
+          "regional_background": 0.1464
         },
         "coarse_ratio": 0.608,
         "wind_from_deg": 258.0,
@@ -10313,11 +10313,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.8695,
+          "road_dust": 0.8701,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.1305
+          "regional_background": 0.1298
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10328,7 +10328,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.1162
+      "priority": 0.1163
     },
     {
       "node": "rajkot-12",
@@ -10339,7 +10339,7 @@
       "retry_at": null
     },
     {
-      "id": "A01539",
+      "id": "A01540",
       "node": "rajkot-13",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10353,11 +10353,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9117,
+          "road_dust": 0.9121,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0883
+          "regional_background": 0.0879
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10368,7 +10368,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.1233
+      "priority": 0.1234
     },
     {
       "node": "rajkot-13",
@@ -10379,7 +10379,7 @@
       "retry_at": null
     },
     {
-      "id": "A01682",
+      "id": "A01684",
       "node": "rajkot-15",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10393,11 +10393,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9191,
+          "road_dust": 0.9194,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0809
+          "regional_background": 0.0806
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10419,7 +10419,7 @@
       "retry_at": null
     },
     {
-      "id": "A01867",
+      "id": "A01868",
       "node": "rajkot-16",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10433,11 +10433,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9237,
+          "road_dust": 0.924,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0763
+          "regional_background": 0.076
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10448,7 +10448,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.1233
+      "priority": 0.1234
     },
     {
       "node": "rajkot-16",
@@ -10459,7 +10459,7 @@
       "retry_at": null
     },
     {
-      "id": "A02027",
+      "id": "A02029",
       "node": "rajkot-17",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10473,11 +10473,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9482,
+          "road_dust": 0.9485,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0518
+          "regional_background": 0.0515
         },
         "coarse_ratio": 0.632,
         "wind_from_deg": 251.0,
@@ -10488,7 +10488,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.123
+      "priority": 0.1231
     },
     {
       "node": "rajkot-17",
@@ -10499,7 +10499,7 @@
       "retry_at": "2026-07-29 05:00:00"
     },
     {
-      "id": "A02229",
+      "id": "A02232",
       "node": "rajkot-18",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10513,11 +10513,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9232,
+          "road_dust": 0.9236,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0768
+          "regional_background": 0.0764
         },
         "coarse_ratio": 0.628,
         "wind_from_deg": 251.0,
@@ -10539,7 +10539,7 @@
       "retry_at": "2026-07-29 05:00:00"
     },
     {
-      "id": "A02394",
+      "id": "A02399",
       "node": "rajkot-20",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10553,11 +10553,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.9016,
+          "road_dust": 0.902,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.0984
+          "regional_background": 0.098
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10579,7 +10579,7 @@
       "retry_at": null
     },
     {
-      "id": "A02557",
+      "id": "A02563",
       "node": "rajkot-21",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10593,11 +10593,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.8678,
+          "road_dust": 0.8683,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.1322
+          "regional_background": 0.1317
         },
         "coarse_ratio": 0.608,
         "wind_from_deg": 258.0,
@@ -10608,7 +10608,7 @@
         "provenance": "digital-twin"
       },
       "requires_signoff": true,
-      "priority": 0.0802
+      "priority": 0.0803
     },
     {
       "node": "rajkot-21",
@@ -10619,7 +10619,7 @@
       "retry_at": null
     },
     {
-      "id": "A02721",
+      "id": "A02728",
       "node": "rajkot-22",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10659,7 +10659,7 @@
       "retry_at": "2026-07-29 05:00:00"
     },
     {
-      "id": "A02984",
+      "id": "A02991",
       "node": "rajkot-23",
       "source": "road_dust",
       "lever": "vacuum_sweeping",
@@ -10673,11 +10673,11 @@
         "posterior": {
           "construction": 0.0,
           "open_burning": 0.0,
-          "road_dust": 0.8902,
+          "road_dust": 0.8906,
           "secondary": 0.0,
           "traffic_combustion": 0.0,
           "mixed": 0.0,
-          "regional_background": 0.1098
+          "regional_background": 0.1094
         },
         "coarse_ratio": 0.617,
         "wind_from_deg": 251.0,
@@ -10747,35 +10747,35 @@
   "shares": [
     {
       "source": "road_dust",
-      "setu_share": 0.3836,
+      "setu_share": 0.3834,
       "published_low": 0.02,
       "published_high": 0.45,
       "within": true
     },
     {
       "source": "construction",
-      "setu_share": 0.0424,
+      "setu_share": 0.0423,
       "published_low": 0.0,
       "published_high": 0.2,
       "within": true
     },
     {
       "source": "open_burning",
-      "setu_share": 0.0596,
+      "setu_share": 0.0599,
       "published_low": 0.0,
       "published_high": 0.3,
       "within": true
     },
     {
       "source": "secondary",
-      "setu_share": 0.4151,
+      "setu_share": 0.4158,
       "published_low": 0.1,
       "published_high": 0.4,
       "within": false
     },
     {
       "source": "traffic_combustion",
-      "setu_share": 0.0993,
+      "setu_share": 0.0987,
       "published_low": 0.05,
       "published_high": 0.25,
       "within": true
@@ -10783,19 +10783,19 @@
   ],
   "equal_cost": {
     "sprinkling_62min": {
-      "roster_coverage": 0.125,
-      "triggered_coverage": 0.25,
-      "breach_hours_per_day": 16.0,
-      "gain": 0.125,
+      "roster_coverage": 0.1333,
+      "triggered_coverage": 0.2667,
+      "breach_hours_per_day": 15.0,
+      "gain": 0.1333,
       "passes_per_day": 2.0,
       "passes_used": 2.0,
       "saturated": false
     },
     "sweeping_150min": {
-      "roster_coverage": 0.1875,
-      "triggered_coverage": 0.375,
-      "breach_hours_per_day": 16.0,
-      "gain": 0.1875,
+      "roster_coverage": 0.1333,
+      "triggered_coverage": 0.4,
+      "breach_hours_per_day": 15.0,
+      "gain": 0.2667,
       "passes_per_day": 2.0,
       "passes_used": 2.0,
       "saturated": false
@@ -10803,7 +10803,7 @@
     "suppressant_20h": {
       "roster_coverage": 1.0,
       "triggered_coverage": 1.0,
-      "breach_hours_per_day": 16.0,
+      "breach_hours_per_day": 15.0,
       "gain": 0.0,
       "passes_per_day": 2.0,
       "passes_used": 1.0,
@@ -10821,7 +10821,6 @@
       16,
       17,
       18,
-      19,
       20,
       21,
       22,
