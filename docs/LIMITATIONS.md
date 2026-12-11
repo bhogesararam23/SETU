@@ -115,12 +115,11 @@ independently.
 
 ## 6. Interval coverage is under-nominal
 
-The 10th–90th quantile band covers 0.658 of held-out observations against a 0.80
-nominal. The response engine's third gate refuses to dispatch while the interval
-straddles the threshold, so an under-covering interval means that gate is
-slightly more permissive than advertised. Widening to 5/95 or applying a
-conformal correction would fix it; it has not been done because the current
-behaviour is already reported honestly.
+The calibration 10th–90th quantile band covers 0.794 of held-out observations
+against a 0.80 nominal in this synthetic evaluation. That is near nominal, but
+it does not establish real-world sensor coverage: the reference is CAMS and the
+labels come from the digital twin. Separately, forecast conformal bands remain
+under-nominal at 0.658–0.729; see the forecast section of `results/VALIDATION.md`.
 
 ## 7. Attribution is evaluated against the generator that made it
 
@@ -163,10 +162,10 @@ than left for a reader to discover.
   `capacity_modelled: false` and the console says so instead of inventing a
   deferral time.
 - **The queue is a page, not the whole backlog.** The run keeps the 200 highest
-  priority dispatches out of 8,047, and the filters apply inside that page. The
+  priority dispatches out of 8,060, and the filters apply inside that page. The
   displayed totals distinguish the page from the run for exactly this reason.
 - **Evidence packs cover the queue head (60), not every dispatch.** Writing
-  8,047 JSON files into a git repository is a poor trade; the rows without a pack
+  8,060 JSON files into a git repository is a poor trade; the rows without a pack
   say `no pack` rather than pretending otherwise.
 - The console renders numbers; it never recomputes them. Skill, coverage,
   calibration and attribution are read from the run payload and are subject to
