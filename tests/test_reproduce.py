@@ -26,16 +26,16 @@ def base_payload() -> dict:
         },
         "calibration": [{"node": "rajkot-00", "after": {"mae": 3.20}},
                         {"node": "rajkot-01", "after": {"mae": 3.22}}],
-        "attribution": {"accuracy": 0.6004},
+        "attribution": {"accuracy": 0.5974},
         "forecast": [
             {"horizon_h": 1, "skill_vs_persistence": -0.0278},
             {"horizon_h": 3, "skill_vs_persistence": -0.092},
             {"horizon_h": 6, "skill_vs_persistence": -0.0162},
         ],
         "response": {
-            "actions": 8047, "suppressed": 62833,
-            "suppressed_by_gate": {"persistence": 3029, "source": 25717},
-            "queue": {"total": 8047, "items": []},
+            "actions": 8060, "suppressed": 62820,
+            "suppressed_by_gate": {"source": 25735, "persistence": 3020, "dwell": 5486, "hysteresis": 26586, "uncertainty": 1993},
+            "queue": {"total": 8060, "items": []},
             "sample_actions": [{"id": "A1"}],
         },
         "sample_actions": [{"id": "A1"}],
@@ -54,10 +54,10 @@ def test_an_identical_payload_reproduces():
 
 
 def test_a_count_that_moved_is_a_failure_with_no_tolerance():
-    """8,047 dispatches either reproduces or it does not. A tolerance on an
+    """8,060 dispatches either reproduces or it does not. A tolerance on an
     integer is a tolerance on a bug."""
     fresh = base_payload()
-    fresh["response"]["actions"] = 8046
+    fresh["response"]["actions"] = 8059
     checks = by_name(compare(base_payload(), fresh))
     assert checks["dispatches"].ok is False
     assert checks["dispatches"].tolerance is None
@@ -66,7 +66,7 @@ def test_a_count_that_moved_is_a_failure_with_no_tolerance():
 
 def test_a_gate_total_that_moved_is_a_failure():
     fresh = base_payload()
-    fresh["response"]["suppressed_by_gate"]["dwell"] = 5502
+    fresh["response"]["suppressed_by_gate"]["dwell"] = 5487
     checks = by_name(compare(base_payload(), fresh))
     assert checks["suppressions by gate"].ok is False
     assert checks["suppressions by gate"].detail == "moved"
@@ -157,8 +157,8 @@ def test_the_cli_exposes_verify_and_defaults_to_the_committed_payload():
     assert args.days == 92
 
 
-def fake_result(actions: int = 8047, forecast_skill_1: float = -0.0278,
-                forecast_skill_6: float = -0.0162, attribution_accuracy: float = 0.6004):
+def fake_result(actions: int = 8060, forecast_skill_1: float = -0.0278,
+                forecast_skill_6: float = -0.0162, attribution_accuracy: float = 0.5974):
     """A RunResult stand-in that produces a payload-shaped dict.
 
     Each numeric field is parametrisable so a test that wants to break one
@@ -174,12 +174,12 @@ def fake_result(actions: int = 8047, forecast_skill_1: float = -0.0278,
         transfer={}, attribution={"accuracy": attribution_accuracy},
         forecast=[{"horizon_h": 1, "skill_vs_persistence": forecast_skill_1},
                   {"horizon_h": 6, "skill_vs_persistence": forecast_skill_6}],
-        response={"actions": actions, "suppressed": 62833,
-                  "suppressed_by_gate": {"persistence": 3029, "source": 25717},
-                  "queue": {"total": 8047}, "sample_actions": []},
+        response={"actions": actions, "suppressed": 62820,
+                  "suppressed_by_gate": {"source": 25735, "persistence": 3020, "dwell": 5486, "hysteresis": 26586, "uncertainty": 1993},
+                  "queue": {"total": 8060}, "sample_actions": []},
         drift={}, shares=[], equal_cost={})
 
-fake_result_matches_committed = fake_result(8047, -0.0278, -0.0162, 0.6004)
+fake_result_matches_committed = fake_result(8060, -0.0278, -0.0162, 0.5974)
 
 
 def test_verify_exits_non_zero_and_says_which_number_moved(tmp_path, monkeypatch,
@@ -243,15 +243,3 @@ def test_verify_reproduces_exact_counts_and_digest(tmp_path, monkeypatch, capsys
     checks = compare(fresh_loaded, fresh_payload)
     assert checks and all(check.ok for check in checks)
     assert fresh_loaded["provenance"]["fingerprint"] == "abc123"
-
-
-def test_the_cli_exposes_verify_and_defaults_to_the_committed_payload():
-    from setu import cli
-
-    args = cli.build_parser().parse_args(["verify"])
-    assert args.func is cli._cmd_verify
-    assert Path(args.against).name == "validation.json"
-    assert args.threshold is None, (
-        "verify must default to the level the committed run used, not to 60: "
-        "replaying 15 ug/m3 numbers at the NAAQS limit compares two experiments")
-    assert args.days == 92
