@@ -213,8 +213,12 @@ class SourceClassifier:
         # scikit-learn removed `multi_class` in 1.9 - multinomial is now the
         # only behaviour for lbfgs with more than two classes. Fall back for
         # older installs so a clone works either way.
-        common = dict(C=self.c_param, max_iter=2000, class_weight="balanced",
-                      random_state=self.random_state)
+        # A loose optimizer stop can leave runner-dependent coefficient drift
+        # large enough to flip source labels at the response posterior floor.
+        # Tight convergence makes the fitted convex objective materially less
+        # sensitive to floating-point differences between CI hosts.
+        common = dict(C=self.c_param, max_iter=10000, tol=1e-10,
+                      class_weight="balanced", random_state=self.random_state)
         try:
             self._model = LogisticRegression(**common)
         except TypeError:  # pragma: no cover - depends on installed version
