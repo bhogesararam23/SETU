@@ -9,11 +9,6 @@ on:
     branches: [main, vibe/**, "milestone-*/**"]
   pull_request:
     branches: [main]
-  workflow_dispatch:
-
-
-permissions:
-  contents: write
 
 # Make Python's hash-based iteration and numerical kernels reproducible across
 # push and pull_request runners. Exact response counts are scientific outputs.
@@ -123,49 +118,6 @@ jobs:
           # fails on a moved count, a moved digest, or a metric outside its
           # stated tolerance. The action level is read from the payload.
           python -m setu verify --days 92
-
-      # Preserve the freshly generated report even when verify fails, so a
-      # changed model can be reviewed and its baseline regenerated from output.
-      - name: Regenerate validation snapshot for review
-        if: always()
-        env:
-          PYTHONPATH: src
-          SETU_CACHE_DIR: data/fixtures/upstream
-          SETU_OFFLINE: 1
-        run: python -m setu run --days 92 --threshold 15
-
-      - name: Upload regenerated validation snapshot
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: setu-validation-${{ github.run_id }}
-          path: |
-            results/validation.json
-            results/validation.md
-            results/evidence/*.json
-          if-no-files-found: error
-
-      - name: Commit regenerated baseline and dispatch verification
-        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          GH_TOKEN: ${{ github.token }}
-          HEAD_REF: ${{ github.head_ref }}
-        run: |
-          mkdir -p /tmp/setu-generated
-          cp -a results/validation.json results/validation.md results/evidence /tmp/setu-generated/
-          git fetch origin "$HEAD_REF"
-          git checkout -B "$HEAD_REF" "origin/$HEAD_REF"
-          cp -a /tmp/setu-generated/validation.json results/validation.json
-          cp -a /tmp/setu-generated/validation.md results/validation.md
-          rm -rf results/evidence
-          cp -a /tmp/setu-generated/evidence results/evidence
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/validation.json results/validation.md results/evidence
-          if git diff --cached --quiet; then echo "Validation baseline already current"; exit 0; fi
-          git commit -m "Regenerate validation baseline for converged classifier"
-          git push origin "HEAD:refs/heads/$HEAD_REF"
-          gh workflow run ci.yml --ref "$HEAD_REF"
 
   refresh-validation-baseline:
     name: Refresh validation baseline (one-shot)
