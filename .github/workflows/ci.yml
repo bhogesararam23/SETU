@@ -107,6 +107,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Inspect deterministic runtime
+        run: |
+          uname -a
+          lscpu
+          python - <<'PY'
+          import platform, numpy, scipy, sklearn, threadpoolctl
+          print("platform:", platform.platform())
+          print("machine:", platform.machine(), platform.processor())
+          print("numpy:", numpy.__version__)
+          print("scipy:", scipy.__version__)
+          print("sklearn:", sklearn.__version__)
+          print("threadpools:", threadpoolctl.threadpool_info())
+          numpy.show_config()
+          PY
       - name: Replay from snapshot and compare
         env:
           PYTHONPATH: src
