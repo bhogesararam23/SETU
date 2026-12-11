@@ -209,7 +209,7 @@ def test_verify_exits_zero_when_the_replay_matches(tmp_path, monkeypatch, capsys
 
     path = tmp_path / "validation.json"
     path.write_text(json.dumps(base_payload()), encoding="utf-8")
-    monkeypatch.setattr(cli, "run_pipeline", lambda *a, **k: fake_result_matches_committed())
+    monkeypatch.setattr(cli, "run_pipeline", lambda *a, **k: fake_result())
 
     rc = cli._cmd_verify(SimpleNamespace(
         site="rajkot", days=92, nodes=None, threshold=None,
@@ -228,16 +228,21 @@ def test_verify_reproduces_exact_counts_and_digest(tmp_path, monkeypatch, capsys
     from setu.reproduce import load_committed
 
     path = tmp_path / "validation.json"
-    path.write_text(json.dumps(base_payload()), encoding="utf-8")
-    fresh = base_payload()
-    monkeypatch.setattr(cli, "run_pipeline", lambda *a, **k: SimpleNamespace(**fresh))
+    result = fake_result()
+    committed = report.payload(result)
+    path.write_text(json.dumps(committed), encoding="utf-8")
+    monkeypatch.setattr(cli, "run_pipeline", lambda *a, **k: fake_result())
+
     rc = cli._cmd_verify(SimpleNamespace(
         site="rajkot", days=92, nodes=None, threshold=None,
         against=str(path), verbose=False))
     assert rc == 0
 
     fresh_loaded = load_committed(path)
-    assert compare(fresh_loaded, fresh)[0].ok is True
+    fresh_payload = report.payload(result)
+    checks = compare(fresh_loaded, fresh_payload)
+    assert checks and all(check.ok for check in checks)
+    assert fresh_loaded["provenance"]["fingerprint"] == "abc123"
 
 
 def test_the_cli_exposes_verify_and_defaults_to_the_committed_payload():
