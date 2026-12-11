@@ -10,6 +10,15 @@ on:
   pull_request:
     branches: [main]
 
+# Make Python's hash-based iteration and numerical kernels reproducible across
+# push and pull_request runners. Exact response counts are scientific outputs.
+env:
+  PYTHONHASHSEED: "0"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+
 jobs:
   test:
     name: Test suite
