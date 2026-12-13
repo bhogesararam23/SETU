@@ -1,0 +1,38 @@
+{
+  "runs": {
+    "hardware": {
+      "command": "python -m setu study --only hardware",
+      "environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "SETU_OFFLINE": "1"
+      },
+      "generated_at": "2026-12-13T17:38:55Z",
+      "git": {
+        "branch": "feature/mie-optical-counter",
+        "commit": "af96506eeeef3b747a638f9e621e24c67c5a7ea1",
+        "dirty": false
+      },
+      "input_fingerprint": "3b267a55eb6ab2bc",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1"
+      },
+      "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "seeds": [
+        20261010,
+        7,
+        19,
+        101,
+        2027
+      ]
+    }
+  }
+}
