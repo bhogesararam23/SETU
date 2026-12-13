@@ -37,7 +37,7 @@ inputs:
 command: python -m setu study --only realdata
 boundaries:
   - Five sensors from one city, in a low-concentration European setting; the exact sign-flip test over 5 sensors cannot return a p-value below 1/16, so no result here can be significant at 0.05 without the Holm family being small.
-  - Only PM2.5 mass, RH and temperature are available: no size bins, no coarse channel, no gases. It validates the calibration layer and nothing about attribution or response.
+  - "Only PM2.5 mass, RH and temperature are available (no size bins, no coarse channel, no gases). It validates the calibration layer and nothing about attribution or response."
   - The reference is a regulatory monitor at one site; sensor placement relative to it is not described in the data.
   - Does not estimate performance in India or at high concentration.
 results: [results/study/realdata.json]
