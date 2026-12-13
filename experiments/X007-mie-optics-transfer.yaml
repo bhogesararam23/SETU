@@ -1,0 +1,42 @@
+id: X007
+title: Do the conclusions survive a sensor whose errors have a physical origin?
+status: preregistered
+registration: prospective
+question: >-
+  The base twin's sensor is a gain, an offset and a single humidity exponent. A
+  Mie-scattering optical particle counter (PSL-calibrated, with kappa-Koehler
+  growth and composition-dependent refractive index) errs in ways those
+  parameters cannot express. Scored on that sensor, does the calibration still
+  beat the cheaper corrections, how much accuracy does a classifier trained on
+  the base twin lose, and do the size-fraction channels still help?
+hypotheses:
+  - id: H1
+    statement: On the Mie twin the boosted calibration still has lower per-node MAE than raw, humidity-only and linear corrections.
+    falsified_if: Any of the three paired contrasts is not significant after Holm over the family of 3, or reverses sign.
+  - id: H2
+    statement: The humidity-only correction (one exponent, b = 0.20) is at least 1.5 times worse on the Mie twin than on the base twin, because the true humidity response depends on composition.
+    falsified_if: Its mean MAE on the Mie twin is less than 1.5 times its mean MAE on the base twin.
+  - id: H3
+    statement: A classifier trained on the base twin (sub-0.3 um bin zeroed, as deployed) loses at least 0.10 accuracy on the Mie twin relative to a classifier trained on the Mie twin.
+    falsified_if: The accuracy loss is below 0.10, or the paired sign-flip over nodes is not significant.
+  - id: H4
+    statement: Removing the size-fraction channels still lowers classifier accuracy on the Mie twin.
+    falsified_if: The paired contrast (full minus without size fraction, trained on the Mie twin) is not significant after Holm over the family of its 6 ablation contrasts, or the full model is not better.
+  - id: H5
+    statement: The reference-fitted boosted model's MAE on the Mie twin is at least twice its MAE on the base twin, so the base-twin figure was an upper bound on accuracy, not a typical value.
+    falsified_if: Boosted MAE on the Mie twin is below twice its MAE on the base twin.
+unit_of_inference: node
+analysis:
+  design: 16 nodes, as X001 and X002; forward-chaining folds for calibration, chronological 60/40 split for attribution; Mie twin built with the base twin's seed, sources and failures and hygroscopic_b = 0
+  test: paired sign-flip over nodes (exact enumeration)
+  family: H1 contrasts (3); H4 contrasts (6); H3 tested alone
+  correction: Holm, alpha 0.05, within each named family
+  interval: percentile bootstrap over nodes
+inputs:
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only hardware
+boundaries:
+  - The wavelength, detector window, refractive indices, hygroscopicity and densities are assumptions, not manufacturer data; a result is conditional on them.
+  - Spheres only; no coincidence, inlet losses or beam shape. Does not estimate the behaviour of any particular instrument.
+  - The Mie twin changes the optics only; sources, truth and node failures are shared, so it does not test misspecification of the source model.
+  - Does not estimate between-seed variance (see X004).
