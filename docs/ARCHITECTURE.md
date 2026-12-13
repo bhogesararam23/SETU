@@ -32,8 +32,10 @@ volume — computed in the cloud it inherits the reporting jitter of both channe
 ### Why the response is keyed to source rather than to concentration
 
 Because the same concentration from different sources needs opposite actions.
-Secondary inorganic aerosol was 32% of winter PM2.5 at the Delhi supersite and
-84% of it arrives from beyond 30 km (AQuaIM/DPCC, 2023). Dispatching a sweeper
+Secondary inorganic aerosol was a large share of winter PM2.5 at the Delhi
+supersite, and a government report (AQuaIM/DPCC, 2023) is quoted for 84% of it
+arriving from beyond 30 km; that report could not be retrieved, so the figure is
+not relied on. Dispatching a sweeper
 against advection spends the budget and forfeits the credibility. So
 `secondary` maps to an empty action list, deliberately, and the engine reports
 `refused_by_evidence` rather than inventing a lever.

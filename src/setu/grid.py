@@ -6,9 +6,10 @@ Two separate jobs, deliberately kept apart:
   * adjacency is physics - which nodes can deliver air to which, which changes
     hour by hour with the wind.
 
-The reason adjacency is not just "the four nearest nodes": 84% of Delhi's
-winter secondary inorganic aerosol arrives from more than 30 km away
-(AQuaIM / DPCC, 2023). A graph that treats every neighbour as symmetric will
+The reason adjacency is not just "the four nearest nodes": most of Delhi's
+winter secondary inorganic aerosol is reported to arrive from tens of
+kilometres away (a government report quotes 84% from beyond 30 km; the report
+could not be retrieved to verify it). A graph that treats every neighbour as symmetric will
 keep recommending local action against an imported problem, which is the most
 expensive mistake this system can make.
 """
