@@ -1,0 +1,1208 @@
+{
+  "attribution_mie": {
+    "chance": 0.2,
+    "classes": [
+      "construction",
+      "open_burning",
+      "road_dust",
+      "secondary",
+      "traffic_combustion"
+    ],
+    "contrasts": {
+      "full_minus_fixed_threshold_rule": {
+        "accuracy_gain": 0.478,
+        "ci_high": 0.558,
+        "ci_low": 0.413,
+        "clusters": 16,
+        "full_better": true,
+        "holm_family": 7,
+        "p": 3.05176e-05,
+        "p_floor": 3.05176e-05,
+        "p_holm": 0.000213623,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "full_minus_majority_class": {
+        "accuracy_gain": 0.419,
+        "ci_high": 0.465,
+        "ci_low": 0.38,
+        "clusters": 16,
+        "full_better": true,
+        "holm_family": 7,
+        "p": 3.05176e-05,
+        "p_floor": 3.05176e-05,
+        "p_holm": 0.000213623,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "full_minus_size_fraction_only": {
+        "accuracy_gain": 0.343,
+        "ci_high": 0.447,
+        "ci_low": 0.263,
+        "clusters": 16,
+        "full_better": true,
+        "holm_family": 7,
+        "p": 3.05176e-05,
+        "p_floor": 3.05176e-05,
+        "p_holm": 0.000213623,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "full_minus_without_gases": {
+        "accuracy_gain": 0.284,
+        "ci_high": 0.313,
+        "ci_low": 0.25,
+        "clusters": 16,
+        "full_better": true,
+        "holm_family": 7,
+        "p": 3.05176e-05,
+        "p_floor": 3.05176e-05,
+        "p_holm": 0.000213623,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "full_minus_without_size_fraction": {
+        "accuracy_gain": 0.144,
+        "ci_high": 0.162,
+        "ci_low": 0.122,
+        "clusters": 16,
+        "full_better": true,
+        "holm_family": 7,
+        "p": 3.05176e-05,
+        "p_floor": 3.05176e-05,
+        "p_holm": 0.000213623,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "full_minus_without_time_of_day": {
+        "accuracy_gain": -0.031,
+        "ci_high": -0.022,
+        "ci_low": -0.039,
+        "clusters": 16,
+        "full_better": false,
+        "holm_family": 7,
+        "p": 0.00012207,
+        "p_floor": 3.05176e-05,
+        "p_holm": 0.000244141,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "full_minus_without_weather": {
+        "accuracy_gain": 0.015,
+        "ci_high": 0.024,
+        "ci_low": 0.008,
+        "clusters": 16,
+        "full_better": true,
+        "holm_family": 7,
+        "p": 0.00012207,
+        "p_floor": 3.05176e-05,
+        "p_holm": 0.000244141,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      }
+    },
+    "nodes": 16,
+    "note": "Labels are the digital twin's injected sources; accuracy is recovery of a known signal, not agreement with a field receptor study.",
+    "reject_classes": [
+      "mixed",
+      "regional_background"
+    ],
+    "test_hours": 11344,
+    "train_hours": 17008,
+    "variants": {
+      "fixed_threshold_rule": {
+        "accuracy": 0.4332,
+        "accuracy_by_node": {
+          "ci_high": 0.51,
+          "ci_low": 0.338,
+          "mean": 0.435,
+          "n": 16,
+          "sd": 0.183
+        },
+        "balanced_accuracy": 0.3149,
+        "macro_f1": 0.1721,
+        "rule": {
+          "fallback": "secondary",
+          "threshold": 0.19,
+          "train_accuracy": 0.5339
+        },
+        "scored_hours": 5127
+      },
+      "full": {
+        "accuracy": 0.912,
+        "accuracy_by_node": {
+          "ci_high": 0.927,
+          "ci_low": 0.893,
+          "mean": 0.912,
+          "n": 16,
+          "sd": 0.036
+        },
+        "balanced_accuracy": 0.9202,
+        "log_loss": 1.0791,
+        "macro_f1": 0.6974,
+        "scored_hours": 5127
+      },
+      "majority_class": {
+        "accuracy": 0.4853,
+        "accuracy_by_node": {
+          "ci_high": 0.527,
+          "ci_low": 0.45,
+          "mean": 0.493,
+          "n": 16,
+          "sd": 0.082
+        },
+        "balanced_accuracy": 0.25,
+        "macro_f1": 0.1307,
+        "scored_hours": 5127
+      },
+      "size_fraction_only": {
+        "accuracy": 0.5744,
+        "accuracy_by_node": {
+          "ci_high": 0.662,
+          "ci_low": 0.447,
+          "mean": 0.569,
+          "n": 16,
+          "sd": 0.229
+        },
+        "balanced_accuracy": 0.6404,
+        "log_loss": 1.1513,
+        "macro_f1": 0.4513,
+        "scored_hours": 5127
+      },
+      "without_gases": {
+        "accuracy": 0.6337,
+        "accuracy_by_node": {
+          "ci_high": 0.666,
+          "ci_low": 0.595,
+          "mean": 0.628,
+          "n": 16,
+          "sd": 0.075
+        },
+        "balanced_accuracy": 0.7277,
+        "log_loss": 1.3746,
+        "macro_f1": 0.4688,
+        "scored_hours": 5127
+      },
+      "without_size_fraction": {
+        "accuracy": 0.7669,
+        "accuracy_by_node": {
+          "ci_high": 0.78,
+          "ci_low": 0.756,
+          "mean": 0.768,
+          "n": 16,
+          "sd": 0.025
+        },
+        "balanced_accuracy": 0.7704,
+        "log_loss": 1.9392,
+        "macro_f1": 0.593,
+        "scored_hours": 5127
+      },
+      "without_time_of_day": {
+        "accuracy": 0.9421,
+        "accuracy_by_node": {
+          "ci_high": 0.963,
+          "ci_low": 0.918,
+          "mean": 0.943,
+          "n": 16,
+          "sd": 0.048
+        },
+        "balanced_accuracy": 0.9353,
+        "log_loss": 0.5175,
+        "macro_f1": 0.7302,
+        "scored_hours": 5127
+      },
+      "without_weather": {
+        "accuracy": 0.8972,
+        "accuracy_by_node": {
+          "ci_high": 0.917,
+          "ci_low": 0.87,
+          "mean": 0.897,
+          "n": 16,
+          "sd": 0.05
+        },
+        "balanced_accuracy": 0.914,
+        "log_loss": 1.013,
+        "macro_f1": 0.6887,
+        "scored_hours": 5127
+      }
+    }
+  },
+  "calibration_ideal": {
+    "contrasts": {
+      "boosted_minus_humidity_mae": {
+        "boosted_better": true,
+        "ci_high": -1.877,
+        "ci_low": -3.873,
+        "clusters": 14,
+        "holm_family": 3,
+        "mean": -2.832,
+        "p": 0.00012207,
+        "p_floor": 0.00012207,
+        "p_holm": 0.000366211,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "boosted_minus_linear_mae": {
+        "boosted_better": true,
+        "ci_high": -1.46,
+        "ci_low": -2.092,
+        "clusters": 14,
+        "holm_family": 3,
+        "mean": -1.747,
+        "p": 0.00012207,
+        "p_floor": 0.00012207,
+        "p_holm": 0.000366211,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "boosted_minus_raw_mae": {
+        "boosted_better": true,
+        "ci_high": -6.468,
+        "ci_low": -10.331,
+        "clusters": 14,
+        "holm_family": 3,
+        "mean": -8.336,
+        "p": 0.00012207,
+        "p_floor": 0.00012207,
+        "p_holm": 0.000366211,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      }
+    },
+    "epa_targets": {
+      "intercept": [
+        -5.0,
+        5.0
+      ],
+      "nrmse_max": 0.3,
+      "r2_min": 0.7,
+      "rmse_max": 7.0,
+      "slope": [
+        0.65,
+        1.35
+      ]
+    },
+    "folds": 5,
+    "methods": {
+      "boosted": {
+        "bias": {
+          "ci_high": -0.06,
+          "ci_low": -0.077,
+          "mean": -0.069,
+          "n": 14,
+          "sd": 0.017
+        },
+        "coverage": {
+          "ci_high": 0.855,
+          "ci_low": 0.844,
+          "mean": 0.849,
+          "n": 14,
+          "sd": 0.011
+        },
+        "epa_all": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "epa_error": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "epa_intercept": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "epa_r2": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "epa_slope": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "intercept": {
+          "ci_high": 0.467,
+          "ci_low": 0.412,
+          "mean": 0.441,
+          "n": 14,
+          "sd": 0.055
+        },
+        "mae": {
+          "ci_high": 0.305,
+          "ci_low": 0.293,
+          "mean": 0.299,
+          "n": 14,
+          "sd": 0.012
+        },
+        "nodes": 14,
+        "pearson_r2": {
+          "ci_high": 0.988,
+          "ci_low": 0.984,
+          "mean": 0.985,
+          "n": 14,
+          "sd": 0.004
+        },
+        "r2": {
+          "ci_high": 0.985,
+          "ci_low": 0.98,
+          "mean": 0.982,
+          "n": 14,
+          "sd": 0.005
+        },
+        "rmse": {
+          "ci_high": 0.95,
+          "ci_low": 0.907,
+          "mean": 0.927,
+          "n": 14,
+          "sd": 0.043
+        },
+        "slope": {
+          "ci_high": 0.974,
+          "ci_low": 0.968,
+          "mean": 0.97,
+          "n": 14,
+          "sd": 0.006
+        },
+        "threshold_accuracy": {
+          "ci_high": 0.993,
+          "ci_low": 0.991,
+          "mean": 0.992,
+          "n": 14,
+          "sd": 0.002
+        }
+      },
+      "humidity": {
+        "bias": {
+          "ci_high": 2.712,
+          "ci_low": -1.015,
+          "mean": 0.879,
+          "n": 14,
+          "sd": 3.674
+        },
+        "epa_all": {
+          "ci_high": 0.957,
+          "ci_low": 0.671,
+          "mean": 0.829,
+          "n": 14,
+          "sd": 0.27
+        },
+        "epa_error": {
+          "ci_high": 1.0,
+          "ci_low": 0.728,
+          "mean": 0.871,
+          "n": 14,
+          "sd": 0.267
+        },
+        "epa_intercept": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "epa_r2": {
+          "ci_high": 1.0,
+          "ci_low": 0.929,
+          "mean": 0.971,
+          "n": 14,
+          "sd": 0.073
+        },
+        "epa_slope": {
+          "ci_high": 1.0,
+          "ci_low": 0.829,
+          "mean": 0.929,
+          "n": 14,
+          "sd": 0.168
+        },
+        "intercept": {
+          "ci_high": 1.095,
+          "ci_low": 0.567,
+          "mean": 0.841,
+          "n": 14,
+          "sd": 0.528
+        },
+        "mae": {
+          "ci_high": 4.173,
+          "ci_low": 2.172,
+          "mean": 3.131,
+          "n": 14,
+          "sd": 1.976
+        },
+        "nodes": 14,
+        "pearson_r2": {
+          "ci_high": 0.991,
+          "ci_low": 0.917,
+          "mean": 0.957,
+          "n": 14,
+          "sd": 0.075
+        },
+        "r2": {
+          "ci_high": 0.813,
+          "ci_low": 0.446,
+          "mean": 0.643,
+          "n": 14,
+          "sd": 0.365
+        },
+        "rmse": {
+          "ci_high": 4.818,
+          "ci_low": 2.504,
+          "mean": 3.603,
+          "n": 14,
+          "sd": 2.309
+        },
+        "slope": {
+          "ci_high": 1.114,
+          "ci_low": 0.901,
+          "mean": 1.006,
+          "n": 14,
+          "sd": 0.208
+        },
+        "threshold_accuracy": {
+          "ci_high": 0.891,
+          "ci_low": 0.803,
+          "mean": 0.848,
+          "n": 14,
+          "sd": 0.088
+        }
+      },
+      "linear": {
+        "bias": {
+          "ci_high": 1.238,
+          "ci_low": 0.804,
+          "mean": 0.998,
+          "n": 14,
+          "sd": 0.432
+        },
+        "epa_all": {
+          "ci_high": 0.829,
+          "ci_low": 0.7,
+          "mean": 0.771,
+          "n": 14,
+          "sd": 0.133
+        },
+        "epa_error": {
+          "ci_high": 1.0,
+          "ci_low": 0.957,
+          "mean": 0.986,
+          "n": 14,
+          "sd": 0.053
+        },
+        "epa_intercept": {
+          "ci_high": 0.857,
+          "ci_low": 0.771,
+          "mean": 0.814,
+          "n": 14,
+          "sd": 0.095
+        },
+        "epa_r2": {
+          "ci_high": 1.0,
+          "ci_low": 0.857,
+          "mean": 0.943,
+          "n": 14,
+          "sd": 0.145
+        },
+        "epa_slope": {
+          "ci_high": 1.0,
+          "ci_low": 0.929,
+          "mean": 0.971,
+          "n": 14,
+          "sd": 0.073
+        },
+        "intercept": {
+          "ci_high": 2.431,
+          "ci_low": 1.461,
+          "mean": 1.901,
+          "n": 14,
+          "sd": 0.979
+        },
+        "mae": {
+          "ci_high": 2.397,
+          "ci_low": 1.756,
+          "mean": 2.046,
+          "n": 14,
+          "sd": 0.639
+        },
+        "nodes": 14,
+        "pearson_r2": {
+          "ci_high": 0.929,
+          "ci_low": 0.856,
+          "mean": 0.897,
+          "n": 14,
+          "sd": 0.075
+        },
+        "r2": {
+          "ci_high": 0.875,
+          "ci_low": 0.784,
+          "mean": 0.834,
+          "n": 14,
+          "sd": 0.093
+        },
+        "rmse": {
+          "ci_high": 3.385,
+          "ci_low": 2.461,
+          "mean": 2.866,
+          "n": 14,
+          "sd": 0.92
+        },
+        "slope": {
+          "ci_high": 0.994,
+          "ci_low": 0.926,
+          "mean": 0.962,
+          "n": 14,
+          "sd": 0.067
+        },
+        "threshold_accuracy": {
+          "ci_high": 0.905,
+          "ci_low": 0.875,
+          "mean": 0.891,
+          "n": 14,
+          "sd": 0.03
+        }
+      },
+      "raw": {
+        "bias": {
+          "ci_high": 10.356,
+          "ci_low": 5.439,
+          "mean": 7.935,
+          "n": 14,
+          "sd": 4.867
+        },
+        "epa_all": {
+          "ci_high": 0.329,
+          "ci_low": 0.1,
+          "mean": 0.214,
+          "n": 14,
+          "sd": 0.228
+        },
+        "epa_error": {
+          "ci_high": 0.5,
+          "ci_low": 0.171,
+          "mean": 0.329,
+          "n": 14,
+          "sd": 0.32
+        },
+        "epa_intercept": {
+          "ci_high": 1.0,
+          "ci_low": 0.829,
+          "mean": 0.914,
+          "n": 14,
+          "sd": 0.17
+        },
+        "epa_r2": {
+          "ci_high": 1.0,
+          "ci_low": 0.757,
+          "mean": 0.9,
+          "n": 14,
+          "sd": 0.257
+        },
+        "epa_slope": {
+          "ci_high": 0.7,
+          "ci_low": 0.386,
+          "mean": 0.543,
+          "n": 14,
+          "sd": 0.318
+        },
+        "intercept": {
+          "ci_high": 2.69,
+          "ci_low": 1.265,
+          "mean": 2.036,
+          "n": 14,
+          "sd": 1.429
+        },
+        "mae": {
+          "ci_high": 10.632,
+          "ci_low": 6.77,
+          "mean": 8.635,
+          "n": 14,
+          "sd": 3.76
+        },
+        "nodes": 14,
+        "pearson_r2": {
+          "ci_high": 0.852,
+          "ci_low": 0.778,
+          "mean": 0.818,
+          "n": 14,
+          "sd": 0.077
+        },
+        "r2": {
+          "ci_high": -0.5,
+          "ci_low": -2.418,
+          "mean": -1.372,
+          "n": 14,
+          "sd": 1.911
+        },
+        "rmse": {
+          "ci_high": 12.418,
+          "ci_low": 8.351,
+          "mean": 10.295,
+          "n": 14,
+          "sd": 4.031
+        },
+        "slope": {
+          "ci_high": 1.445,
+          "ci_low": 1.177,
+          "mean": 1.31,
+          "n": 14,
+          "sd": 0.264
+        },
+        "threshold_accuracy": {
+          "ci_high": 0.76,
+          "ci_low": 0.665,
+          "mean": 0.712,
+          "n": 14,
+          "sd": 0.092
+        }
+      }
+    },
+    "nodes": [
+      "rajkot-00",
+      "rajkot-01",
+      "rajkot-02",
+      "rajkot-05",
+      "rajkot-07",
+      "rajkot-08",
+      "rajkot-10",
+      "rajkot-11",
+      "rajkot-12",
+      "rajkot-13",
+      "rajkot-15",
+      "rajkot-16",
+      "rajkot-17",
+      "rajkot-18"
+    ],
+    "note": "Reference is the digital twin's ground truth; EPA targets are applied to algorithm output, not to an instrument.",
+    "threshold_ugm3": 15.0
+  },
+  "calibration_mie": {
+    "contrasts": {
+      "boosted_minus_humidity_mae": {
+        "boosted_better": true,
+        "ci_high": -8.013,
+        "ci_low": -9.35,
+        "clusters": 14,
+        "holm_family": 3,
+        "mean": -8.658,
+        "p": 0.00012207,
+        "p_floor": 0.00012207,
+        "p_holm": 0.000366211,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "boosted_minus_linear_mae": {
+        "boosted_better": true,
+        "ci_high": -5.041,
+        "ci_low": -6.615,
+        "clusters": 14,
+        "holm_family": 3,
+        "mean": -5.683,
+        "p": 0.00012207,
+        "p_floor": 0.00012207,
+        "p_holm": 0.000366211,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      },
+      "boosted_minus_raw_mae": {
+        "boosted_better": true,
+        "ci_high": -13.786,
+        "ci_low": -17.526,
+        "clusters": 14,
+        "holm_family": 3,
+        "mean": -15.56,
+        "p": 0.00012207,
+        "p_floor": 0.00012207,
+        "p_holm": 0.000366211,
+        "significant_after_holm": true,
+        "test": "paired sign-flip (exact)",
+        "unit": "node"
+      }
+    },
+    "epa_targets": {
+      "intercept": [
+        -5.0,
+        5.0
+      ],
+      "nrmse_max": 0.3,
+      "r2_min": 0.7,
+      "rmse_max": 7.0,
+      "slope": [
+        0.65,
+        1.35
+      ]
+    },
+    "folds": 5,
+    "methods": {
+      "boosted": {
+        "bias": {
+          "ci_high": -0.514,
+          "ci_low": -0.698,
+          "mean": -0.614,
+          "n": 14,
+          "sd": 0.181
+        },
+        "coverage": {
+          "ci_high": 0.631,
+          "ci_low": 0.597,
+          "mean": 0.614,
+          "n": 14,
+          "sd": 0.034
+        },
+        "epa_all": {
+          "ci_high": 0.871,
+          "ci_low": 0.8,
+          "mean": 0.829,
+          "n": 14,
+          "sd": 0.073
+        },
+        "epa_error": {
+          "ci_high": 0.957,
+          "ci_low": 0.843,
+          "mean": 0.9,
+          "n": 14,
+          "sd": 0.104
+        },
+        "epa_intercept": {
+          "ci_high": 0.871,
+          "ci_low": 0.8,
+          "mean": 0.829,
+          "n": 14,
+          "sd": 0.073
+        },
+        "epa_r2": {
+          "ci_high": 0.929,
+          "ci_low": 0.829,
+          "mean": 0.871,
+          "n": 14,
+          "sd": 0.099
+        },
+        "epa_slope": {
+          "ci_high": 0.871,
+          "ci_low": 0.8,
+          "mean": 0.829,
+          "n": 14,
+          "sd": 0.073
+        },
+        "intercept": {
+          "ci_high": 1.889,
+          "ci_low": 1.348,
+          "mean": 1.65,
+          "n": 14,
+          "sd": 0.545
+        },
+        "mae": {
+          "ci_high": 1.335,
+          "ci_low": 1.247,
+          "mean": 1.293,
+          "n": 14,
+          "sd": 0.086
+        },
+        "nodes": 14,
+        "pearson_r2": {
+          "ci_high": 0.933,
+          "ci_low": 0.907,
+          "mean": 0.919,
+          "n": 14,
+          "sd": 0.026
+        },
+        "r2": {
+          "ci_high": 0.914,
+          "ci_low": 0.878,
+          "mean": 0.894,
+          "n": 14,
+          "sd": 0.036
+        },
+        "rmse": {
+          "ci_high": 2.274,
+          "ci_low": 2.122,
+          "mean": 2.2,
+          "n": 14,
+          "sd": 0.151
+        },
+        "slope": {
+          "ci_high": 0.895,
+          "ci_low": 0.851,
+          "mean": 0.87,
+          "n": 14,
+          "sd": 0.043
+        },
+        "threshold_accuracy": {
+          "ci_high": 0.963,
+          "ci_low": 0.957,
+          "mean": 0.96,
+          "n": 14,
+          "sd": 0.006
+        }
+      },
+      "humidity": {
+        "bias": {
+          "ci_high": 4.607,
+          "ci_low": -0.169,
+          "mean": 2.265,
+          "n": 14,
+          "sd": 4.633
+        },
+        "epa_all": {
+          "ci_high": 0.171,
+          "ci_low": 0.057,
+          "mean": 0.114,
+          "n": 14,
+          "sd": 0.103
+        },
+        "epa_error": {
+          "ci_high": 0.2,
+          "ci_low": 0.129,
+          "mean": 0.171,
+          "n": 14,
+          "sd": 0.073
+        },
+        "epa_intercept": {
+          "ci_high": 0.257,
+          "ci_low": 0.171,
+          "mean": 0.214,
+          "n": 14,
+          "sd": 0.095
+        },
+        "epa_r2": {
+          "ci_high": 0.2,
+          "ci_low": 0.114,
+          "mean": 0.157,
+          "n": 14,
+          "sd": 0.085
+        },
+        "epa_slope": {
+          "ci_high": 0.314,
+          "ci_low": 0.114,
+          "mean": 0.214,
+          "n": 14,
+          "sd": 0.199
+        },
+        "intercept": {
+          "ci_high": 13.99,
+          "ci_low": 11.595,
+          "mean": 12.85,
+          "n": 14,
+          "sd": 2.373
+        },
+        "mae": {
+          "ci_high": 10.63,
+          "ci_low": 9.324,
+          "mean": 9.951,
+          "n": 14,
+          "sd": 1.302
+        },
+        "nodes": 14,
+        "pearson_r2": {
+          "ci_high": 0.211,
+          "ci_low": 0.163,
+          "mean": 0.188,
+          "n": 14,
+          "sd": 0.047
+        },
+        "r2": {
+          "ci_high": -3.686,
+          "ci_low": -6.889,
+          "mean": -5.212,
+          "n": 14,
+          "sd": 3.125
+        },
+        "rmse": {
+          "ci_high": 19.569,
+          "ci_low": 16.088,
+          "mean": 17.798,
+          "n": 14,
+          "sd": 3.415
+        },
+        "slope": {
+          "ci_high": 0.506,
+          "ci_low": 0.373,
+          "mean": 0.438,
+          "n": 14,
+          "sd": 0.131
+        },
+        "threshold_accuracy": {
+          "ci_high": 0.798,
+          "ci_low": 0.677,
+          "mean": 0.738,
+          "n": 14,
+          "sd": 0.118
+        }
+      },
+      "linear": {
+        "bias": {
+          "ci_high": -0.453,
+          "ci_low": -0.671,
+          "mean": -0.567,
+          "n": 14,
+          "sd": 0.217
+        },
+        "epa_all": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "epa_error": {
+          "ci_high": 0.257,
+          "ci_low": 0.143,
+          "mean": 0.2,
+          "n": 14,
+          "sd": 0.111
+        },
+        "epa_intercept": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "epa_r2": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 14,
+          "sd": 0.0
+        },
+        "epa_slope": {
+          "ci_high": 0.2,
+          "ci_low": 0.129,
+          "mean": 0.171,
+          "n": 14,
+          "sd": 0.073
+        },
+        "intercept": {
+          "ci_high": 14.868,
+          "ci_low": 12.008,
+          "mean": 13.165,
+          "n": 14,
+          "sd": 2.893
+        },
+        "mae": {
+          "ci_high": 7.9,
+          "ci_low": 6.355,
+          "mean": 6.976,
+          "n": 14,
+          "sd": 1.569
+        },
+        "nodes": 14,
+        "pearson_r2": {
+          "ci_high": 0.144,
+          "ci_low": 0.105,
+          "mean": 0.128,
+          "n": 14,
+          "sd": 0.039
+        },
+        "r2": {
+          "ci_high": -0.623,
+          "ci_low": -0.845,
+          "mean": -0.752,
+          "n": 14,
+          "sd": 0.223
+        },
+        "rmse": {
+          "ci_high": 10.863,
+          "ci_low": 8.639,
+          "mean": 9.537,
+          "n": 14,
+          "sd": 2.254
+        },
+        "slope": {
+          "ci_high": 0.314,
+          "ci_low": 0.219,
+          "mean": 0.275,
+          "n": 14,
+          "sd": 0.096
+        },
+        "threshold_accuracy": {
+          "ci_high": 0.611,
+          "ci_low": 0.599,
+          "mean": 0.605,
+          "n": 14,
+          "sd": 0.012
+        }
+      },
+      "raw": {
+        "bias": {
+          "ci_high": 16.721,
+          "ci_low": 9.599,
+          "mean": 13.193,
+          "n": 14,
+          "sd": 6.96
+        },
+        "epa_all": {
+          "ci_high": 0.129,
+          "ci_low": 0.029,
+          "mean": 0.071,
+          "n": 14,
+          "sd": 0.099
+        },
+        "epa_error": {
+          "ci_high": 0.2,
+          "ci_low": 0.157,
+          "mean": 0.186,
+          "n": 14,
+          "sd": 0.053
+        },
+        "epa_intercept": {
+          "ci_high": 0.157,
+          "ci_low": 0.043,
+          "mean": 0.1,
+          "n": 14,
+          "sd": 0.104
+        },
+        "epa_r2": {
+          "ci_high": 0.171,
+          "ci_low": 0.071,
+          "mean": 0.129,
+          "n": 14,
+          "sd": 0.099
+        },
+        "epa_slope": {
+          "ci_high": 0.514,
+          "ci_low": 0.185,
+          "mean": 0.343,
+          "n": 14,
+          "sd": 0.337
+        },
+        "intercept": {
+          "ci_high": 25.646,
+          "ci_low": 20.876,
+          "mean": 23.338,
+          "n": 14,
+          "sd": 4.699
+        },
+        "mae": {
+          "ci_high": 18.799,
+          "ci_low": 15.077,
+          "mean": 16.852,
+          "n": 14,
+          "sd": 3.666
+        },
+        "nodes": 14,
+        "pearson_r2": {
+          "ci_high": 0.181,
+          "ci_low": 0.112,
+          "mean": 0.148,
+          "n": 14,
+          "sd": 0.068
+        },
+        "r2": {
+          "ci_high": -20.571,
+          "ci_low": -37.724,
+          "mean": -28.838,
+          "n": 14,
+          "sd": 16.901
+        },
+        "rmse": {
+          "ci_high": 42.784,
+          "ci_low": 33.026,
+          "mean": 37.913,
+          "n": 14,
+          "sd": 9.546
+        },
+        "slope": {
+          "ci_high": 0.537,
+          "ci_low": 0.395,
+          "mean": 0.464,
+          "n": 14,
+          "sd": 0.139
+        },
+        "threshold_accuracy": {
+          "ci_high": 0.806,
+          "ci_low": 0.73,
+          "mean": 0.768,
+          "n": 14,
+          "sd": 0.077
+        }
+      }
+    },
+    "nodes": [
+      "rajkot-00",
+      "rajkot-01",
+      "rajkot-02",
+      "rajkot-05",
+      "rajkot-07",
+      "rajkot-08",
+      "rajkot-10",
+      "rajkot-11",
+      "rajkot-12",
+      "rajkot-13",
+      "rajkot-15",
+      "rajkot-16",
+      "rajkot-17",
+      "rajkot-18"
+    ],
+    "note": "Reference is the digital twin's ground truth; EPA targets are applied to algorithm output, not to an instrument.",
+    "threshold_ugm3": 15.0
+  },
+  "chance": 0.2,
+  "classifier_transfer": {
+    "accuracy_loss": 0.3187,
+    "test": {
+      "clusters": 16,
+      "holm_family": 1,
+      "p": 6.10352e-05,
+      "p_floor": 3.05176e-05,
+      "p_holm": 6.10352e-05,
+      "significant_after_holm": true,
+      "test": "paired sign-flip (exact)",
+      "unit": "node"
+    },
+    "trained_on_ideal_scored_on_mie": {
+      "ci_high": 0.646,
+      "ci_low": 0.553,
+      "mean": 0.594,
+      "n": 16,
+      "sd": 0.097
+    },
+    "trained_on_mie_scored_on_mie": {
+      "ci_high": 0.927,
+      "ci_low": 0.893,
+      "mean": 0.912,
+      "n": 16,
+      "sd": 0.036
+    }
+  },
+  "mae_ratio_mie_over_ideal": {
+    "boosted": 4.324,
+    "humidity": 3.178,
+    "linear": 3.41,
+    "raw": 1.952
+  },
+  "nodes": 16,
+  "note": "The optical parameters are assumptions, not manufacturer data; results are conditional on them.",
+  "optics": {
+    "calibrant": "PSL m=1.59",
+    "detector_angle_deg": [
+      35.0,
+      145.0
+    ],
+    "twin_hygroscopic_b": 0.0,
+    "wavelength_um": 0.659
+  }
+}

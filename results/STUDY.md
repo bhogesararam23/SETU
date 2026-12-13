@@ -182,3 +182,32 @@ One twin parameter perturbed at a time (registered as X006), 8 nodes, seeds [202
 
 The ordering raw > humidity > linear > boosted by MAE holds at every setting.
 
+## 7. Does it survive a sensor with a physical error model?
+
+Registered as X007. The same nodes, sources, weather and failures run through a Mie-scattering optical counter (PSL-calibrated, kappa-Koehler growth, composition-dependent refractive index). Optical parameters are assumptions, not manufacturer data.
+
+| Method | MAE base twin | MAE Mie twin | Ratio |
+| --- | --- | --- | --- |
+| raw | 8.63 (6.77 to 10.63) | 16.85 (15.08 to 18.80) | 1.95 |
+| humidity | 3.13 (2.17 to 4.17) | 9.95 (9.32 to 10.63) | 3.18 |
+| linear | 2.05 (1.76 to 2.40) | 6.98 (6.36 to 7.90) | 3.41 |
+| boosted | 0.30 (0.29 to 0.30) | 1.29 (1.25 to 1.33) | 4.32 |
+
+Paired MAE contrasts on the Mie twin:
+
+- boosted minus humidity mae: -8.66 (-9.35 to -8.01), boosted better; paired sign-flip (exact) over 14 nodes, p = 0.000122 (floor 0.00012), Holm over 3: 0.000366 (significant)
+- boosted minus linear mae: -5.68 (-6.62 to -5.04), boosted better; paired sign-flip (exact) over 14 nodes, p = 0.000122 (floor 0.00012), Holm over 3: 0.000366 (significant)
+- boosted minus raw mae: -15.56 (-17.53 to -13.79), boosted better; paired sign-flip (exact) over 14 nodes, p = 0.000122 (floor 0.00012), Holm over 3: 0.000366 (significant)
+
+Classifier accuracy over nodes: trained on the base twin and scored on the Mie twin 0.594 (0.553 to 0.646); trained and scored on the Mie twin 0.912 (0.893 to 0.927); loss 0.319; paired sign-flip (exact) over 16 nodes, p = 6.1e-05 (floor 3.1e-05), Holm over 1: 6.1e-05 (significant).
+
+Ablation on the Mie twin (trained and scored on it):
+
+- full minus fixed threshold rule: +0.478 (+0.413 to +0.558), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus majority class: +0.419 (+0.380 to +0.465), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus size fraction only: +0.343 (+0.263 to +0.447), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus without gases: +0.284 (+0.250 to +0.313), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus without size fraction: +0.144 (+0.122 to +0.162), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus without time of day: -0.031 (-0.039 to -0.022), full worse; paired sign-flip (exact) over 16 nodes, p = 0.000122 (floor 3.1e-05), Holm over 7: 0.000244 (significant)
+- full minus without weather: +0.015 (+0.008 to +0.024), full better; paired sign-flip (exact) over 16 nodes, p = 0.000122 (floor 3.1e-05), Holm over 7: 0.000244 (significant)
+
