@@ -1,0 +1,52 @@
+import pandas as pd
+
+from setu.field.aggregate import to_hourly
+
+
+def frames(rows):
+    idx = pd.DatetimeIndex([r.pop("ts") for r in rows], tz="UTC", name="ts")
+    base = dict(pm1=5.0, pm25=10.0, pm4=15.0, pm10=20.0, rh=50.0, temp_c=30.0,
+                pressure_hpa=1000.0, wind_speed_ms=2.0, wind_dir_deg=0.0,
+                flags="", **{f"n{b}": 1.0 for b in
+                             ("0.3", "0.5", "1.0", "2.5", "5.0", "10.0")})
+    return pd.DataFrame([{**base, **r} for r in rows], index=idx)
+
+
+def test_means_and_minimum_frame_count():
+    f = frames([{"ts": f"2026-10-10T10:{m:02d}:00Z", "pm25": 10.0 + m}
+                for m in (0, 10, 20)]
+               + [{"ts": "2026-10-10T11:00:00Z"}])        # one frame only
+    h = to_hourly(f, min_frames=3)
+    assert list(h.index.hour) == [10]
+    assert abs(h["pm25"].iloc[0] - 20.0) < 1e-9        # mean of 10, 20, 30
+    assert h["n_frames"].iloc[0] == 3
+
+
+def test_flagged_frames_never_enter_an_average():
+    rows = [{"ts": f"2026-10-10T10:{m:02d}:00Z"} for m in (0, 10, 20, 30)]
+    rows[1].update(pm25=0.0, flags="all_zero")
+    rows[2].update(pm25=500.0, flags="tamper")
+    h = to_hourly(frames(rows), min_frames=2)
+    assert h["pm25"].iloc[0] == 10.0
+    assert h["n_flagged"].iloc[0] == 2 and h["n_frames"].iloc[0] == 2
+
+
+def test_wind_direction_is_a_vector_mean():
+    rows = [{"ts": f"2026-10-10T10:{m:02d}:00Z", "wind_dir_deg": d}
+            for m, d in ((0, 350.0), (10, 10.0), (20, 350.0), (30, 10.0))]
+    deg = to_hourly(frames(rows)).iloc[0]["wind_dir_deg"]
+    assert min(deg, 360 - deg) < 1.0
+
+
+def test_a_node_without_counts_is_marked():
+    rows = [{"ts": f"2026-10-10T10:{m:02d}:00Z", "n2.5": None}
+            for m in (0, 10, 20)]
+    assert not bool(to_hourly(frames(rows)).iloc[0]["has_counts"])
+
+
+def test_empty_and_all_bad_inputs_give_an_empty_frame():
+    empty = pd.DataFrame(columns=["flags"], index=pd.DatetimeIndex([], tz="UTC"))
+    assert to_hourly(empty).empty
+    bad = frames([{"ts": f"2026-10-10T10:{m:02d}:00Z", "flags": "sps_down"}
+                  for m in (0, 10, 20)])
+    assert to_hourly(bad).empty
