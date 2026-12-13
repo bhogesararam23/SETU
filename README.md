@@ -264,7 +264,8 @@ will bind a routable address.
 | Temperature, RH, 10 m wind vector, PBL height | ✅ IFS via Open-Meteo | — |
 | India NAAQS, WHO 2021 guidelines, CPCB AQI breakpoints | ✅ notified values | — |
 | Lever effect sizes and half-lives | ✅ published, cited inline in `configs/action_table.yaml` | — |
-| Sensor readings, size channels, drift, dead benches | — | ✅ digital twin, `src/setu/twin.py` |
+| Sensor readings, size channels, drift, dead benches | — | ✅ digital twin, `src/setu/twin.py`, and a Mie-scattering optical counter, `src/setu/hardware/` |
+| SPS30 mass, RH and temperature against a reference monitor | ✅ five real units, Turin 2022 (public dataset, calibration layer only; `results/STUDY.md` §8) | — |
 | The 40-node lattice | — | ✅ synthetic, centred on the city |
 | CPCB reference observations | adapter written | ❌ endpoint unreachable from the dev network |
 | Hardware | BOM priced; firmware logic compiled and tested on a host | ❌ never built or flashed |

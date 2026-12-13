@@ -54,6 +54,12 @@ ways.
   field behaviour is in [@malings2019], [@sayahi2019], [@levyzamora2018],
   [@zheng2018] and [@kelly2017].
 
+- **Real SPS30 data used here.** The only real-sensor evidence in this repository is
+  [@casari2023airmlp]: five SPS30 units next to a regional agency's reference
+  monitor in Turin, Italy, with the sensors' own humidity and temperature. On it
+  the raw SPS30 is far worse than either simulator predicts (X008, STUDY section
+  8); whether the units were physically co-located with the monitor is not stated.
+
 ## 2. Calibration of networks, drift, and transfer
 
 Surveys and methods for calibrating fleets rather than single units: [@maag2018]
@@ -158,7 +164,7 @@ Why the repository registers experiments, reports its units and tests nulls:
 | 84% of Delhi's winter secondary inorganic aerosol arrives from beyond 30 km | Search; the quoted government report | **Not verified.** Report could not be retrieved. Recorded as quoted; the design does not depend on it |
 | Delhi silt load 2.0-12.5 g/m2 against a ceiling under 2 | Search | **Not supported.** Replaced with the 32-city campaign |
 | EPA sensor targets attributed to "Duvall et al. 2021" | EPA site | Cited as the agency's report EPA/600/R-20/280 (2021); author list unconfirmed |
-| The twin's base sensor reflects real instruments | Optical simulation, X007 | **Optimistic.** Errors are 2-4x larger on a Mie-scattering counter; the base-twin accuracy is an upper bound |
+| The twin's base sensor reflects real instruments | Optical simulation (X007) and real SPS30 data (X008) | **Optimistic.** Errors are 2-4x larger on a Mie-scattering counter, and real SPS30 units are worse again: raw MAE 9-92 ug/m3, calibrated pooled R^2 0.04-0.25, none meeting the EPA targets. The twin accuracy is an upper bound |
 
 Not found or not verified, so not cited: the AIRUSE Report 15 text; a retrievable
 copy of the Delhi government source-apportionment report; Rajkot-specific
