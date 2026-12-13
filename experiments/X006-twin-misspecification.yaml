@@ -1,6 +1,6 @@
 id: X006
 title: Which conclusions survive the twin being wrong about the sensor?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   The pipeline assumes a sensor error model (hygroscopic exponent b = 0.20 in
@@ -26,9 +26,25 @@ analysis:
   test: none; effect sizes with bootstrap intervals over seeds
   correction: not applicable
 inputs:
+  fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only misspecification
 boundaries:
   - Perturbs the twin's parameters, not its structure; a failure mode the twin cannot express is not tested.
   - Does not show how a real instrument behaves.
   - With 3 seeds per setting the intervals are coarse.
+results: [results/study/misspecification.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/misspecification.json hygroscopic_b; humidity-only MAE 4.62 to 5.33 (b=0.10) and 5.38 (b=0.30); boosted MAE 0.32 to 0.32 and 0.31"
+  H2:
+    result: supported
+    evidence: "results/study/misspecification.json; accuracy 0.810 to 0.813 against base 0.812 at all four gain/offset settings. Attribution features are ratios and excesses, so near-invariance to gain and offset is expected and this check is weak"
+  H3:
+    result: supported
+    evidence: "results/study/misspecification.json ordering_holds_everywhere is true at all nine settings; at b=0.10 raw (5.49) and humidity-only (5.33) are close"
+  H4:
+    result: supported
+    evidence: "results/study/misspecification.json; dispatches 1524 to 1570 against base 1552, a change of at most 1.8%"

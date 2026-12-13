@@ -1,6 +1,6 @@
 id: X005
 title: Does the classifier and response layer stay quiet when there is nothing to find?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   The classifier is reported at about 0.84 accuracy on named sources. What does
@@ -27,9 +27,25 @@ analysis:
   correction: Holm, alpha 0.05, over the tests that have a p-value; H2 and H3 are counts against a stated bound
   interval: percentile bootstrap over nodes
 inputs:
+  fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only controls
 boundaries:
   - A passing control shows the evaluation is not leaking; it does not show the classifier works on real aerosol.
   - The null twin removes injected events only; sensor error, weather and the regional background remain.
   - Does not estimate between-seed variance (see X004).
+results: [results/study/controls.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/controls.json H1_permuted_labels; accuracy 0.236 meets the registered bound 0.25 on the mean, but the interval over 16 nodes (0.184 to 0.301) extends past it, so this control is weak"
+  H2:
+    result: falsified
+    evidence: "results/study/controls.json H2_null_twin_named_share; a source is named on 51.0% of 28,352 node-hours (bound 20%), against 20.5% on held-out real-twin background hours"
+  H3:
+    result: falsified
+    evidence: "results/study/controls.json H3_null_twin_dispatches; 172 coarse-source dispatches (road_dust 143, construction 29) of 2140 on a twin with nothing injected"
+  H4:
+    result: supported
+    evidence: "results/study/controls.json H4_shuffled_inputs; accuracy falls from 0.842 to 0.291 (loss 0.550, sign-flip p at its floor, Holm over 2: 6.1e-05)"
