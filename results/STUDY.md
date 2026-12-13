@@ -16,7 +16,7 @@ Expanding-window folds (5 per node, 14 nodes; dead benches excluded because they
 | linear | 2.05 (1.76 to 2.40) | 0.83 (0.78 to 0.88) | 1.00 (0.80 to 1.24) | 77% |
 | boosted | 0.30 (0.29 to 0.30) | 0.98 (0.98 to 0.98) | -0.07 (-0.08 to -0.06) | 100% |
 
-EPA targets (Duvall et al. 2021): R^2 >= 0.70, slope 1.0 +/- 0.35, intercept within +/-5 ug/m3, RMSE <= 7 ug/m3 or NRMSE <= 30%. Applied to algorithm output against twin truth; this is not an instrument certification.
+EPA targets (U.S. EPA, 2021, EPA/600/R-20/280): R^2 >= 0.70, slope 1.0 +/- 0.35, intercept within +/-5 ug/m3, RMSE <= 7 ug/m3 or NRMSE <= 30%. Applied to algorithm output against twin truth; this is not an instrument certification.
 
 Paired MAE difference (boosted minus alternative; negative favours the boosted model):
 

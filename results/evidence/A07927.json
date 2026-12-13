@@ -23,7 +23,7 @@
     "wind_from_deg": 272.0,
     "lever_effect_pct": 24.0,
     "lever_half_life_min": 150.0,
-    "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+    "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
     "gate_min_posterior": 0.45,
     "provenance": "digital-twin"
   },

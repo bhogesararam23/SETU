@@ -62,7 +62,7 @@ A classifier can reach good accuracy through a spurious correlation. These signs
 | Feature | Expected | Learned |
 | --- | --- | --- |
 | coarse/accumulation count ratio on road dust | positive | +1.271 |
-| coarse/accumulation count ratio on open burning | negative | -0.974 |
+| coarse/accumulation count ratio on open burning | negative | -0.973 |
 | relative humidity on secondary aerosol | positive | +5.733 |
 
 Scored systematically rather than three at a time: of 25 declared directions the node can actually test, **15 agree** (0.60). The disagreements are all reported below rather than tuned away, because a coefficient that contradicts the published signature is a finding about the model or the twin, and which one it is has to be argued, not hidden.
@@ -113,8 +113,8 @@ Every gate downstream is phrased as a probability, so the probability has to mea
 | 0.20-0.30 | 1,193 | 0.247 | 0.370 | 0.123 |
 | 0.30-0.40 | 990 | 0.350 | 0.310 | 0.040 |
 | 0.40-0.50 | 1,157 | 0.453 | 0.393 | 0.059 |
-| 0.50-0.60 | 1,211 | 0.549 | 0.328 | 0.221 |
-| 0.60-0.70 | 1,199 | 0.649 | 0.420 | 0.229 |
+| 0.50-0.60 | 1,212 | 0.549 | 0.328 | 0.222 |
+| 0.60-0.70 | 1,198 | 0.649 | 0.421 | 0.228 |
 | 0.70-0.80 | 1,209 | 0.750 | 0.446 | 0.304 |
 | 0.80-0.90 | 1,457 | 0.851 | 0.640 | 0.212 |
 | 0.90-1.00 | 7,907 | 0.979 | 0.842 | 0.137 |
