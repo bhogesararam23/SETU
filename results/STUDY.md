@@ -148,3 +148,37 @@ Where the full model is *worse* than a reduced one, the extra input hurts out of
 - forecast skill 3h is not positive in every seed
 - forecast skill 6h is positive in every seed
 
+## 5. What does it do when there is nothing to find?
+
+Negative controls registered as X005 before they ran. A control that fails is reported as failed.
+
+| Control | Result | Registered bound | Verdict |
+| --- | --- | --- | --- |
+| H1 permuted training labels | accuracy 0.236 (0.184 to 0.301) | <= 0.25 (chance 0.20 + 0.05) | within bound on the mean; interval upper end exceeds it |
+| H2 null twin: share of node-hours with a source named | 51.0% of 28,352 | < 20% | FAILS |
+| H3 null twin: coarse-source dispatches | 172 of 2140 dispatches | 0 | FAILS |
+| H4 inputs shuffled within node | accuracy 0.291 (0.264 to 0.319) against 0.842 (0.832 to 0.854) unshuffled | loss > 0.05 | within bound (loss 0.550) |
+
+The null twin's own ground truth is {'regional_background': 1.0}: nothing was injected. Sources the classifier nevertheless named: {'construction': 1337, 'road_dust': 4453, 'secondary': 6886, 'traffic_combustion': 1781}. On held-out hours the real twin labelled regional background, the same classifier names a source on 20.5%. Dispatches on the null twin by attributed source: {'construction': 29, 'road_dust': 143}.
+
+- H1 permuted minus chance: paired sign-flip (exact) over 16 nodes, p = 0.299 (floor 3.1e-05), Holm over 2: 0.299 (not significant)
+- H4 unshuffled minus shuffled: paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 2: 6.1e-05 (significant)
+
+## 6. Which conclusions survive the twin being wrong about the sensor?
+
+One twin parameter perturbed at a time (registered as X006), 8 nodes, seeds [20261010, 7, 19]; the pipeline keeps its assumed values (b = 0.20 in the humidity correction). Values are means over seeds; the bracket is the bootstrap interval over seeds, which with three seeds is coarse.
+
+| Parameter | Value | MAE raw | MAE humidity | MAE linear | MAE boosted | Classifier accuracy | Dispatches |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| base | default | 7.17 (6.07 to 8.46) | 4.62 (3.92 to 5.38) | 2.63 (2.38 to 2.82) | 0.32 (0.30 to 0.33) | 0.812 (0.764 to 0.845) | 1552 (1379 to 1695) |
+| hygroscopic_b | 0.1 | 5.49 (4.57 to 6.33) | 5.33 (5.10 to 5.54) | 2.03 (1.81 to 2.23) | 0.32 (0.31 to 0.34) | 0.810 (0.764 to 0.842) | 1570 (1389 to 1730) |
+| hygroscopic_b | 0.3 | 10.17 (8.85 to 12.13) | 5.38 (4.50 to 6.22) | 3.40 (3.12 to 3.61) | 0.31 (0.29 to 0.33) | 0.812 (0.766 to 0.843) | 1524 (1361 to 1639) |
+| gain_spread | 0.05 | 6.97 (6.27 to 7.92) | 4.40 (3.84 to 5.08) | 2.63 (2.38 to 2.83) | 0.32 (0.30 to 0.33) | 0.812 (0.766 to 0.844) | 1560 (1398 to 1690) |
+| gain_spread | 0.2 | 7.71 (5.90 to 9.63) | 5.36 (4.92 to 6.00) | 2.63 (2.38 to 2.82) | 0.32 (0.30 to 0.33) | 0.812 (0.765 to 0.842) | 1550 (1341 to 1738) |
+| offset_spread | 0.75 | 6.89 (5.89 to 8.14) | 4.55 (3.95 to 5.32) | 2.61 (2.37 to 2.80) | 0.32 (0.30 to 0.33) | 0.812 (0.765 to 0.845) | 1543 (1371 to 1681) |
+| offset_spread | 3 | 7.77 (6.48 to 9.21) | 4.86 (4.02 to 5.53) | 2.67 (2.40 to 2.88) | 0.32 (0.30 to 0.33) | 0.813 (0.766 to 0.844) | 1553 (1394 to 1713) |
+| drift_fraction | 0 | 6.41 (5.64 to 7.11) | 4.38 (4.33 to 4.41) | 2.49 (2.33 to 2.64) | 0.31 (0.30 to 0.32) | 0.812 (0.764 to 0.843) | 1548 (1369 to 1693) |
+| drift_fraction | 0.5 | 7.98 (6.67 to 9.81) | 5.10 (4.03 to 6.35) | 2.85 (2.49 to 3.10) | 0.32 (0.30 to 0.34) | 0.812 (0.766 to 0.843) | 1552 (1354 to 1710) |
+
+The ordering raw > humidity > linear > boosted by MAE holds at every setting.
+

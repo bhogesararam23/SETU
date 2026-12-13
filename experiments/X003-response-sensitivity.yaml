@@ -26,7 +26,8 @@ inputs:
   fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only sensitivity
-results: [results/study/sensitivity.json, results/study/provenance.json]
+results: [results/study/sensitivity.json]
+provenance: results/study/provenance.json
 boundaries:
   - Counts are deterministic given one draw of the twin; they carry no sampling interval.
   - Half-life enters only through the dose interval and the equal-cost footprint model.

@@ -27,7 +27,8 @@ inputs:
   fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only attribution
-results: [results/study/attribution.json, results/study/provenance.json]
+results: [results/study/attribution.json]
+provenance: results/study/provenance.json
 boundaries:
   - Labels are the twin's injected sources; accuracy is recovery of a known signal, not agreement with a receptor study.
   - Accuracy is the argmax over named sources only and is not comparable to the headline in results/VALIDATION.md, which also lets the model choose reject classes.

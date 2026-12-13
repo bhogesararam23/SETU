@@ -28,7 +28,8 @@ inputs:
   fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only calibration
-results: [results/study/calibration.json, results/study/provenance.json]
+results: [results/study/calibration.json]
+provenance: results/study/provenance.json
 boundaries:
   - Reference is the digital twin's ground truth, so EPA performance targets describe the algorithm, not an instrument.
   - The twin's sensor model is nearly invertible, so absolute errors are an upper bound on what a real unit gives.

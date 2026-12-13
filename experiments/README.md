@@ -13,6 +13,7 @@ the repository against its records.
 | `analysis` | design, test, the family it is corrected over, the correction |
 | `boundaries` | what the result will **not** estimate |
 | `inputs.fingerprint` | the input fingerprint the results must carry |
+| `results` / `provenance` | the result files this experiment produced (checked for ordering) / the shared provenance file carrying the input fingerprint (exempt, being older than any one experiment) |
 | `outcomes` | once measured: `supported`, `falsified` or `inconclusive` per hypothesis, with evidence |
 
 Rules the verifier enforces: a measured record names result files that exist and
@@ -27,3 +28,7 @@ that falsifies a hypothesis stays in the record as falsified.
 
 `X001`-`X004` are retrospective: the studies were designed after the headline run
 had been seen, and the records say so.
+
+`X005` and `X006` are prospective: each was committed alone, before any code or
+result for it existed, and `verify` shows it from git history. Two of X005's four
+hypotheses came out falsified, and the record says so.

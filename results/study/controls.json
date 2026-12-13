@@ -1,0 +1,106 @@
+{
+  "H1_permuted_labels": {
+    "accuracy": {
+      "ci_high": 0.301,
+      "ci_low": 0.184,
+      "mean": 0.236,
+      "n": 16,
+      "sd": 0.124
+    },
+    "bound": 0.25,
+    "ci_upper_within_bound": false,
+    "mean_within_bound": true
+  },
+  "H2_null_twin_named_share": {
+    "bound": 0.2,
+    "named_by_source": {
+      "construction": 1337,
+      "road_dust": 4453,
+      "secondary": 6886,
+      "traffic_combustion": 1781
+    },
+    "node_hours": 28352,
+    "share": 0.5099,
+    "within_bound": false
+  },
+  "H3_null_twin_dispatches": {
+    "action_threshold_ugm3": 15.0,
+    "by_source": {
+      "construction": 29,
+      "road_dust": 143
+    },
+    "coarse_source_dispatches": 172,
+    "total": 2140,
+    "within_bound": false
+  },
+  "H4_shuffled_inputs": {
+    "accuracy": {
+      "ci_high": 0.319,
+      "ci_low": 0.264,
+      "mean": 0.291,
+      "n": 16,
+      "sd": 0.057
+    },
+    "loss": 0.5504,
+    "unshuffled": {
+      "ci_high": 0.854,
+      "ci_low": 0.832,
+      "mean": 0.842,
+      "n": 16,
+      "sd": 0.023
+    },
+    "within_bound": true
+  },
+  "base_accuracy": {
+    "ci_high": 0.854,
+    "ci_low": 0.832,
+    "mean": 0.842,
+    "n": 16,
+    "sd": 0.023
+  },
+  "chance": 0.2,
+  "classes": [
+    "construction",
+    "open_burning",
+    "road_dust",
+    "secondary",
+    "traffic_combustion"
+  ],
+  "nodes": 16,
+  "note": "A passing control shows the evaluation is not leaking; it says nothing about real aerosol.",
+  "null_twin": {
+    "burning_night_probability": 0.0,
+    "burning_node_fraction": 0.0,
+    "construction_node_fraction": 0.0,
+    "road_factor_low": 0.5,
+    "road_factor_spread": 0.0,
+    "secondary_rh_slope": 0.0,
+    "traffic_fine_fraction": 0.0
+  },
+  "null_twin_label_shares": {
+    "regional_background": 1.0
+  },
+  "reference_named_share_on_real_background_hours": 0.205,
+  "tests": {
+    "H1_permuted_minus_chance": {
+      "family_size": 2,
+      "floor": 3.0517578125e-05,
+      "method": "exact",
+      "n": 16,
+      "observed": 0.035559186962460174,
+      "p": 0.299102783203125,
+      "p_holm": 0.299102783203125,
+      "reject_holm": false
+    },
+    "H4_unshuffled_minus_shuffled": {
+      "family_size": 2,
+      "floor": 3.0517578125e-05,
+      "method": "exact",
+      "n": 16,
+      "observed": 0.5503859935281391,
+      "p": 3.0517578125e-05,
+      "p_holm": 6.103515625e-05,
+      "reject_holm": true
+    }
+  }
+}

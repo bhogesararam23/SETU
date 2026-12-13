@@ -130,6 +130,22 @@ science. The real question — do published size signatures actually separate
 construction dust from road dust in what a ₹3,099 sensor reports — cannot be
 answered without the co-location campaign in §2.
 
+**What the negative controls showed (X005).** On a twin with every injected
+source switched off (its own ground truth: 100% regional background) the
+classifier names a source on 51% of node-hours, against 20.5% on held-out hours
+the real twin labelled regional background, and the response engine issues 172
+coarse-source dispatches (143 road dust, 29 construction). The pre-registered
+bounds were 20% and zero; both are falsified. Two readings are consistent with
+this and neither has been tested: the null twin is out of distribution for a
+classifier trained where events and humidity co-occur (it names `secondary` 6,886
+times on hours with no secondary increment, which looks like leaning on relative
+humidity as a proxy), or the abstention gate reflects ambiguity rather than
+absence. Either way, the headline statement that the model declines to name a
+source on most background hours is true only for the twin's own background
+distribution; it is not evidence that the model detects the absence of a source.
+Permuted labels (0.236, bound 0.25, interval to 0.301) and shuffled inputs
+(0.842 to 0.291) behaved as a leak-free evaluation should.
+
 ## 8. Adaptation to another city is a config change in code, not in practice
 
 `configs/rajkot.yaml` and `configs/action_table.yaml` are the whole per-city
