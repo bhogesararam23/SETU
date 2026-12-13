@@ -150,8 +150,8 @@ def verify_online(entries: Sequence[dict[str, Any]],
     """Re-check every DOI against Crossref; returns what no longer matches."""
     bad: list[str] = []
     for e in entries:
-        if not e.get("doi"):
-            continue
+        if not e.get("doi") or (e.get("verified") or {}).get("method") != "crossref":
+            continue          # DataCite and manually confirmed entries are not in Crossref
         d = fetch(e["doi"])
         if d is None:
             bad.append(f"{e['key']}: {e['doi']} did not resolve")
