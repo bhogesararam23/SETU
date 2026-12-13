@@ -293,6 +293,19 @@ def _cmd_seed(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_study(args: argparse.Namespace) -> int:
+    from .study.runner import DEFAULT_SEEDS, STUDIES, run_all, write
+
+    which = args.only or list(STUDIES)
+    results = run_all(which=which, nodes=args.nodes, days=args.days,
+                      threshold=args.threshold,
+                      seeds=args.seeds or DEFAULT_SEEDS,
+                      robustness_nodes=args.robustness_nodes)
+    for path in write(results):
+        print(f"wrote {path}")
+    return 0
+
+
 def _cmd_doctor(args: argparse.Namespace) -> int:
     from .field.doctor import run_checks, worst
 
@@ -511,6 +524,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--hours", type=int, default=96)
     p.add_argument("--days", type=int, default=92)
     p.set_defaults(func=_cmd_seed)
+
+    p = sub.add_parser(
+        "study", help="calibration cross-validation, ablations, sensitivity and "
+                      "seed robustness; writes results/study and results/STUDY.md")
+    p.add_argument("--only", nargs="+",
+                   choices=["calibration", "attribution", "sensitivity", "robustness"])
+    p.add_argument("--nodes", type=int, default=16)
+    p.add_argument("--days", type=int, default=92)
+    p.add_argument("--threshold", type=float, default=15.0)
+    p.add_argument("--seeds", type=int, nargs="+")
+    p.add_argument("--robustness-nodes", type=int, default=12)
+    p.set_defaults(func=_cmd_study)
 
     p = sub.add_parser("doctor", help="check whether this deployment is fit to run")
     p.set_defaults(func=_cmd_doctor)
