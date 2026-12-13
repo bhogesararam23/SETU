@@ -406,7 +406,26 @@ def build_app(site_name: str = "rajkot", field: Any = None) -> FastAPI:
     table = load_action_table()
     nodes = build_lattice(site)
 
+    from contextlib import asynccontextmanager
+
+    loop = None
+    if field is not None and field.runner is not None and field.cycle_minutes:
+        from ..field.live import LiveLoop
+        loop = LiveLoop(field.runner, field.store, field.cycle_minutes,
+                        field.retention_days)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        if loop is not None:
+            loop.start()
+        try:
+            yield
+        finally:
+            if loop is not None:
+                loop.stop()
+
     app = FastAPI(
+        lifespan=lifespan,
         title="SETU operator console",
         version="0.2.0",
         description=(
