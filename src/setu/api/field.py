@@ -43,6 +43,8 @@ class FieldServices:
     #: Set to run cycles in the background while the API is up.
     cycle_minutes: float | None = None
     retention_days: float | None = None
+    #: (url, secret) of the notification webhook, if configured.
+    webhook: tuple[str, str] | None = None
 
     @property
     def auth_required(self) -> bool:

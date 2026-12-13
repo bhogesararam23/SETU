@@ -91,6 +91,22 @@ class IllegalTransition(StoreError):
     pass
 
 
+def _outbox_body(action: Mapping[str, Any]) -> str:
+    """The compact record a webhook receives: enough to act on, not the pack."""
+    ev = action.get("evidence") or {}
+    return json.dumps({
+        "event": "dispatch.created",
+        "dispatch": {k: (str(action[k]) if k.endswith("_at") and action.get(k)
+                         else action.get(k))
+                     for k in ("id", "node", "source", "lever", "owner",
+                               "priority", "dispatched_at", "recheck_at",
+                               "trigger_value", "trigger_sigma", "threshold",
+                               "requires_signoff")},
+        "posterior": ev.get("posterior"),
+        "calibration": ev.get("calibration"),
+    }, sort_keys=True, default=str)
+
+
 def _iso(at: datetime | pd.Timestamp | str | None = None) -> str:
     if at is None:
         at = datetime.now(timezone.utc)
@@ -216,8 +232,12 @@ class Store:
         return out
 
     # ------------------------------------------------------------ dispatches
-    def add_dispatch(self, action: Mapping[str, Any]) -> bool:
-        """Persist a dispatch once. False if the id already exists."""
+    def add_dispatch(self, action: Mapping[str, Any], notify: bool = False) -> bool:
+        """Persist a dispatch once. False if the id already exists.
+
+        With `notify`, the same transaction queues a delivery, so a dispatch
+        can never exist without its notification or the reverse.
+        """
         with self._tx() as db:
             cur = db.execute(
                 "INSERT OR IGNORE INTO dispatches (id,node,source,lever,owner,"
@@ -232,7 +252,41 @@ class Store:
                 self._audit(db, "system", "dispatch_created",
                             {"id": action["id"], "node": action["node"],
                              "lever": action["lever"]})
+                if notify:
+                    db.execute("INSERT INTO outbox (dispatch_id, body, next_try) "
+                               "VALUES (?,?,?)",
+                               (action["id"], _outbox_body(action),
+                                "1970-01-01T00:00:00Z"))  # due at once
             return cur.rowcount == 1
+
+    # ---------------------------------------------------------------- outbox
+    def due_outbox(self, now: datetime | None = None, limit: int = 20,
+                   max_attempts: int = 8) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT * FROM outbox WHERE delivered_at IS NULL AND attempts<? "
+                "AND next_try<=? ORDER BY id LIMIT ?",
+                (max_attempts, _iso(now), limit)).fetchall()
+        return [dict(r) for r in rows]
+
+    def mark_delivered(self, outbox_id: int) -> None:
+        with self._tx() as db:
+            db.execute("UPDATE outbox SET delivered_at=?, last_error=NULL WHERE id=?",
+                       (_iso(), outbox_id))
+
+    def mark_failed(self, outbox_id: int, error: str, retry_at: datetime) -> None:
+        with self._tx() as db:
+            db.execute("UPDATE outbox SET attempts=attempts+1, last_error=?, "
+                       "next_try=? WHERE id=?",
+                       (error[:300], _iso(retry_at), outbox_id))
+
+    def outbox_stats(self) -> dict[str, int]:
+        with self._lock:
+            row = self._db.execute(
+                "SELECT SUM(delivered_at IS NOT NULL), SUM(delivered_at IS NULL AND attempts<8), "
+                "SUM(delivered_at IS NULL AND attempts>=8) FROM outbox").fetchone()
+        return {"delivered": row[0] or 0, "pending": row[1] or 0,
+                "abandoned": row[2] or 0}
 
     def dispatch(self, dispatch_id: str) -> dict[str, Any]:
         with self._lock:

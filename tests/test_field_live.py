@@ -90,3 +90,30 @@ def test_build_wires_the_services(monkeypatch, tmp_path):
     svc = Settings.from_env().build(live=True)
     assert svc.devices is not None and svc.runner is not None
     assert svc.cycle_minutes == 15.0 and not svc.auth_required
+
+
+def test_a_webhook_url_needs_a_secret_and_a_safe_scheme(monkeypatch, tmp_path):
+    monkeypatch.setenv("SETU_STATE_DIR", str(tmp_path))
+    monkeypatch.setenv("SETU_WEBHOOK_URL", "https://ops.example.gov.in/h")
+    monkeypatch.delenv("SETU_WEBHOOK_SECRET", raising=False)
+    with pytest.raises(ConfigError):
+        Settings.from_env()
+    monkeypatch.setenv("SETU_WEBHOOK_SECRET", "w" * 20)
+    s = Settings.from_env()
+    assert s.build(live=True).webhook == ("https://ops.example.gov.in/h", "w" * 20)
+    monkeypatch.setenv("SETU_WEBHOOK_URL", "http://ops.example.gov.in/h")
+    with pytest.raises(ConfigError):
+        Settings.from_env()
+
+
+def test_the_loop_delivers_queued_notices(monkeypatch):
+    from setu.field import notify
+    store = Store(":memory:")
+    store.add_dispatch({"id": "a", "node": "n", "source": "s", "lever": "l",
+                        "owner": "o", "priority": 1.0,
+                        "dispatched_at": "2026-10-10T11:00:00Z"}, notify=True)
+    sent = []
+    monkeypatch.setattr(notify, "deliver_due",
+                        lambda st, url, secret: sent.append((url, secret)) or {})
+    LiveLoop(Fine(), store, 15, webhook=("https://h.example/x", "s" * 16)).tick()
+    assert sent == [("https://h.example/x", "s" * 16)]

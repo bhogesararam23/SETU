@@ -63,6 +63,8 @@ class FieldConfig:
     gain_outlier: float = 1.6
     #: Minimum good hours in the replay window before a node can trigger.
     min_node_hours: int = 12
+    #: Queue a webhook delivery with every new dispatch.
+    notify: bool = False
 
 
 def _local(index: pd.DatetimeIndex, site: Site) -> pd.DatetimeIndex:
@@ -278,7 +280,7 @@ class FieldRunner:
                 dwell = pd.Timedelta(self.table.gates.min_dwell_minutes, unit="min")
                 if abs(at_utc - prior) < dwell and open_["id"] != d["id"]:
                     return 0
-        return int(self.store.add_dispatch(d))
+        return int(self.store.add_dispatch(d, notify=self.cfg.notify))
 
     def _high_water(self) -> pd.Timestamp | None:
         last = self.store.last_cycle()

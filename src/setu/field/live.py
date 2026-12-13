@@ -20,10 +20,12 @@ log = logging.getLogger("setu.field")
 
 class LiveLoop:
     def __init__(self, runner: FieldRunner, store: Store, every_minutes: float,
-                 retention_days: float | None = None):
+                 retention_days: float | None = None,
+                 webhook: tuple[str, str] | None = None):
         self.runner, self.store = runner, store
         self.every = every_minutes * 60.0
         self.retention_days = retention_days
+        self.webhook = webhook
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
         self.failures = 0
@@ -35,6 +37,9 @@ class LiveLoop:
             log.info("cycle ok nodes=%s dispatches=%s duration=%ss",
                      summary.get("nodes_reporting"), summary.get("new_dispatches"),
                      summary.get("duration_s"))
+            if self.webhook:
+                from .notify import deliver_due
+                deliver_due(self.store, *self.webhook)
             if self.retention_days:
                 self.store.prune_readings(self.retention_days)
             return summary

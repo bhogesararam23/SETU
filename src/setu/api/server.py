@@ -412,7 +412,7 @@ def build_app(site_name: str = "rajkot", field: Any = None) -> FastAPI:
     if field is not None and field.runner is not None and field.cycle_minutes:
         from ..field.live import LiveLoop
         loop = LiveLoop(field.runner, field.store, field.cycle_minutes,
-                        field.retention_days)
+                        field.retention_days, field.webhook)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):

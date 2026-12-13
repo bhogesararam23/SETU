@@ -38,6 +38,8 @@ class Settings:
     action_level: float = 15.0
     cycle_minutes: float = 15.0
     retention_days: float = 90.0
+    webhook_url: str | None = None
+    webhook_secret: str | None = None
 
     @property
     def database(self) -> Path:
@@ -60,7 +62,16 @@ class Settings:
         state = Path(os.environ.get("SETU_STATE_DIR", "var"))
         db = os.environ.get("SETU_DB", "").strip()
         tokens = os.environ.get("SETU_OPERATOR_TOKENS", "").strip()
+        hook = os.environ.get("SETU_WEBHOOK_URL", "").strip() or None
+        hook_secret = _secret("SETU_WEBHOOK_SECRET")
+        if hook:
+            from .notify import validate_url
+            validate_url(hook)
+            if not hook_secret or len(hook_secret) < 16:
+                raise ConfigError("SETU_WEBHOOK_URL needs SETU_WEBHOOK_SECRET "
+                                  "(16+ chars) so receivers can verify notices")
         return cls(
+            webhook_url=hook, webhook_secret=hook_secret,
             site=os.environ.get("SETU_SITE", "rajkot"),
             state_dir=state,
             db_path=Path(db) if db else None,
@@ -81,8 +92,11 @@ class Settings:
         if live:
             runner = FieldRunner(store, FieldConfig(
                 site=self.site, state_dir=self.state_dir,
-                threshold=self.action_level))
+                threshold=self.action_level,
+                notify=bool(self.webhook_url)))
         return FieldServices(store=store, operators=OperatorAuth(self.operator_tokens),
                              devices=devices, runner=runner,
                              cycle_minutes=self.cycle_minutes if live else None,
-                             retention_days=self.retention_days)
+                             retention_days=self.retention_days,
+                             webhook=(self.webhook_url, self.webhook_secret)
+                             if self.webhook_url else None)
