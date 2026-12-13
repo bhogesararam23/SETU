@@ -5,19 +5,24 @@
 This document tracks SETU's remaining work toward a robust, reproducible, scientifically credible open-source air-quality research project. Completed items are marked; unresolved scientific and deployment limits stay open.
 
 **Current Status:**
-- 313 tests collected; the current CI test suite passes with no skips.
+- The full offline suite passes with no skips; see CI for the current count.
+- Field operation is in: node ingest, a durable store, a live cycle, operator
+  roles, human sign-off, signed notices, a container image and runbooks.
+- Studies (`setu study`) test the calibration, the classifier and the response
+  settings against alternatives and across twin seeds.
 - Full pipeline runs end-to-end
 - Digital twin validates algorithms against known ground truth
 - Calibration, attribution, forecasting, response and I/O layers all functional
-- Milestones 4 (attribution), 5 (forecast), 6 (response), 7 (data pipeline) and
-  8 (operator console) complete; milestone 5's GNN task is deferred with its
-  reason written down, and so is milestone 8's authentication task
-- The console is a read-only view over one run: queue, gate ledger, forecast
-  trajectory, evidence packs and provenance, with the run's age on the header
+- Milestones 4 (attribution), 5 (forecast), 6 (response), 7 (data pipeline),
+  8 (operator console) and 10-12 complete; milestone 5's GNN task is deferred with
+  its reason written down, and milestone 9's firmware is verified only as far as
+  a host can verify it
+- The console shows a completed validation run (queue, gate ledger, forecast
+  trajectory, evidence packs, provenance) and, in field mode, the live fleet and
+  dispatches with sign-off
 - Documentation is comprehensive and honest about limitations, and now quotes
   the walk-forward forecast numbers rather than the in-sample ones
 
-**Target:** 50-100 meaningful commits with genuine improvements across all layers.
 
 ---
 
@@ -184,15 +189,28 @@ shrug. The console could not answer "which gate is costing me the trigger" or
       deployment decision rather than a prototype one
 
 ### Milestone 9: Firmware Readiness
-**Goal:** Firmware ready for actual deployment
+**Goal:** Firmware that is ready for a first bench bring-up, with everything that
+can be verified without hardware verified.
 
 #### Tasks:
-- [ ] Complete sensor integration (SPS30, BME280, wind)
-- [ ] Fix client.setInsecure() - implement proper certificate pinning
-- [ ] Implement readBme() and readWind() stubs
-- [ ] Add firmware testing framework
-- [ ] Implement OTA update capability
-- [ ] Add firmware monitoring and health checks
+- [x] Complete sensor integration (SPS30, PMS5003, BME280, anemometer) - the
+      Modbus wind read, the PMS5003 frame parser and the SPS30/BME280 calls are
+      written. The pure parts are compiled and tested on a host; the Arduino layer
+      is not built for the board
+- [x] Fix `client.setInsecure()` - the node verifies the server against a
+      configured root certificate (`secrets.h`); no insecure path remains
+- [x] Implement `readBme()` and `readWind()` - real reads, with a Modbus CRC and
+      a parser that rejects a plausible wrong wind instead of reporting it
+- [x] Add a firmware testing framework - `firmware/test/test_node_logic.cpp`
+      compiled with `-Werror` in the Python suite, whose rendered frames are then
+      validated by the server's own schema, so the wire contract fails in CI
+      rather than in the street
+- [ ] Implement OTA update capability - deliberately not started: it needs signed
+      images and a rollback partition, and a half-built OTA path is a larger risk
+      than none. Written down in `firmware/README.md`
+- [x] Add firmware monitoring and health checks - a health byte, a hardware
+      watchdog, sequence numbers that make a dropout a visible gap, battery and
+      tamper bits, all surfaced in the Field tab
 
 ### Milestone 10: CI/CD & DevOps
 **Goal:** Automated testing and validation on every change.
@@ -201,21 +219,28 @@ shrug. The console could not answer "which gate is costing me the trigger" or
 - [x] Create GitHub Actions CI workflow
 - [x] Add automated testing on pull requests and milestone branch pushes
 - [x] Implement regression gates and exact-count offline replay
-- [ ] Add code coverage tracking
-- [ ] Implement automated documentation builds
-- [ ] Add release automation
+- [x] Add code coverage tracking - reported on every run and uploaded as XML
+- [ ] Implement automated documentation builds - the docs are Markdown read on
+      GitHub; a built site would add a moving part without a reader asking for it
+- [x] Add release automation - a `v*` tag runs the tests and the replay gate,
+      checks the tag against the package version, and publishes the container
+      image
+- [x] Build the container image in CI and probe it
 
 ### Milestone 11: Documentation Improvements
 **Goal:** Comprehensive, accurate, and accessible documentation.
 
 #### Tasks:
 - [x] Update README with current validation results and limitations
-- [ ] Improve ARCHITECTURE.md with implementation details
+- [x] Improve ARCHITECTURE.md with implementation details - the field layer, why a
+      cycle is stateless, why a node can be provisional, trust boundaries
 - [x] Update VALIDATION_PROTOCOL.md with the regenerated results and reproducibility policy
-- [ ] Add developer guide
-- [ ] Add user guide
+- [x] Add developer guide - `docs/DEVELOPMENT.md`
+- [x] Add user guide - `docs/DEPLOYMENT.md` (install, provision, configure) and
+      `docs/OPERATIONS.md` (symptom, check, fix; when to distrust the output)
 - [x] Publish typed API schemas and generated OpenAPI documentation
 - [x] Update LIMITATIONS.md to distinguish calibration coverage from forecast-band coverage
+- [x] Keep a changelog and one version across package, API and changelog
 
 ### Milestone 12: Reproducibility & Validation
 **Goal:** Fully reproducible results with strong validation
@@ -228,11 +253,21 @@ shrug. The console could not answer "which gate is costing me the trigger" or
       predates reported as skipped rather than passed. The CI replay job now
       runs this instead of a bare `setu run`, which only proved nothing crashed
 - [x] Implement a field-by-field result comparison framework in `setu.reproduce`, with exact fingerprints/counts and explicit per-metric tolerances
-- [ ] Add comparison with published literature - effect sizes are cited, model
-      skill is not compared band by band to the papers it quotes
-- [ ] Implement cross-validation framework - walk-forward refits exist for the
-      forecast; calibration is still a single 60/40 split
-- [ ] Add sensitivity analysis
+- [x] Add comparison with published literature - the calibration is scored
+      against the US EPA PM2.5 sensor performance targets, the classifier against
+      the fixed coarse/fine rule the state of the art uses, and effect sizes stay
+      cited inline in `configs/action_table.yaml`. Forecast skill is still not
+      compared band by band to the papers it quotes
+- [x] Implement cross-validation framework - forward-chaining folds per node,
+      four methods on the same blocks, bootstrap intervals over nodes
+      (`setu.study.calibration_cv`)
+- [x] Add sensitivity analysis - action level, posterior floor, persistence,
+      dwell, the uncertainty gate and every lever half-life
+      (`setu.study.sensitivity`)
+- [x] Add ablations and seed robustness - classifier inputs removed one group at
+      a time against the majority class and the fixed rule, and the whole pipeline
+      rerun across twin seeds (`attribution_ablation`, `robustness`); the latter
+      found and fixed a crash on a draw with no open burning
 - [x] Document reproducibility procedures - `docs/VALIDATION_PROTOCOL.md` §5
       states the command, what is compared, and what the current run produces
 
@@ -241,15 +276,21 @@ shrug. The console could not answer "which gate is costing me the trigger" or
 ## Implementation Priority
 
 ### Done
-- Test reliability, and a CI workflow
+- Test reliability, and a CI workflow with coverage, a container build and releases
 - Calibration, attribution, forecast, response and data-pipeline milestones
-- The operator console, its typed API, and the queue/ledger payloads behind it
+- The operator console, its typed API, authentication and human sign-off
+- Field operation: ingest, durable store, live cycle, notices, deployment and
+  operations guides
+- Cross-validation, ablations, sensitivity and seed robustness
 
 ### Next
-1. Sensitivity analysis on the action threshold and lever half-life (milestone 12)
-2. Calibration cross-validation and literature comparison beyond the existing forecast walk-forward evaluation
-3. Coverage tracking, documentation builds and release automation (milestone 10)
-4. Firmware completion (milestone 9) - blocked on hardware that does not exist
+1. A 60-90 day co-location of one node against a CPCB CAAQMS: nothing else in
+   this list is worth more, and it needs the hardware this repository cannot build
+2. Measure the attribution model's sim-to-real gap on that campaign's data
+3. Build the firmware sketch for the board and run the bring-up in
+   `firmware/README.md`
+4. OTA updates with signed images, once a node has run for a week unattended
+5. A GNN forecast, when there are more than 150 nodes and a full year
 
 ---
 
@@ -292,16 +333,18 @@ Before accepting a commit:
 | 5 Forecast | done, except the GNN task, deferred with its reason recorded |
 | 6 Response | done |
 | 7 Data pipeline | done, except CPCB reachability, which is a network fact rather than a code gap |
-| 8 Operator console | done, except authentication, which is a deployment requirement rather than a prototype one |
-| 12 Reproducibility | partial - the replay gate enforces the committed numbers; sensitivity analysis and a literature comparison remain |
-| 9-11 | not started |
+| 8 Operator console | done, including authentication and roles (landed with the field layer) |
+| 9 Firmware | logic done and tested on a host; the sketch is unbuilt; OTA not started |
+| 10 CI/CD | done, except a documentation build, which was judged not worth a moving part |
+| 11 Documentation | done |
+| 12 Reproducibility | done - replay gate, cross-validation, ablations, sensitivity, seed robustness |
+| Field operation | done - ingest, store, live cycle, sign-off, notices, deployment; untested against a real node |
 
 ## Next Steps
 
-Milestone 9 (firmware) is blocked on hardware that does not exist: sensor
-integration, certificate pinning and OTA all need a flashed board to be more
-than source code, so its honest state is "written, untested" and no amount of
-work in this repository changes that. The replay gate closed the first task of
-milestone 12; what remains verifiable here is sensitivity analysis (which lever
-and which threshold the response result actually depends on), coverage reporting
-in CI, and the calibration cross-validation that milestone 3 left open.
+What is left cannot be done inside this repository. The service is runnable and
+its path from a node frame to a signed-off dispatch is tested end to end, but
+nothing has been fed by a real node, and every absolute concentration it
+reports is provisional until a co-located reference exists. The shortest route
+from here to a number that means something is one node, one reference monitor,
+sixty days, and `docs/DEPLOYMENT.md` section 6.

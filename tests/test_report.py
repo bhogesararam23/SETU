@@ -130,3 +130,18 @@ def test_the_published_report_matches_the_committed_run(committed_summary):
         pytest.skip("no committed run output in this checkout")
     text = path.read_text(encoding="utf-8")
     assert report.headline(committed_summary) in text
+
+
+def test_a_source_the_twin_never_drew_is_reported_as_not_testable(tmp_path, monkeypatch):
+    """Found by running the pipeline under several seeds: seed 2 over six nodes
+    never draws open burning, which used to crash attribution and then the
+    report. Both must say "not testable" instead."""
+    from setu import pipeline
+
+    snap = Path(__file__).resolve().parents[1] / "data" / "fixtures" / "upstream"
+    monkeypatch.setenv("SETU_CACHE_DIR", str(snap))
+    monkeypatch.setenv("SETU_OFFLINE", "1")
+    result = pipeline.run(node_limit=6, threshold=15.0, twin_seed=2)
+    assert result.attribution["sign_check"]["coarse_count_ratio_on_burning"] is None
+    text = report.to_markdown(result, tmp_path).read_text(encoding="utf-8")
+    assert "not testable in this window" in text

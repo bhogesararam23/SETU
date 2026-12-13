@@ -139,37 +139,48 @@ legal basis, a site notice needs a register of construction sites to reference,
 and a patrol route needs someone to receive it. The action table is portable; the
 permissions are not.
 
-## 9. The console is a research instrument, not a deployable service
+## 9. What a deployment is, and is not
 
-Milestone 8 turned the operator dashboard into a decision-support console. What
-it did **not** do is make it safe to expose, and the gap is listed here rather
-than left for a reader to discover.
+The service now takes node frames, authenticates people, records sign-offs and
+can notify by webhook (`docs/DEPLOYMENT.md`). That makes it runnable. It does not
+make what it reports a measurement, and the gaps are listed here rather than
+left for a reader to discover.
 
-- **There is no authentication or authorization.** The service binds
-  `127.0.0.1` by default, is read-only, holds no personal data, and has no
-  endpoint that dispatches anything. That is a loopback research console, not a
-  multi-user system. Before it is reachable from a municipal network it needs a
-  reverse proxy that authenticates and authorizes the desk reading it, and the
-  `owner` field is a printed desk name rather than an access-control list.
-- **There is no real-time feed, and the console does not pretend there is.** It
-  renders a completed `python -m setu run`. The header shows the run's file time,
-  `/api/run` reports its age, and past seven days the console marks the payload
-  stale. Live monitoring is not implemented because there is no hardware feeding
-  it; a poller over a static file would be theatre.
-- **Fleet capacity is not modelled.** The queue is an ordering by expected
-  ug/m3 shaved per pass, not a schedule. `dispatch_plan` can defer rows against a
-  capacity, but the prototype has no crew count, so the queue payload reports
-  `capacity_modelled: false` and the console says so instead of inventing a
-  deferral time.
-- **The queue is a page, not the whole backlog.** The run keeps the 200 highest
-  priority dispatches out of 8,060, and the filters apply inside that page. The
-  displayed totals distinguish the page from the run for exactly this reason.
-- **Evidence packs cover the queue head (60), not every dispatch.** Writing
-  8,060 JSON files into a git repository is a poor trade; the rows without a pack
-  say `no pack` rather than pretending otherwise.
-- The console renders numbers; it never recomputes them. Skill, coverage,
-  calibration and attribution are read from the run payload and are subject to
-  every limitation above.
+- **Nothing has been fed by a real node.** The ingest path, store, cycle and
+  sign-off are tested end to end, but with a simulated fleet that speaks the real
+  wire format. Real-world failure shapes (a node that reboots every ten minutes,
+  a SIM that drops for a day and floods the batch endpoint on return, clock
+  skew, a vane that sticks) are exactly what the first week of a pilot will
+  teach, and the tests do not know them.
+- **Provisional nodes are not calibrated nodes.** Until a co-located reference
+  series exists for a node, it is humidity-corrected and harmonised to its peers
+  with a ±25% interval. A fleet whose every node drifts the same way is
+  invisible to peer harmonisation, which is the failure a reference is for.
+- **Attribution is trained on the twin and applied to real aerosol.** The
+  sim-to-real gap is unmeasured. The wire carries the PMS5003's six cumulative
+  counts, so the sub-0.3 µm bin the twin models is absent in the field and the
+  model is trained with it zeroed; whether the remaining bins separate sources as
+  cleanly as the twin's log-normal modes is an empirical question.
+- **One server, one SQLite file.** There is no replication, no failover, and no
+  schema migration beyond refusing a newer database. That is right for tens of
+  nodes and wrong for a state.
+- **The webhook is at-least-once.** A receiver that is slow to acknowledge will
+  see a notice twice; the delivery id is in the headers for de-duplication.
+- **Authentication is a bearer token.** There is no SSO, no rotation reminder and
+  no per-desk access control: the `owner` field is a printed desk name, and any
+  dispatcher can sign off any dispatch. Tokens travel in an `Authorization`
+  header, so TLS in front of the service is not optional.
+- **The model artifact is a pickle.** It is read from the service's own state
+  directory and nowhere else; anyone who can write there can run code as the
+  service. Treat the state directory as part of the trusted base.
+- **The firmware sketch has never been built for its target.** Its logic
+  header is compiled and tested on a host; the Arduino layer is not.
+- **Capacity is not modelled.** The queue orders by expected µg/m³ shaved per
+  pass; the prototype has no crew count, so it reports `capacity_modelled: false`
+  rather than inventing a deferral time.
+- **The validation console still renders a completed run.** It dates the payload
+  and marks it stale past seven days; live state is in the Field tab, and the two
+  are different things.
 
 ## 10. Small things a reviewer will notice
 

@@ -146,3 +146,20 @@ def test_every_published_band_is_a_band():
     # classifier that never names it pass the cross-check.
     assert sigs["secondary"].published_share[0] > 0.0
     assert sigs["traffic_combustion"].published_share[0] > 0.0
+
+
+def test_the_config_directory_can_be_relocated(tmp_path, monkeypatch):
+    import importlib
+    import shutil
+
+    from setu import config as cfg
+
+    shutil.copytree(cfg.CONFIG_DIR, tmp_path / "cfg")
+    monkeypatch.setenv("SETU_CONFIG_DIR", str(tmp_path / "cfg"))
+    try:
+        moved = importlib.reload(cfg)
+        assert moved.CONFIG_DIR == tmp_path / "cfg"
+        assert moved.load_site("rajkot").id == "rajkot"
+    finally:
+        monkeypatch.delenv("SETU_CONFIG_DIR")
+        importlib.reload(cfg)

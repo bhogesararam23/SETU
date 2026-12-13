@@ -1,0 +1,639 @@
+{
+  "axes": {
+    "action_level_ugm3": [
+      {
+        "by_gate": {
+          "dwell": 3181,
+          "hysteresis": 315,
+          "persistence": 87,
+          "source": 19786,
+          "uncertainty": 734
+        },
+        "by_lever": {
+          "patrol_open_burning": 366,
+          "signal_retiming": 942,
+          "site_notice": 986,
+          "vacuum_sweeping": 1955
+        },
+        "dispatches": 4249,
+        "dispatches_per_node_day": 3.5968,
+        "setting": "action level",
+        "shipped": false,
+        "suppressed": 24103,
+        "value": 10.0
+      },
+      {
+        "by_gate": {
+          "dwell": 2226,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 122,
+          "signal_retiming": 805,
+          "site_notice": 755,
+          "vacuum_sweeping": 1390
+        },
+        "dispatches": 3072,
+        "dispatches_per_node_day": 2.6005,
+        "setting": "action level",
+        "shipped": true,
+        "suppressed": 25280,
+        "value": 15.0
+      },
+      {
+        "by_gate": {
+          "dwell": 160,
+          "hysteresis": 17776,
+          "persistence": 1172,
+          "source": 5587,
+          "uncertainty": 3398
+        },
+        "by_lever": {
+          "patrol_open_burning": 3,
+          "signal_retiming": 30,
+          "site_notice": 196,
+          "vacuum_sweeping": 30
+        },
+        "dispatches": 259,
+        "dispatches_per_node_day": 0.2192,
+        "setting": "action level",
+        "shipped": false,
+        "suppressed": 28093,
+        "value": 20.0
+      },
+      {
+        "by_gate": {
+          "hysteresis": 22727,
+          "persistence": 1068,
+          "source": 2600,
+          "uncertainty": 1957
+        },
+        "by_lever": {},
+        "dispatches": 0,
+        "dispatches_per_node_day": 0.0,
+        "setting": "action level",
+        "shipped": false,
+        "suppressed": 28352,
+        "value": 25.0
+      },
+      {
+        "by_gate": {
+          "hysteresis": 28183,
+          "persistence": 55,
+          "source": 35,
+          "uncertainty": 79
+        },
+        "by_lever": {},
+        "dispatches": 0,
+        "dispatches_per_node_day": 0.0,
+        "setting": "action level",
+        "shipped": false,
+        "suppressed": 28352,
+        "value": 35.0
+      },
+      {
+        "by_gate": {
+          "hysteresis": 28352
+        },
+        "by_lever": {},
+        "dispatches": 0,
+        "dispatches_per_node_day": 0.0,
+        "setting": "action level",
+        "shipped": false,
+        "suppressed": 28352,
+        "value": 60.0
+      }
+    ],
+    "half_life_scale": [
+      {
+        "levers": {
+          "chemical_suppressant": {
+            "gain": 0.167,
+            "half_life_min": 600.0,
+            "roster": 0.833,
+            "triggered": 1.0
+          },
+          "vacuum_sweeping": {
+            "gain": 0.167,
+            "half_life_min": 75.0,
+            "roster": 0.167,
+            "triggered": 0.333
+          },
+          "water_sprinkling": {
+            "gain": 0.083,
+            "half_life_min": 31.0,
+            "roster": 0.083,
+            "triggered": 0.167
+          }
+        },
+        "scale": 0.5,
+        "shipped": false
+      },
+      {
+        "levers": {
+          "chemical_suppressant": {
+            "gain": 0.0,
+            "half_life_min": 1200.0,
+            "roster": 1.0,
+            "triggered": 1.0
+          },
+          "vacuum_sweeping": {
+            "gain": 0.333,
+            "half_life_min": 150.0,
+            "roster": 0.167,
+            "triggered": 0.5
+          },
+          "water_sprinkling": {
+            "gain": 0.167,
+            "half_life_min": 62.0,
+            "roster": 0.167,
+            "triggered": 0.333
+          }
+        },
+        "scale": 1.0,
+        "shipped": true
+      },
+      {
+        "levers": {
+          "chemical_suppressant": {
+            "gain": 0.0,
+            "half_life_min": 2400.0,
+            "roster": 1.0,
+            "triggered": 1.0
+          },
+          "vacuum_sweeping": {
+            "gain": 0.5,
+            "half_life_min": 300.0,
+            "roster": 0.333,
+            "triggered": 0.833
+          },
+          "water_sprinkling": {
+            "gain": 0.333,
+            "half_life_min": 124.0,
+            "roster": 0.167,
+            "triggered": 0.5
+          }
+        },
+        "scale": 2.0,
+        "shipped": false
+      }
+    ],
+    "interval_excludes_threshold": [
+      {
+        "by_gate": {
+          "dwell": 2226,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 122,
+          "signal_retiming": 805,
+          "site_notice": 755,
+          "vacuum_sweeping": 1390
+        },
+        "dispatches": 3072,
+        "dispatches_per_node_day": 2.6005,
+        "setting": "uncertainty gate",
+        "shipped": true,
+        "suppressed": 25280,
+        "value": true
+      },
+      {
+        "by_gate": {
+          "dwell": 2483,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829
+        },
+        "by_lever": {
+          "patrol_open_burning": 266,
+          "signal_retiming": 877,
+          "site_notice": 817,
+          "vacuum_sweeping": 1471
+        },
+        "dispatches": 3431,
+        "dispatches_per_node_day": 2.9043,
+        "setting": "uncertainty gate",
+        "shipped": false,
+        "suppressed": 24921,
+        "value": false
+      }
+    ],
+    "min_dwell_minutes": [
+      {
+        "by_gate": {
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 160,
+          "signal_retiming": 1400,
+          "site_notice": 1347,
+          "vacuum_sweeping": 2391
+        },
+        "dispatches": 5298,
+        "dispatches_per_node_day": 4.4848,
+        "setting": "dwell",
+        "shipped": false,
+        "suppressed": 23054,
+        "value": 30.0
+      },
+      {
+        "by_gate": {
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 160,
+          "signal_retiming": 1400,
+          "site_notice": 1347,
+          "vacuum_sweeping": 2391
+        },
+        "dispatches": 5298,
+        "dispatches_per_node_day": 4.4848,
+        "setting": "dwell",
+        "shipped": false,
+        "suppressed": 23054,
+        "value": 60.0
+      },
+      {
+        "by_gate": {
+          "dwell": 2226,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 122,
+          "signal_retiming": 805,
+          "site_notice": 755,
+          "vacuum_sweeping": 1390
+        },
+        "dispatches": 3072,
+        "dispatches_per_node_day": 2.6005,
+        "setting": "dwell",
+        "shipped": true,
+        "suppressed": 25280,
+        "value": 90.0
+      },
+      {
+        "by_gate": {
+          "dwell": 3012,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 107,
+          "signal_retiming": 591,
+          "site_notice": 548,
+          "vacuum_sweeping": 1040
+        },
+        "dispatches": 2286,
+        "dispatches_per_node_day": 1.9351,
+        "setting": "dwell",
+        "shipped": false,
+        "suppressed": 26066,
+        "value": 180.0
+      },
+      {
+        "by_gate": {
+          "dwell": 3768,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 87,
+          "signal_retiming": 389,
+          "site_notice": 368,
+          "vacuum_sweeping": 686
+        },
+        "dispatches": 1530,
+        "dispatches_per_node_day": 1.2951,
+        "setting": "dwell",
+        "shipped": false,
+        "suppressed": 26822,
+        "value": 360.0
+      }
+    ],
+    "min_source_posterior": [
+      {
+        "by_gate": {
+          "dwell": 2226,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 122,
+          "signal_retiming": 805,
+          "site_notice": 755,
+          "vacuum_sweeping": 1390
+        },
+        "dispatches": 3072,
+        "dispatches_per_node_day": 2.6005,
+        "setting": "posterior floor",
+        "shipped": false,
+        "suppressed": 25280,
+        "value": 0.35
+      },
+      {
+        "by_gate": {
+          "dwell": 2226,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 122,
+          "signal_retiming": 805,
+          "site_notice": 755,
+          "vacuum_sweeping": 1390
+        },
+        "dispatches": 3072,
+        "dispatches_per_node_day": 2.6005,
+        "setting": "posterior floor",
+        "shipped": true,
+        "suppressed": 25280,
+        "value": 0.45
+      },
+      {
+        "by_gate": {
+          "dwell": 1844,
+          "hysteresis": 10590,
+          "persistence": 850,
+          "source": 11953,
+          "uncertainty": 523
+        },
+        "by_lever": {
+          "patrol_open_burning": 122,
+          "signal_retiming": 743,
+          "site_notice": 682,
+          "vacuum_sweeping": 1045
+        },
+        "dispatches": 2592,
+        "dispatches_per_node_day": 2.1941,
+        "setting": "posterior floor",
+        "shipped": false,
+        "suppressed": 25760,
+        "value": 0.6
+      },
+      {
+        "by_gate": {
+          "dwell": 1341,
+          "hysteresis": 10590,
+          "persistence": 635,
+          "source": 13328,
+          "uncertainty": 437
+        },
+        "by_lever": {
+          "patrol_open_burning": 121,
+          "signal_retiming": 683,
+          "site_notice": 575,
+          "vacuum_sweeping": 642
+        },
+        "dispatches": 2021,
+        "dispatches_per_node_day": 1.7108,
+        "setting": "posterior floor",
+        "shipped": false,
+        "suppressed": 26331,
+        "value": 0.75
+      }
+    ],
+    "persistence_k_of_n": [
+      {
+        "by_gate": {
+          "dwell": 2492,
+          "hysteresis": 10590,
+          "persistence": 399,
+          "source": 10829,
+          "uncertainty": 682
+        },
+        "by_lever": {
+          "patrol_open_burning": 124,
+          "signal_retiming": 839,
+          "site_notice": 825,
+          "vacuum_sweeping": 1572
+        },
+        "dispatches": 3360,
+        "dispatches_per_node_day": 2.8442,
+        "setting": "persistence",
+        "shipped": false,
+        "suppressed": 24992,
+        "value": "1 of 1"
+      },
+      {
+        "by_gate": {
+          "dwell": 2402,
+          "hysteresis": 10590,
+          "persistence": 591,
+          "source": 10829,
+          "uncertainty": 721
+        },
+        "by_lever": {
+          "patrol_open_burning": 124,
+          "signal_retiming": 831,
+          "site_notice": 795,
+          "vacuum_sweeping": 1469
+        },
+        "dispatches": 3219,
+        "dispatches_per_node_day": 2.7249,
+        "setting": "persistence",
+        "shipped": false,
+        "suppressed": 25133,
+        "value": "2 of 3"
+      },
+      {
+        "by_gate": {
+          "dwell": 2226,
+          "hysteresis": 10590,
+          "persistence": 1019,
+          "source": 10829,
+          "uncertainty": 616
+        },
+        "by_lever": {
+          "patrol_open_burning": 122,
+          "signal_retiming": 805,
+          "site_notice": 755,
+          "vacuum_sweeping": 1390
+        },
+        "dispatches": 3072,
+        "dispatches_per_node_day": 2.6005,
+        "setting": "persistence",
+        "shipped": true,
+        "suppressed": 25280,
+        "value": "3 of 4"
+      },
+      {
+        "by_gate": {
+          "dwell": 2228,
+          "hysteresis": 10590,
+          "persistence": 854,
+          "source": 10829,
+          "uncertainty": 761
+        },
+        "by_lever": {
+          "patrol_open_burning": 124,
+          "signal_retiming": 811,
+          "site_notice": 755,
+          "vacuum_sweeping": 1400
+        },
+        "dispatches": 3090,
+        "dispatches_per_node_day": 2.6157,
+        "setting": "persistence",
+        "shipped": false,
+        "suppressed": 25262,
+        "value": "3 of 6"
+      }
+    ]
+  },
+  "base_threshold_ugm3": 15.0,
+  "breach_hours": 12,
+  "findings": [
+    "The engine goes silent at an action level of 25 ug/m3 and above: the result is a property of the level chosen, not of the grid.",
+    "Moving the posterior floor across 0.35-0.75 changes dispatches by 1051 (34% of the shipped count).",
+    "min source posterior 0.35 and 0.45 give identical results: the attribution step has already abstained below its own 0.45 floor, so a looser response floor has nothing left to admit.",
+    "min dwell minutes 30 and 60 give identical results: observations arrive hourly, so a dwell shorter than the cadence can never bind.",
+    "With half-lives x0.5, the triggered-versus-roster gain ranges +0.08 to +0.17.",
+    "With half-lives x2, the triggered-versus-roster gain ranges +0.00 to +0.50."
+  ],
+  "grid_level_by_floor": [
+    {
+      "action_level": 10.0,
+      "dispatches": 4249,
+      "posterior_floor": 0.35
+    },
+    {
+      "action_level": 10.0,
+      "dispatches": 4249,
+      "posterior_floor": 0.45
+    },
+    {
+      "action_level": 10.0,
+      "dispatches": 3594,
+      "posterior_floor": 0.6
+    },
+    {
+      "action_level": 10.0,
+      "dispatches": 2828,
+      "posterior_floor": 0.75
+    },
+    {
+      "action_level": 15.0,
+      "dispatches": 3072,
+      "posterior_floor": 0.35
+    },
+    {
+      "action_level": 15.0,
+      "dispatches": 3072,
+      "posterior_floor": 0.45
+    },
+    {
+      "action_level": 15.0,
+      "dispatches": 2592,
+      "posterior_floor": 0.6
+    },
+    {
+      "action_level": 15.0,
+      "dispatches": 2021,
+      "posterior_floor": 0.75
+    },
+    {
+      "action_level": 20.0,
+      "dispatches": 259,
+      "posterior_floor": 0.35
+    },
+    {
+      "action_level": 20.0,
+      "dispatches": 259,
+      "posterior_floor": 0.45
+    },
+    {
+      "action_level": 20.0,
+      "dispatches": 223,
+      "posterior_floor": 0.6
+    },
+    {
+      "action_level": 20.0,
+      "dispatches": 163,
+      "posterior_floor": 0.75
+    },
+    {
+      "action_level": 25.0,
+      "dispatches": 0,
+      "posterior_floor": 0.35
+    },
+    {
+      "action_level": 25.0,
+      "dispatches": 0,
+      "posterior_floor": 0.45
+    },
+    {
+      "action_level": 25.0,
+      "dispatches": 0,
+      "posterior_floor": 0.6
+    },
+    {
+      "action_level": 25.0,
+      "dispatches": 0,
+      "posterior_floor": 0.75
+    },
+    {
+      "action_level": 35.0,
+      "dispatches": 0,
+      "posterior_floor": 0.35
+    },
+    {
+      "action_level": 35.0,
+      "dispatches": 0,
+      "posterior_floor": 0.45
+    },
+    {
+      "action_level": 35.0,
+      "dispatches": 0,
+      "posterior_floor": 0.6
+    },
+    {
+      "action_level": 35.0,
+      "dispatches": 0,
+      "posterior_floor": 0.75
+    },
+    {
+      "action_level": 60.0,
+      "dispatches": 0,
+      "posterior_floor": 0.35
+    },
+    {
+      "action_level": 60.0,
+      "dispatches": 0,
+      "posterior_floor": 0.45
+    },
+    {
+      "action_level": 60.0,
+      "dispatches": 0,
+      "posterior_floor": 0.6
+    },
+    {
+      "action_level": 60.0,
+      "dispatches": 0,
+      "posterior_floor": 0.75
+    }
+  ],
+  "hours": 1772,
+  "nodes": 16
+}

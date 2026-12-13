@@ -217,7 +217,14 @@ class SourceClassifier:
         # large enough to flip source labels at the response posterior floor.
         # Tight convergence makes the fitted convex objective materially less
         # sensitive to floating-point differences between CI hosts.
-        common = dict(C=self.c_param, max_iter=10000, tol=1e-10,
+        # scikit-learn 1.10 renamed the inverse regularisation strength `C` to
+        # its reciprocal `alpha` and warns on the old name. Same objective
+        # either way; use whichever name the installed version accepts.
+        if "alpha" in LogisticRegression().get_params():
+            strength = {"alpha": 1.0 / self.c_param}
+        else:
+            strength = {"C": self.c_param}
+        common = dict(**strength, max_iter=10000, tol=1e-10,
                       class_weight="balanced", random_state=self.random_state)
         try:
             self._model = LogisticRegression(**common)

@@ -7,6 +7,7 @@ a monitoring system ends up reporting an all-clear it never measured.
 
 from __future__ import annotations
 
+import os
 import dataclasses
 from pathlib import Path
 from typing import Any, Literal, Mapping
@@ -19,7 +20,12 @@ from .errors import ConfigError
 HoldoutPattern = Literal["every_5th", "none"]
 TimezoneStr = str
 
-CONFIG_DIR = Path(__file__).resolve().parents[2] / "configs"
+#: Where the per-city YAML lives. A checkout (or `pip install -e`) finds it next
+#: to `src/`; a deployment that keeps its configuration elsewhere sets
+#: SETU_CONFIG_DIR. A plain `pip install` of the wheel does not ship these
+#: files, which is why DEPLOYMENT.md installs from the checkout.
+CONFIG_DIR = (Path(os.environ["SETU_CONFIG_DIR"]) if os.environ.get("SETU_CONFIG_DIR")
+              else Path(__file__).resolve().parents[2] / "configs")
 
 
 def _read(name: str) -> dict[str, Any]:

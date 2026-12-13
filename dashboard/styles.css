@@ -448,3 +448,15 @@ footer {
   .panel, .tile { border-color: #ccc; background: #fff; }
   .panel-set[hidden] { display: block; }
 }
+
+/* ---- Field tab ---- */
+.inline-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.inline-form input[type="password"] {
+  flex: 1 1 260px; min-width: 200px; padding: 6px 9px; color: inherit;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--line, #2a3340);
+  border-radius: 6px; font: inherit;
+}
+#panel-field td.ok { color: var(--answer); }
+#panel-field td.bad { color: var(--bad); }
+#panel-field select { padding: 4px 8px; font: inherit; color: inherit;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--line, #2a3340); border-radius: 6px; }

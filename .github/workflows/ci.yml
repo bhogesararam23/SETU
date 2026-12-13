@@ -23,7 +23,7 @@ jobs:
   test:
     name: Test suite
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -48,7 +48,16 @@ jobs:
           PYTHONPATH: src
           SETU_CACHE_DIR: data/fixtures/upstream
           SETU_OFFLINE: "1"
-        run: python -m pytest -v --tb=short
+        run: |
+          pip install pytest-cov
+          python -m pytest -v --tb=short --cov=setu --cov-report=term --cov-report=xml
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: ignore
 
   regression-gates:
     name: Regression gates
@@ -119,3 +128,38 @@ jobs:
           # stated tolerance. The action level is read from the payload.
           python -m setu verify --days 92
 
+
+  container:
+    name: Container image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t setu:ci .
+
+      - name: Start it in field mode and probe it
+        run: |
+          mkdir -p secrets && openssl rand -hex 32 > secrets/device_secret
+          docker run -d --name setu -p 8090:8090 \
+            -e SETU_DEVICE_SECRET="$(cat secrets/device_secret)" \
+            -e SETU_OFFLINE=1 --entrypoint python setu:ci \
+            -m setu serve --field --host 127.0.0.1 --port 8090
+          # The probe runs inside the container, where the service is bound.
+          for i in $(seq 1 30); do
+            docker exec setu python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8090/healthz', timeout=3).status==200 else 1)" && ok=1 && break
+            sleep 2
+          done
+          docker logs setu
+          test "${ok:-0}" = 1
+
+      - name: Refuse a public bind without operator tokens
+        run: |
+          out=$(docker run --rm -e SETU_DEVICE_SECRET=0123456789abcdef0123456789abcdef \
+            --entrypoint python setu:ci -m setu serve --field --host 0.0.0.0 2>&1 || true)
+          echo "$out"
+          echo "$out" | grep -q "refusing to bind"

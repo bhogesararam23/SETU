@@ -116,6 +116,19 @@ over 1,772 hours of real Rajkot background:| | Raw sensor | Calibrated |
   than smoothed over. The figure used to read 739/3,299, which was wrong: a
   display cap was silently stopping the engine after about three nodes.
 
+**Studies.** `python -m setu study` (output in [`results/STUDY.md`](results/STUDY.md))
+tests the claims above against alternatives, over nodes and over twin seeds rather
+than hours. In short, on the twin: forward-in-time calibration beats a humidity-only
+or linear correction (the boosted row is an upper bound, since the twin's sensor
+model is nearly invertible); removing the size-fraction channels costs the classifier
+about seven accuracy points and removing the gases about thirty-five, and it beats the
+fixed coarse/fine rule and the majority class by a wide margin; time-of-day inputs
+*hurt* out of sample by two points; the response result is a property of the action
+level (silent from 25 ug/m3 up) and, to a lesser degree, of the dwell and posterior
+floor; and across five twin seeds forecast skill is positive at 1 h and 6 h in every
+seed but not at 3 h. Same caveat as everything here: a result about the algorithm, not
+about Rajkot.
+
 **Read [docs/LIMITATIONS.md](docs/LIMITATIONS.md) before quoting any of them.**
 In short: no hardware exists, so the sensors are a digital twin over real
 background; CPCB was unreachable, so the reference is CAMS at ~10 km rather than
@@ -140,6 +153,7 @@ python -m setu verify        # replay the committed run and compare every quoted
 python -m setu serve         # operator console on http://127.0.0.1:8090
 python -m setu probe-upstream  # which data sources are reachable from here
 python -m setu bom           # lever table, gates, and the do-not-build list
+python -m setu study         # cross-validation, ablations, sensitivity, seed robustness
 ```
 
 To reproduce `results/` exactly as committed - no network, no keys, same numbers
@@ -167,6 +181,43 @@ a stated tolerance - and exits non-zero if a quoted number moved. That is the
 job the CI replay runs, so "the results reproduce" is enforced rather than
 remembered.
 
+## Running it for real
+
+Everything above replays a simulation. The same code also runs as a service that
+takes frames from physical nodes, turns them into dispatches, and records the
+human decision on each. [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) is the full
+walk-through; the short version:
+
+```bash
+export SETU_DEVICE_SECRET=$(openssl rand -hex 32)
+python -m setu token create --name you --role admin     # shown once; stored hashed
+python -m setu provision-node rajkot-07                 # the token to flash into that node
+python -m setu serve --live --host 127.0.0.1            # ingest + cycle + console + sign-off
+python -m setu doctor                                   # is this fit to leave running?
+```
+
+No hardware yet? `python -m setu seed` fills a scratch store with simulated nodes
+speaking the real wire format, and `python -m setu cycle --at <instant>` runs the
+live path over it, so a new install can be exercised end to end.
+
+What a deployment does and does not give you, stated plainly:
+
+- Nodes post `setu.node.v1` frames to `/api/v1/ingest` with a per-node token.
+  Malformed frames are refused by code; suspect ones (dead bench, tamper, PM2.5
+  above PM10) are kept, flagged and excluded from averages.
+- Every cycle (default 15 min) aggregates to site-clock hours, calibrates,
+  attributes, replays the response engine and stores dispatches under stable ids.
+  A node with no co-located reference is **provisional**: humidity-corrected,
+  harmonised to its peers, with a wide interval, and labelled so on each dispatch.
+  Supplying a reference series (`docs/DEPLOYMENT.md` section 6) is what changes that.
+- Officers approve, reject or complete a dispatch in the console's Field tab or
+  over the API. Roles are viewer, dispatcher, admin; every decision is in an audit
+  trail. Optional signed webhook notices retry with backoff.
+- The service refuses to listen on a routable address with no operator tokens.
+- The attribution model is trained on the twin. How well it transfers to real
+  aerosol is the first thing a field campaign has to measure; see
+  [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
+
 ## The operator console
 
 `python -m setu serve` starts a read-only console and JSON API on
@@ -174,7 +225,8 @@ remembered.
 completed run, so `python -m setu run` has to have happened first - and the header
 says how old that run is, because there is no live feed behind this.
 
-Six sections, each a view over the same `results/validation.json`:
+Six sections, each a view over the same `results/validation.json`, plus a Field
+tab (live fleet, live dispatches, sign-off) when the service runs in field mode:
 
 | Section | What it answers |
 | --- | --- |
@@ -186,15 +238,16 @@ Six sections, each a view over the same `results/validation.json`:
 | Data | The window that was read, its gaps and duplicates, the cache, the upstreams, and what this run cannot support |
 
 The console never recomputes a metric: ordering, grouping and filtering happen in
-the browser, skill and counts do not. Nothing in the API mutates state - there is
-no dispatch endpoint, by design, and every action row says so. Failures are
+the browser, skill and counts do not. The validation views mutate nothing, and no
+endpoint sends a crew anywhere: the only write in the whole service is a recorded
+human decision on a dispatch (field mode). Failures are
 rendered rather than swallowed: a missing run, a corrupt payload, an unreachable
 service and a query the API rejects each get their own message and a retry that
 reloads only the affected panel.
 
-It binds loopback and has no authentication. That is a research console, and it
-is listed in `docs/LIMITATIONS.md` as the first thing to add before it is exposed
-to a municipal network.
+Without operator tokens it is a loopback-only research console. With them
+(`setu token create`) every `/api/*` route needs a bearer token, and the service
+will bind a routable address.
 
 ## What is real and what is not
 
@@ -207,7 +260,8 @@ to a municipal network.
 | Sensor readings, size channels, drift, dead benches | — | ✅ digital twin, `src/setu/twin.py` |
 | The 40-node lattice | — | ✅ synthetic, centred on the city |
 | CPCB reference observations | adapter written | ❌ endpoint unreachable from the dev network |
-| Hardware | BOM priced, firmware written | ❌ never built or flashed |
+| Hardware | BOM priced; firmware logic compiled and tested on a host | ❌ never built or flashed |
+| Node frames to the service | wire format, ingest, store, cycle and sign-off, tested end to end | ✅ fed by a simulated fleet speaking the real format |
 
 Everything simulated is marked `provenance: digital-twin` in the payloads.
 
@@ -227,11 +281,16 @@ src/setu/
   pipeline.py  end-to-end orchestration
   report.py    VALIDATION.md / validation.json / evidence packs
   cli.py       argparse entry point
-  api/         FastAPI operator service
+  api/         FastAPI operator service (+ field.py: ingest, fleet, sign-off)
+  field/       what a deployment adds: frame schema, SQLite store, auth, hourly
+               aggregation, the live cycle, notices, simulated fleet, doctor
+  study/       cross-validation, ablations, sensitivity, seed robustness
 dashboard/     operator console, no build step
-firmware/      ESP32-S3 node, BOM, wiring — designed, not built
+deploy/        compose file, Caddyfile, systemd unit, env template
+firmware/      ESP32-S3 node: tested logic header + Arduino sketch (not yet built)
 tests/         offline test suite; CI uses the committed Open-Meteo snapshot
-docs/          architecture, data sources, validation protocol, limitations
+docs/          architecture, deployment, operations, data sources, validation
+               protocol, limitations
 results/       generated output, committed so the repo is readable without running it
 data/fixtures/ committed snapshot of the real upstream responses (see its README)
 ```

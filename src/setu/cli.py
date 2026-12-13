@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import timedelta
 from pathlib import Path
 
 from .config import load_action_table, load_signatures, load_site
@@ -162,14 +163,170 @@ def _cmd_check(args: argparse.Namespace) -> int:
     return 0
 
 
+_LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+
+
+def _settings(args: argparse.Namespace):
+    import dataclasses
+
+    from .field.settings import Settings
+
+    settings = Settings.from_env()
+    if getattr(args, "site", None) and args.site != "rajkot":
+        settings = dataclasses.replace(settings, site=args.site)
+    return settings
+
+
 def _cmd_serve(args: argparse.Namespace) -> int:
+    import logging
+
     import uvicorn
 
     from .api.server import build_app
 
-    uvicorn.run(build_app(args.site), host=args.host, port=args.port,
-                log_level="info")
+    logging.basicConfig(level=logging.INFO,
+                        format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    if not (args.field or args.live):
+        uvicorn.run(build_app(args.site), host=args.host, port=args.port,
+                    log_level="info")
+        return 0
+    settings = _settings(args)
+    services = settings.build(live=args.live)
+    if args.host not in _LOOPBACK and not services.auth_required:
+        # An open console on a routable address would let anyone on the network
+        # approve a crew. Refusing is the only safe default.
+        print("error: refusing to bind a non-loopback address with no operator "
+              "tokens configured.\n  Run `setu token create --name <you> --role "
+              "admin` first, or bind 127.0.0.1.", file=sys.stderr)
+        return 2
+    if services.devices is None:
+        print("warning: SETU_DEVICE_SECRET is not set; node ingest is disabled",
+              file=sys.stderr)
+    uvicorn.run(build_app(settings.site, field=services), host=args.host,
+                port=args.port, log_level="info")
     return 0
+
+
+def _cmd_token(args: argparse.Namespace) -> int:
+    from .field.auth import OperatorAuth
+
+    ops = OperatorAuth(_settings(args).operator_tokens)
+    if args.action in {"create", "revoke"} and not args.name:
+        print(f"error: `token {args.action}` needs --name", file=sys.stderr)
+        return 2
+    if args.action == "create":
+        token = ops.create(args.name, args.role)
+        print(f"operator {args.name} ({args.role}) created.")
+        print("token (shown once, store it now):")
+        print(token)
+    elif args.action == "revoke":
+        if not ops.revoke(args.name):
+            print(f"no operator {args.name!r}", file=sys.stderr)
+            return 1
+        print(f"revoked {args.name}")
+    else:
+        for entry in ops.names():
+            print(f"  {entry['name']:24s} {entry['role']}")
+        if not ops.configured:
+            print("  (none: the console is open)")
+    return 0
+
+
+def _cmd_provision(args: argparse.Namespace) -> int:
+    from .field.auth import DeviceAuth
+
+    secret = _settings(args).device_secret
+    if not secret:
+        print("error: SETU_DEVICE_SECRET is not set", file=sys.stderr)
+        return 2
+    print(DeviceAuth(secret).token_for(args.node))
+    return 0
+
+
+def _cmd_cycle(args: argparse.Namespace) -> int:
+    from .field.cycle import FieldConfig, FieldRunner
+    from .field.store import Store
+
+    settings = _settings(args)
+    store = Store(settings.database)
+    runner = FieldRunner(store, FieldConfig(
+        site=settings.site, state_dir=settings.state_dir,
+        threshold=args.threshold or settings.action_level,
+        background_days=args.background_days))
+    at = None
+    if args.at:
+        from datetime import datetime
+        at = datetime.fromisoformat(args.at.replace("Z", "+00:00"))
+        if at.tzinfo is None:
+            print("error: --at needs a UTC offset, e.g. 2026-10-10T18:40:00Z",
+                  file=sys.stderr)
+            return 2
+    summary = runner.run_cycle(at)
+    summary.pop("attribution_model", None)
+    print(json.dumps(summary, indent=2, default=str))
+    return 1 if summary.get("warnings") and not summary.get("nodes") else 0
+
+
+def _cmd_seed(args: argparse.Namespace) -> int:
+    """Fill a store with simulated frames, for a demonstration or a smoke test."""
+    from .field import simulate
+    from .field.schema import parse_frame
+    from .field.store import Store
+    from .io import openmeteo as om
+
+    settings = _settings(args)
+    site = load_site(settings.site)
+    hourly, _ = om.load_hourly(site, HttpCache(), past_days=args.days,
+                               forecast_days=0)
+    store = Store(settings.database)
+    # The simulation ends at the last background hour; stamp "now" just after.
+    end = hourly.index[-1].tz_localize(site.timezone).tz_convert("UTC")
+    now = end.to_pydatetime() + timedelta(minutes=55)
+    n = 0
+    for doc in simulate.frames_for(hourly, site, node_count=args.nodes,
+                                   hours=args.hours, end=hourly.index[-1]):
+        n += int(store.add_frame(parse_frame(doc, now)))
+    print(f"stored {n} simulated frames from {args.nodes} nodes in "
+          f"{settings.database}")
+    print(f"(simulation clock ends {now:%Y-%m-%d %H:%M}Z; run `setu cycle --at "
+          f"{now:%Y-%m-%dT%H:%M}:00Z --background-days {args.days}`)")
+    return 0
+
+
+def _cmd_study(args: argparse.Namespace) -> int:
+    from .study.runner import (DEFAULT_SEEDS, STUDIES, load, render, run_all,
+                               write)
+
+    if args.render_only:
+        # Re-render the report from the JSON already on disk, without rerunning
+        # a ten-minute study: for a wording change, not a number change.
+        results = load(RESULTS_DIR)
+        if not results:
+            print("error: no results/study/*.json to render", file=sys.stderr)
+            return 2
+        (RESULTS_DIR / "STUDY.md").write_text(render(results), encoding="utf-8")
+        print(f"wrote {RESULTS_DIR / 'STUDY.md'}")
+        return 0
+    which = args.only or list(STUDIES)
+    results = run_all(which=which, nodes=args.nodes, days=args.days,
+                      threshold=args.threshold,
+                      seeds=args.seeds or DEFAULT_SEEDS,
+                      robustness_nodes=args.robustness_nodes)
+    for path in write(results):
+        print(f"wrote {path}")
+    return 0
+
+
+def _cmd_doctor(args: argparse.Namespace) -> int:
+    from .field.doctor import run_checks, worst
+
+    checks = run_checks(_settings(args))
+    marks = {"ok": " ok ", "warn": "warn", "fail": "FAIL"}
+    for c in checks:
+        print(f"  [{marks[c['status']]}] {c['check']:18s} {c['detail']}")
+    verdict = worst(checks)
+    print(f"\n{verdict}")
+    return 1 if verdict == "fail" else 0
 
 
 def _cmd_bom(args: argparse.Namespace) -> int:
@@ -342,11 +499,59 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=_cmd_verify)
 
     p = sub.add_parser("serve", help="run the operator API and dashboard")
+    p.add_argument("--field", action="store_true",
+                   help="field mode: node ingest, live dispatches, sign-off, "
+                        "auth (configured through SETU_* environment variables)")
+    p.add_argument("--live", action="store_true",
+                   help="field mode plus a background cycle every "
+                        "SETU_CYCLE_MINUTES")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8090,
                    help="8090, not 3000: that port is taken by Grafana on the "
                         "development machine")
     p.set_defaults(func=_cmd_serve)
+
+    p = sub.add_parser("token", help="manage operator tokens")
+    p.add_argument("action", choices=["create", "list", "revoke"])
+    p.add_argument("--name")
+    p.add_argument("--role", choices=["viewer", "dispatcher", "admin"],
+                   default="viewer")
+    p.set_defaults(func=_cmd_token)
+
+    p = sub.add_parser("provision-node",
+                       help="print the device token for a node id")
+    p.add_argument("node")
+    p.set_defaults(func=_cmd_provision)
+
+    p = sub.add_parser("cycle", help="run one live cycle over the stored frames")
+    p.add_argument("--threshold", type=float)
+    p.add_argument("--background-days", type=int, default=14)
+    p.add_argument("--at", help="treat this UTC instant as 'now' (replaying a "
+                                "seeded store or an archived window)")
+    p.set_defaults(func=_cmd_cycle)
+
+    p = sub.add_parser("seed", help="fill the store with simulated node frames")
+    p.add_argument("--nodes", type=int, default=8)
+    p.add_argument("--hours", type=int, default=96)
+    p.add_argument("--days", type=int, default=92)
+    p.set_defaults(func=_cmd_seed)
+
+    p = sub.add_parser(
+        "study", help="calibration cross-validation, ablations, sensitivity and "
+                      "seed robustness; writes results/study and results/STUDY.md")
+    p.add_argument("--only", nargs="+",
+                   choices=["calibration", "attribution", "sensitivity", "robustness"])
+    p.add_argument("--render-only", action="store_true",
+                   help="rebuild STUDY.md from the committed JSON, without rerunning")
+    p.add_argument("--nodes", type=int, default=16)
+    p.add_argument("--days", type=int, default=92)
+    p.add_argument("--threshold", type=float, default=15.0)
+    p.add_argument("--seeds", type=int, nargs="+")
+    p.add_argument("--robustness-nodes", type=int, default=12)
+    p.set_defaults(func=_cmd_study)
+
+    p = sub.add_parser("doctor", help="check whether this deployment is fit to run")
+    p.set_defaults(func=_cmd_doctor)
 
     p = sub.add_parser("bom", help="print the lever table and trigger gates")
     p.set_defaults(func=_cmd_bom)

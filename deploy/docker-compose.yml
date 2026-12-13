@@ -1,0 +1,40 @@
+# One server, one container, one volume. TLS is terminated by the reverse proxy
+# (deploy/Caddyfile), not by the app: nodes verify the proxy's certificate.
+services:
+  setu:
+    build: ..
+    image: setu:local
+    restart: unless-stopped
+    environment:
+      SETU_SITE: rajkot
+      SETU_ACTION_LEVEL: "15"          # ug/m3; WHO 2021 24 h guideline
+      SETU_CYCLE_MINUTES: "15"
+      SETU_RETENTION_DAYS: "90"
+      SETU_DEVICE_SECRET_FILE: /run/secrets/setu_device_secret
+      # SETU_WEBHOOK_URL: https://ops.example.gov.in/setu
+      # SETU_WEBHOOK_SECRET_FILE: /run/secrets/setu_webhook_secret
+    secrets: [setu_device_secret]
+    volumes:
+      - setu-state:/var/lib/setu
+    expose: ["8090"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [setu]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+secrets:
+  setu_device_secret:
+    file: ./secrets/device_secret      # `openssl rand -hex 32 > secrets/device_secret`
+
+volumes:
+  setu-state:
+  caddy-data:

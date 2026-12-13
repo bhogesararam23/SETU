@@ -1,0 +1,10 @@
+# Replace with the host name nodes and officers will use. Caddy obtains and
+# renews the certificate; the nodes' firmware pins the root of that chain.
+setu.example.gov.in {
+	encode zstd gzip
+	# Frames are a few KB; refuse anything an honest node would never send.
+	request_body {
+		max_size 300KB
+	}
+	reverse_proxy setu:8090
+}

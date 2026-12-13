@@ -32,6 +32,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from .. import __version__
 from ..config import load_action_table, load_site
 from ..grid import build_lattice, holdout, instrumented
 from ..report import RESULTS_DIR, calibration_summary, standard_for
@@ -39,7 +40,9 @@ from . import models
 
 # server.py sits at <repo>/src/setu/api/server.py, so the repository root is
 # four levels up - parents[2] resolves to src/ and the dashboard silently 404s.
-DASHBOARD_DIR = Path(__file__).resolve().parents[3] / "dashboard"
+DASHBOARD_DIR = (Path(os.environ["SETU_DASHBOARD_DIR"])
+                 if os.environ.get("SETU_DASHBOARD_DIR")
+                 else Path(__file__).resolve().parents[3] / "dashboard")
 
 #: How old a committed run may be before the console says so. This is the age of
 #: the results file, not of the air: there is no live feed, and a console that
@@ -80,6 +83,8 @@ TAGS = [
     {"name": "attribution", "description": "Source posteriors: importance, calibration, signatures."},
     {"name": "evidence", "description": "One folder-ready record per dispatch."},
     {"name": "validation", "description": "The run-wide report numbers, including the failures."},
+    {"name": "field", "description": "Live operation: node ingest, fleet state, dispatches and human sign-off."},
+    {"name": "ops", "description": "Liveness and readiness for the process manager."},
 ]
 
 
@@ -397,14 +402,35 @@ def _clamp(value: int, low: int, high: int) -> int:
     return max(low, min(int(value), high))
 
 
-def build_app(site_name: str = "rajkot") -> FastAPI:
+def build_app(site_name: str = "rajkot", field: Any = None) -> FastAPI:
+    """`field` is a `FieldServices`; without it the service is the read-only
+    console over a completed run, exactly as before."""
     site = load_site(site_name)
     table = load_action_table()
     nodes = build_lattice(site)
 
+    from contextlib import asynccontextmanager
+
+    loop = None
+    if field is not None and field.runner is not None and field.cycle_minutes:
+        from ..field.live import LiveLoop
+        loop = LiveLoop(field.runner, field.store, field.cycle_minutes,
+                        field.retention_days, field.webhook)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        if loop is not None:
+            loop.start()
+        try:
+            yield
+        finally:
+            if loop is not None:
+                loop.stop()
+
     app = FastAPI(
+        lifespan=lifespan,
         title="SETU operator console",
-        version="0.2.0",
+        version=__version__,
         description=(
             "Read-only API behind the SETU operator console. Every number is "
             "read from a completed `python -m setu run`, carries the window and "
@@ -706,6 +732,32 @@ def build_app(site_name: str = "rajkot") -> FastAPI:
     def get_quality():
         return _quality(_load_results(site_name))
 
+    if field is not None:
+        from . import field as field_api
+        field_api.register(app, field)
+        _guard_legacy_routes(app, field)
+
+    @app.get("/healthz", tags=["ops"], summary="Liveness: the process is up")
+    def healthz():
+        return {"ok": True}
+
+    @app.get("/readyz", tags=["ops"],
+             summary="Readiness: the store opens and the cycle is current",
+             responses={503: {"description": "Not ready to serve."}})
+    def readyz():
+        if field is None:
+            return {"ok": True, "mode": "console"}
+        checks = {"store": field.store.integrity() == "ok"}
+        last = field.store.last_cycle()
+        checks["cycle_recorded"] = last is not None
+        ok = checks["store"]
+        body = {"ok": ok, "mode": "field", "checks": checks,
+                "last_cycle": None if last is None else last["at"],
+                "outbox": field.store.outbox_stats()}
+        if not ok:
+            return JSONResponse(status_code=503, content=body)
+        return body
+
     if DASHBOARD_DIR.exists():
         # no-store, deliberately. The console is edited between local development
         # iterations, and a browser holding an old app.js against a changed API
@@ -716,3 +768,36 @@ def build_app(site_name: str = "rajkot") -> FastAPI:
                   NoStoreStaticFiles(directory=str(DASHBOARD_DIR)),
                   name="static")
     return app
+
+
+#: Paths that stay open when operator auth is configured: the page itself holds
+#: no data, and the process manager must be able to probe liveness.
+_OPEN_PATHS = {"/", "/healthz", "/readyz", "/docs", "/redoc", "/openapi.json"}
+
+
+def _guard_legacy_routes(app: FastAPI, field: Any) -> None:
+    """Put the older read-only `/api/*` routes behind the viewer role.
+
+    Done as one middleware rather than a dependency per route so a route added
+    later cannot be forgotten. `/api/v1/*` guards itself (ingest uses a device
+    token, not a bearer).
+    """
+    if not field.auth_required:
+        return
+
+    @app.middleware("http")
+    async def _require_operator(request: Request, call_next: Callable):
+        path = request.url.path
+        if (path.startswith("/api/") and not path.startswith("/api/v1/")
+                and path not in _OPEN_PATHS):
+            from ..field.auth import bearer
+            if field.operators.authenticate(
+                    bearer(request.headers.get("authorization"))) is None:
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "a valid operator token is required",
+                             "code": "unauthorized",
+                             "hint": "Send `Authorization: Bearer <token>`."},
+                    headers={"Cache-Control": "no-store",
+                             "WWW-Authenticate": "Bearer"})
+        return await call_next(request)

@@ -48,6 +48,8 @@
           aria-controls="panel-evidence" data-panel="evidence" tabindex="-1">Evidence</button>
   <button class="tab" id="tab-data" role="tab" aria-selected="false"
           aria-controls="panel-data" data-panel="data" tabindex="-1">Data</button>
+  <button class="tab" id="tab-field" role="tab" aria-selected="false"
+          aria-controls="panel-field" data-panel="field" tabindex="-1">Field</button>
 </nav>
 
 <main id="main">
@@ -340,6 +342,59 @@
       <ul class="limits" id="limits"></ul>
     </div>
   </section>
+
+  <!-- -------------------------------------------------------------- field -->
+  <section class="panel-set" id="panel-field" role="tabpanel"
+           aria-labelledby="tab-field" tabindex="0" hidden>
+    <div class="panel">
+      <div class="panel-head"><h3>Access</h3></div>
+      <form id="field-auth" class="inline-form" autocomplete="off">
+        <label for="field-token">Operator token</label>
+        <input id="field-token" type="password" autocomplete="off" spellcheck="false">
+        <button type="submit" class="btn">Use token</button>
+        <button type="button" class="btn" id="field-forget">Forget</button>
+        <span id="field-who" class="foot" role="status"></span>
+      </form>
+      <p class="foot">Held for this browser tab only. When the service has no
+        operator tokens configured it is in local mode and none is needed.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Live cycle</h3></div>
+      <dl class="facts" id="field-cycle"></dl>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Fleet</h3><span id="field-fleet-count" class="foot"></span></div>
+      <div class="table-wrap">
+        <table class="tbl" id="field-fleet">
+          <caption class="visually-hidden">Every node, whether it is reporting, and its recent dropouts</caption>
+          <thead><tr><th>Node</th><th>State</th><th>Last seen</th><th>Battery</th>
+            <th>Frames 24 h</th><th>Missing</th><th>Flagged</th><th>Flags</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Live dispatches</h3>
+        <label class="foot" for="field-status">Status</label>
+        <select id="field-status">
+          <option value="pending">Pending</option><option value="approved">Approved</option>
+          <option value="completed">Completed</option><option value="rejected">Rejected</option>
+          <option value="cancelled">Cancelled</option><option value="">All</option>
+        </select>
+      </div>
+      <div id="field-error" class="fail-block" role="alert" hidden></div>
+      <div class="table-wrap">
+        <table class="tbl" id="field-dispatches">
+          <caption class="visually-hidden">Live dispatches with the decision each can take next</caption>
+          <thead><tr><th>Dispatch</th><th>Source</th><th>Lever</th><th>Owner</th>
+            <th>Priority</th><th>Reading</th><th>Status</th><th>Decision</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="foot">Every decision is recorded with who made it and when. The
+        service never dispatches a crew; approving here is the human sign-off.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -355,6 +410,7 @@
   <div id="pack-body" class="dialog-body"></div>
 </dialog>
 
-<script src="/static/app.js?v=3" defer></script>
+<script src="/static/app.js?v=4" defer></script>
+<script src="/static/field.js?v=1" defer></script>
 </body>
 </html>

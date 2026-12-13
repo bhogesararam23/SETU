@@ -293,12 +293,15 @@ def to_markdown(result, directory: Path = RESULTS_DIR) -> Path:
     sc = att["sign_check"]
     add("| Feature | Expected | Learned |")
     add("| --- | --- | --- |")
+    def _signed(v):
+        return "not testable in this window" if v is None else f"{v:+.3f}"
+
     add(f"| coarse/accumulation count ratio on road dust | positive | "
-        f"{sc['coarse_count_ratio_on_dust']:+.3f} |")
+        f"{_signed(sc['coarse_count_ratio_on_dust'])} |")
     add(f"| coarse/accumulation count ratio on open burning | negative | "
-        f"{sc['coarse_count_ratio_on_burning']:+.3f} |")
+        f"{_signed(sc['coarse_count_ratio_on_burning'])} |")
     add(f"| relative humidity on secondary aerosol | positive | "
-        f"{sc['rh_on_secondary']:+.3f} |")
+        f"{_signed(sc['rh_on_secondary'])} |")
     add("")
 
     agreement = att.get("signature_agreement") or {}

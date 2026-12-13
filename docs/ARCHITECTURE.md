@@ -160,6 +160,67 @@ pack says that acting on it is a decision taken outside the service. This is a
 design constraint, not a missing feature: a browser that can send a crew is a
 browser that can send one by accident.
 
+## The field layer
+
+The research pipeline reads a digital twin. The field layer (`src/setu/field/`,
+`src/setu/api/field.py`) reads what nodes actually send, and is the path a
+deployment takes. It reuses the same calibration, attribution and response code;
+what it adds is everything around them that a service needs.
+
+```
+ node ──POST /api/v1/ingest──► schema.parse_frame ──► store (SQLite, WAL)
+ (device token = HMAC(fleet secret, node id))             │
+                                                          ▼
+              aggregate.to_hourly (site clock) ──► cycle.run_cycle
+                                                          │  calibrate (reference or provisional)
+              Open-Meteo background (gases, fallback met) │  attribute (twin-trained, cached)
+                                                          │  replay ResponseEngine over last 48 h
+                                                          ▼
+                    dispatches (stable ids) ──► store ──► outbox ──► signed webhook
+                                                          │
+                            operator (bearer, role) ◄─────┘  sign-off → audit trail
+```
+
+### Why a cycle is stateless
+
+A cycle rebuilds the response engine by replaying the recent window instead of
+keeping engine state in memory. A restart, a crash or a second worker yields the
+same dispatches under the same ids (`<node>-<lever>-<hour>`), and the store's
+idempotent insert makes a repeat a no-op. The only state that survives is the
+database and the fitted models, both of which are files.
+
+### Why a node can be "provisional"
+
+Calibrating a 320 m sensor to the 10 km CAMS model would teach it to agree with
+the model and erase the local signal the network exists to see. So a node is
+fitted to a reference only when a co-located monitor series has been supplied.
+Without one it gets a humidity correction, a gain harmonised to the network
+median, and a ±25% interval, labelled `provisional` on every dispatch it
+produces. The uncertainty gate then suppresses most borderline triggers by
+construction; that is the system declining to be confident, not malfunctioning.
+
+### Why the wire carries cumulative counts
+
+The PMS5003 reports particles *above* each cut; the twin and the classifier use
+bins labelled by their upper edge. Sending the sensor's native numbers keeps the
+firmware free of arithmetic, and the one conversion (`aggregate.to_model_bins`)
+lives where it can be tested. The sub-0.3 µm bin does not exist in the field, so
+the attribution model is trained with it zeroed.
+
+### Why hours are cut on the site clock
+
+India is UTC+5:30. A UTC hour straddles two local hours and never lines up with
+the background series the models join to, so aggregation floors on the site's
+clock.
+
+### Trust boundaries
+
+Two credentials that are never interchangeable: a device token (one function of
+a node id, can only submit frames for that node) and an operator bearer token
+(a role; only its hash is stored). The service refuses a routable bind without
+operator tokens. The model artifact is a pickle read from the service's own
+state directory; that directory is part of the trusted computing base.
+
 ## Failure posture
 
 | Failure | Detection | Behaviour |
@@ -170,6 +231,10 @@ browser that can send one by accident.
 | Upstream unreachable | `probe-upstream`, cache with staleness flag | falls back to cache; `SETU_OFFLINE=1` forbids egress entirely |
 | Missing met history | leading hours dropped and counted | never forward-filled onto a concentration |
 | Class absent from training | loader refuses, or caller narrows the class set | exclusion reported, priors renormalised |
+| Node frame malformed | `parse_frame` rejects with a stable code | frame refused, rest of the batch kept |
+| Node frame suspect (dead bench, tamper, PM2.5 > PM10) | flags on the frame | kept, excluded from averages, visible in the fleet view |
+| Cycle raises | `LiveLoop.tick` | recorded in the store, next cycle starts from the database |
+| Webhook receiver down | outbox attempts and backoff | retries up to ~6 h, then marked abandoned and shown in `/readyz` |
 | Config that would mislead | loader raises (priors not summing to 1, grid coarser than the gradient, k > n) | refuses to start |
 
 The common rule: a missing value is never replaced by a plausible one.
