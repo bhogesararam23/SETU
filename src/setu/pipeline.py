@@ -262,12 +262,17 @@ def attribute_all(products: Mapping[str, NodeProduct],
         "classes_excluded_for_no_training_data": excluded,
     }
     coef = clf.coefficients()
+    def _coef(source: str, feature: str) -> float | None:
+        # A short or unlucky draw of the twin may never contain a source at
+        # all; the check is then "not testable here", not a crash.
+        if source not in coef.index:
+            return None
+        return round(float(coef.loc[source, feature]), 3)
+
     stats["sign_check"] = {
-        "coarse_count_ratio_on_dust": round(
-            float(coef.loc["road_dust", "log_coarse_count_ratio"]), 3),
-        "coarse_count_ratio_on_burning": round(
-            float(coef.loc["open_burning", "log_coarse_count_ratio"]), 3),
-        "rh_on_secondary": round(float(coef.loc["secondary", "rh_frac"]), 3),
+        "coarse_count_ratio_on_dust": _coef("road_dust", "log_coarse_count_ratio"),
+        "coarse_count_ratio_on_burning": _coef("open_burning", "log_coarse_count_ratio"),
+        "rh_on_secondary": _coef("secondary", "rh_frac"),
     }
     # Permutation importance on the held-out third, so the report can say which
     # channels the answer actually rests on rather than only which way they
@@ -610,7 +615,8 @@ def run_response(products: Mapping[str, NodeProduct], threshold: float,
 
 def run(site_name: str = "rajkot", past_days: int = 92,
         node_limit: int | None = None, verbose: bool = False,
-        threshold: float | None = None) -> RunResult:
+        threshold: float | None = None,
+        twin_seed: int | None = None) -> RunResult:
     site = load_site(site_name)
     cache = HttpCache()
     hourly, prov = om.load_hourly(site, cache, past_days=past_days,
@@ -618,7 +624,8 @@ def run(site_name: str = "rajkot", past_days: int = 92,
     nodes = grid.instrumented(grid.build_lattice(site))
     if node_limit:
         nodes = nodes[:node_limit]
-    t = twin.DigitalTwin(hourly, nodes, site, twin.TwinConfig())
+    cfg = twin.TwinConfig() if twin_seed is None else twin.TwinConfig(seed=twin_seed)
+    t = twin.DigitalTwin(hourly, nodes, site, cfg)
 
     # Default is the notified Indian 24-hour standard. In a monsoon window
     # Rajkot never approaches it - mean PM2.5 is about 16 ug/m3 - so the response
