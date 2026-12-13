@@ -108,10 +108,10 @@ function minutesLabel(m) {
 async function getJSON(url) {
   let res;
   try {
-    res = await fetch(url, {
-      cache: "no-store",
-      headers: { Accept: "application/json" },
-    });
+    const headers = { Accept: "application/json" };
+    const token = sessionStorage.getItem("setu_token");
+    if (token) headers.Authorization = `Bearer ${token}`;
+    res = await fetch(url, { cache: "no-store", headers });
   } catch (err) {
     throw new ApiFailure(
       0, "network", `the service did not answer ${url}`,
