@@ -162,6 +162,13 @@ def render(r: dict[str, object]) -> str:
         add(f"{len(a['classes'])} source classes (chance {a['chance']:.2f}), chronological "
             f"split, {a['test_hours']:,} scored hours. Removed inputs are held at zero.")
         add("")
+        add("Accuracy here is the argmax over the *named sources only*, on hours the "
+            "twin labelled with one. The headline in `VALIDATION.md` lets the "
+            "classifier also choose the reject classes (background, mixed), which "
+            "counts as wrong on those hours, so it is lower and answers a "
+            "different question. Do not compare the two numbers; compare the rows "
+            "of this table with each other.")
+        add("")
         add("| Variant | Accuracy | Balanced acc. | Macro-F1 | Accuracy over nodes |")
         add("| --- | --- | --- | --- | --- |")
         for name, v in a["variants"].items():

@@ -31,6 +31,8 @@ Paired MAE difference (boosted minus alternative; negative favours the boosted m
 
 5 source classes (chance 0.20), chronological split, 11,344 scored hours. Removed inputs are held at zero.
 
+Accuracy here is the argmax over the *named sources only*, on hours the twin labelled with one. The headline in `VALIDATION.md` lets the classifier also choose the reject classes (background, mixed), which counts as wrong on those hours, so it is lower and answers a different question. Do not compare the two numbers; compare the rows of this table with each other.
+
 | Variant | Accuracy | Balanced acc. | Macro-F1 | Accuracy over nodes |
 | --- | --- | --- | --- | --- |
 | fixed threshold rule | 0.439 | 0.316 | 0.171 | 0.439 (0.343 to 0.514) |

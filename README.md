@@ -116,6 +116,19 @@ over 1,772 hours of real Rajkot background:| | Raw sensor | Calibrated |
   than smoothed over. The figure used to read 739/3,299, which was wrong: a
   display cap was silently stopping the engine after about three nodes.
 
+**Studies.** `python -m setu study` (output in [`results/STUDY.md`](results/STUDY.md))
+tests the claims above against alternatives, over nodes and over twin seeds rather
+than hours. In short, on the twin: forward-in-time calibration beats a humidity-only
+or linear correction (the boosted row is an upper bound, since the twin's sensor
+model is nearly invertible); removing the size-fraction channels costs the classifier
+about seven accuracy points and removing the gases about thirty-five, and it beats the
+fixed coarse/fine rule and the majority class by a wide margin; time-of-day inputs
+*hurt* out of sample by two points; the response result is a property of the action
+level (silent from 25 ug/m3 up) and, to a lesser degree, of the dwell and posterior
+floor; and across five twin seeds forecast skill is positive at 1 h and 6 h in every
+seed but not at 3 h. Same caveat as everything here: a result about the algorithm, not
+about Rajkot.
+
 **Read [docs/LIMITATIONS.md](docs/LIMITATIONS.md) before quoting any of them.**
 In short: no hardware exists, so the sensors are a digital twin over real
 background; CPCB was unreachable, so the reference is CAMS at ~10 km rather than
