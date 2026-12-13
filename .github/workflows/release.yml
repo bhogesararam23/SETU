@@ -1,0 +1,66 @@
+name: Release
+
+# A tag like v0.3.0 publishes the container image. The tests run first: a
+# release that was never tested is a release that was never decided on.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  PYTHONHASHSEED: "0"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        env:
+          PYTHONPATH: src
+          SETU_CACHE_DIR: data/fixtures/upstream
+          SETU_OFFLINE: "1"
+        run: python -m pytest -q
+      - name: Replay the committed run
+        env:
+          PYTHONPATH: src
+          SETU_CACHE_DIR: data/fixtures/upstream
+          SETU_OFFLINE: "1"
+        run: python -m setu verify --days 92
+      - name: Tag matches the package version
+        run: |
+          v=$(python - <<'PY'
+          import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])
+          PY
+          )
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != package $v"; exit 1; }
+
+  image:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+            ghcr.io/${{ github.repository }}:latest

@@ -110,3 +110,21 @@ def test_run_and_check_are_real_subcommands():
             assert {"run", "check", "serve", "fetch", "bom"} <= set(action.choices)
             return
     raise AssertionError("cli.py exposes no subcommands")
+
+
+def test_one_version_everywhere():
+    """The package, the API and the changelog must agree, or a bug report names
+    a version nobody shipped."""
+    import re
+    import tomllib
+    from pathlib import Path
+
+    import setu
+
+    root = Path(__file__).resolve().parents[1]
+    declared = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+    assert setu.__version__ == declared
+    top = re.search(r"^## (\d+\.\d+\.\d+)", (root / "CHANGELOG.md").read_text(), re.M)
+    assert top and top.group(1) == declared
+    from setu.api import server
+    assert server.build_app("rajkot").version == declared

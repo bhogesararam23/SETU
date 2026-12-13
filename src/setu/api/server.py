@@ -32,6 +32,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from .. import __version__
 from ..config import load_action_table, load_site
 from ..grid import build_lattice, holdout, instrumented
 from ..report import RESULTS_DIR, calibration_summary, standard_for
@@ -429,7 +430,7 @@ def build_app(site_name: str = "rajkot", field: Any = None) -> FastAPI:
     app = FastAPI(
         lifespan=lifespan,
         title="SETU operator console",
-        version="0.2.0",
+        version=__version__,
         description=(
             "Read-only API behind the SETU operator console. Every number is "
             "read from a completed `python -m setu run`, carries the window and "
