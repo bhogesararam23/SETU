@@ -12,9 +12,11 @@ from ..config import load_action_table, load_site
 from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
-from . import (attribution_ablation, calibration_cv, robustness, sensitivity)
+from . import (attribution_ablation, calibration_cv, controls, misspecification,
+               robustness, sensitivity)
 
-STUDIES = ("calibration", "attribution", "sensitivity", "robustness")
+STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
+           "controls", "misspecification")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -71,6 +73,16 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         stage(f"robustness over {len(seeds)} seeds")
         out["robustness"] = robustness.run(
             list(seeds), nodes=robustness_nodes, days=days, threshold=threshold)
+    if "controls" in which:
+        stage("negative controls")
+        null = twin.DigitalTwin(hourly, lattice, site,
+                                twin.TwinConfig(**controls.NULL_TWIN))
+        out["controls"] = controls.run(t, null, lattice, threshold=threshold)
+    if "misspecification" in which:
+        stage("twin misspecification")
+        out["misspecification"] = misspecification.run(
+            site, hourly, nodes=8, threshold=threshold,
+            log=lambda m: log(m))
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -259,5 +271,64 @@ def render(r: dict[str, object]) -> str:
         for name, ok in b["forecast_skill_positive_in_every_seed"].items():
             add(f"- {name.replace('_', ' ')} is "
                 f"{'positive in every seed' if ok else 'not positive in every seed'}")
+        add("")
+
+    if "controls" in r:
+        c = r["controls"]
+        add("## 5. What does it do when there is nothing to find?")
+        add("")
+        add("Negative controls registered as X005 before they ran. A control that "
+            "fails is reported as failed.")
+        add("")
+        h1, h2 = c["H1_permuted_labels"], c["H2_null_twin_named_share"]
+        h3, h4 = c["H3_null_twin_dispatches"], c["H4_shuffled_inputs"]
+        add("| Control | Result | Registered bound | Verdict |")
+        add("| --- | --- | --- | --- |")
+        add(f"| H1 permuted training labels | accuracy {_ci(h1['accuracy'], 3)} | "
+            f"<= {h1['bound']:.2f} (chance {c['chance']:.2f} + 0.05) | "
+            f"{'within bound on the mean' if h1['mean_within_bound'] else 'EXCEEDS bound'}"
+            f"{'' if h1['ci_upper_within_bound'] else '; interval upper end exceeds it'} |")
+        add(f"| H2 null twin: share of node-hours with a source named | "
+            f"{100 * h2['share']:.1f}% of {h2['node_hours']:,} | < 20% | "
+            f"{'within bound' if h2['within_bound'] else 'FAILS'} |")
+        add(f"| H3 null twin: coarse-source dispatches | {h3['coarse_source_dispatches']} "
+            f"of {h3['total']} dispatches | 0 | "
+            f"{'within bound' if h3['within_bound'] else 'FAILS'} |")
+        add(f"| H4 inputs shuffled within node | accuracy {_ci(h4['accuracy'], 3)} "
+            f"against {_ci(h4['unshuffled'], 3)} unshuffled | loss > 0.05 | "
+            f"{'within bound' if h4['within_bound'] else 'FAILS'} (loss {h4['loss']:.3f}) |")
+        add("")
+        add(f"The null twin's own ground truth is {c['null_twin_label_shares']}: "
+            "nothing was injected. Sources the classifier nevertheless named: "
+            f"{h2['named_by_source']}. On held-out hours the real twin labelled "
+            "regional background, the same classifier names a source on "
+            f"{100 * c['reference_named_share_on_real_background_hours']:.1f}%. "
+            f"Dispatches on the null twin by attributed source: {h3['by_source']}.")
+        add("")
+        for name, t in c["tests"].items():
+            add(f"- {name.replace('_', ' ')}: {_test({**t, 'test': 'paired sign-flip (' + t['method'] + ')', 'unit': 'node', 'clusters': t['n'], 'p_floor': t['floor'], 'holm_family': t['family_size'], 'significant_after_holm': t['reject_holm']})}")
+        add("")
+
+    if "misspecification" in r:
+        m = r["misspecification"]
+        add("## 6. Which conclusions survive the twin being wrong about the sensor?")
+        add("")
+        add(f"One twin parameter perturbed at a time (registered as X006), "
+            f"{m['nodes']} nodes, seeds {m['seeds']}; the pipeline keeps its assumed "
+            "values (b = 0.20 in the humidity correction). Values are means over "
+            "seeds; the bracket is the bootstrap interval over seeds, which with "
+            "three seeds is coarse.")
+        add("")
+        add("| Parameter | Value | MAE raw | MAE humidity | MAE linear | MAE boosted | Classifier accuracy | Dispatches |")
+        add("| --- | --- | --- | --- | --- | --- | --- | --- |")
+        for row in m["settings"]:
+            mt = row["metrics"]
+            value = "default" if row["value"] is None else f"{row['value']:g}"
+            add(f"| {row['parameter']} | {value} | "
+                + " | ".join(_ci(mt[k], 2) for k in ("mae_raw", "mae_humidity", "mae_linear", "mae_boosted"))
+                + f" | {_ci(mt['attribution_accuracy'], 3)} | {_ci(mt['dispatches'], 0)} |")
+        add("")
+        add(f"The ordering raw > humidity > linear > boosted by MAE "
+            f"{'holds' if m['ordering_holds_everywhere'] else 'does NOT hold'} at every setting.")
         add("")
     return "\n".join(L) + "\n"
