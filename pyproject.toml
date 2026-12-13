@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "setu-air"
-version = "0.3.0"
+version = "0.4.0"
 description = "SETU - source-attributed, evidence-graded trigger for urban air quality"
 requires-python = ">=3.10"
 readme = "README.md"

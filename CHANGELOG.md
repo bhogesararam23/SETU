@@ -3,6 +3,32 @@
 Notable changes, newest first. The version in `pyproject.toml` is the one the
 container image and the service report.
 
+## 0.4.0 - evidence rigor
+
+Claims now carry their unit, their baseline and their boundary.
+
+- **Experiment registry.** `experiments/X###-*.yaml` records declare the question,
+  hypotheses (each with a `falsified_if`), unit of inference, analysis and what the
+  result will not estimate. `setu experiments verify` checks fingerprints, that
+  every hypothesis has an outcome, and, from git history, that a prospective
+  record was committed before its results. X001-X004 are recorded as
+  retrospective; X005-X006 are prospective.
+- **Dependence-aware inference.** Paired cluster sign-flip tests with the p-value
+  floor reported, Holm over a named family, and a Kish design effect; applied to
+  the calibration and ablation contrasts.
+- **Negative controls (X005).** Permuted labels and shuffled inputs behave as a
+  leak-free evaluation should. Two hypotheses are falsified: on a twin with
+  nothing injected the classifier names a source on 51% of hours and the engine
+  issues 172 coarse-source dispatches (issue #13).
+- **Misspecification (X006).** The method ordering and the dispatch counts hold
+  across perturbations of the twin's sensor model.
+- **Outputs.** `setu figures` builds CSV tables, SVG figures and
+  `results/EVIDENCE.md`, byte-identical on regeneration; study runs write a
+  manifest. `docs/REPORTING.md` fixes the reporting conventions; `CITATION.cff`
+  added.
+- **Fixed.** The pre-registration check wrongly failed on shared provenance; a
+  partial `setu study --only` no longer shrinks the report.
+
 ## 0.3.0 - field operation
 
 A deployment can now take real node frames and hand an officer a sign-off queue.

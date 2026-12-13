@@ -128,3 +128,14 @@ def test_one_version_everywhere():
     assert top and top.group(1) == declared
     from setu.api import server
     assert server.build_app("rajkot").version == declared
+
+
+def test_the_citation_file_carries_the_package_version():
+    import tomllib
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    declared = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+    assert yaml.safe_load((root / "CITATION.cff").read_text())["version"] == declared
