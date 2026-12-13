@@ -39,7 +39,9 @@ from . import models
 
 # server.py sits at <repo>/src/setu/api/server.py, so the repository root is
 # four levels up - parents[2] resolves to src/ and the dashboard silently 404s.
-DASHBOARD_DIR = Path(__file__).resolve().parents[3] / "dashboard"
+DASHBOARD_DIR = (Path(os.environ["SETU_DASHBOARD_DIR"])
+                 if os.environ.get("SETU_DASHBOARD_DIR")
+                 else Path(__file__).resolve().parents[3] / "dashboard")
 
 #: How old a committed run may be before the console says so. This is the age of
 #: the results file, not of the air: there is no live feed, and a console that

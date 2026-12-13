@@ -41,7 +41,10 @@ cache) lives in the `setu-state` volume; back that up.
 ## 3. Without containers
 
 ```bash
-python -m venv /opt/setu/venv && /opt/setu/venv/bin/pip install /opt/setu/src
+git clone <this repository> /opt/setu/src
+python -m venv /opt/setu/venv
+/opt/setu/venv/bin/pip install -r /opt/setu/src/requirements.txt
+/opt/setu/venv/bin/pip install --no-deps -e /opt/setu/src   # editable: the service reads configs/ and dashboard/ from the checkout
 install -d -o setu -g setu /var/lib/setu /etc/setu
 cp deploy/setu.env.example /etc/setu/setu.env     # fill in SETU_DEVICE_SECRET
 cp deploy/setu.service /etc/systemd/system/ && systemctl enable --now setu
@@ -57,6 +60,7 @@ one stops the service with a message instead of failing at the first request.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `SETU_SITE` | `rajkot` | Config under `configs/` |
+| `SETU_CONFIG_DIR` / `SETU_DASHBOARD_DIR` | the checkout | Keep site configuration or the console elsewhere |
 | `SETU_STATE_DIR` | `var` | Database, models, reference series |
 | `SETU_DB` | `<state>/setu.db` | Override the database path |
 | `SETU_OPERATOR_TOKENS` | `<state>/operators.json` | Operator token file |

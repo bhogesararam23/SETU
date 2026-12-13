@@ -1,5 +1,5 @@
 # systemd unit for a host install (no containers):
-#   python -m venv /opt/setu/venv && /opt/setu/venv/bin/pip install /opt/setu/src
+#   see docs/DEPLOYMENT.md section 3 (an editable install from the checkout)
 #   install -m 640 setu.env /etc/setu/setu.env ; systemctl enable --now setu
 [Unit]
 Description=SETU field service
