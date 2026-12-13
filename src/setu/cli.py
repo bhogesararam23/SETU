@@ -308,10 +308,13 @@ def _cmd_study(args: argparse.Namespace) -> int:
         print(f"wrote {RESULTS_DIR / 'STUDY.md'}")
         return 0
     which = args.only or list(STUDIES)
-    results = run_all(which=which, nodes=args.nodes, days=args.days,
-                      threshold=args.threshold,
-                      seeds=args.seeds or DEFAULT_SEEDS,
-                      robustness_nodes=args.robustness_nodes)
+    fresh = run_all(which=which, nodes=args.nodes, days=args.days,
+                    threshold=args.threshold,
+                    seeds=args.seeds or DEFAULT_SEEDS,
+                    robustness_nodes=args.robustness_nodes)
+    # A partial run (`--only`) updates its sections and keeps the others, so the
+    # report is never silently reduced to whatever was rerun.
+    results = {**load(RESULTS_DIR), **fresh}
     for path in write(results):
         print(f"wrote {path}")
     return 0

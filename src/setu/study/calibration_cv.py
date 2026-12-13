@@ -33,6 +33,7 @@ import pandas as pd
 from ..calibrate.model import CalibrationModel
 from ..errors import CalibrationError
 from ..twin import growth_factor
+from .inference import contrast_family
 from .stats import paired_diff_ci, summarise
 
 METHODS = ("raw", "humidity", "linear", "boosted")
@@ -79,6 +80,10 @@ def block_metrics(ref: np.ndarray, est: np.ndarray) -> dict[str, float]:
             "bias": float(err.mean()), "r2": 1.0 - ss_res / ss_tot,
             "pearson_r2": r * r, "slope": float(slope), "intercept": float(intercept),
             "nrmse": rmse / max(float(ref.mean()), 1e-9), "n": int(len(ref))}
+
+
+def _r(x):
+    return None if x is None else float(f"{x:.6g}")
 
 
 def meets_epa(m: dict[str, float]) -> dict[str, bool]:
@@ -164,12 +169,21 @@ def run(twin_obj, nodes: Sequence, *, folds: int = 5, threshold: float = 15.0
                 for m in node_means.values()]
 
     contrasts = {}
+    paired: dict[str, list[float]] = {}
     for other in ("raw", "humidity", "linear"):
-        mean, lo, hi = paired_diff_ci(per_node_series("boosted", "mae"),
-                                      per_node_series(other, "mae"))
+        a, b = per_node_series("boosted", "mae"), per_node_series(other, "mae")
+        mean, lo, hi = paired_diff_ci(a, b)
         contrasts[f"boosted_minus_{other}_mae"] = {
             "mean": round(mean, 3), "ci_low": round(lo, 3), "ci_high": round(hi, 3),
             "boosted_better": bool(hi < 0)}
+        paired[f"boosted_minus_{other}_mae"] = [
+            x - y for x, y in zip(a, b) if np.isfinite(x) and np.isfinite(y)]
+    # The three contrasts are one family: corrected together, over nodes.
+    for name, res in contrast_family(paired).items():
+        contrasts[name].update(
+            unit="node", clusters=res["n"], test=f"paired sign-flip ({res['method']})",
+            p=_r(res["p"]), p_floor=_r(res["floor"]), p_holm=_r(res["p_holm"]),
+            holm_family=res["family_size"], significant_after_holm=res["reject_holm"])
     folds_used = int(max(df["fold"].max() for df in per_node.values()) + 1)
     return {"folds": folds_used, "nodes": sorted(per_node),
             "threshold_ugm3": threshold, "epa_targets": {

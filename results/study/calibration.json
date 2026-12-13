@@ -4,19 +4,43 @@
       "boosted_better": true,
       "ci_high": -1.877,
       "ci_low": -3.873,
-      "mean": -2.832
+      "clusters": 14,
+      "holm_family": 3,
+      "mean": -2.832,
+      "p": 0.00012207,
+      "p_floor": 0.00012207,
+      "p_holm": 0.000366211,
+      "significant_after_holm": true,
+      "test": "paired sign-flip (exact)",
+      "unit": "node"
     },
     "boosted_minus_linear_mae": {
       "boosted_better": true,
       "ci_high": -1.46,
       "ci_low": -2.092,
-      "mean": -1.747
+      "clusters": 14,
+      "holm_family": 3,
+      "mean": -1.747,
+      "p": 0.00012207,
+      "p_floor": 0.00012207,
+      "p_holm": 0.000366211,
+      "significant_after_holm": true,
+      "test": "paired sign-flip (exact)",
+      "unit": "node"
     },
     "boosted_minus_raw_mae": {
       "boosted_better": true,
       "ci_high": -6.468,
       "ci_low": -10.331,
-      "mean": -8.336
+      "clusters": 14,
+      "holm_family": 3,
+      "mean": -8.336,
+      "p": 0.00012207,
+      "p_floor": 0.00012207,
+      "p_holm": 0.000366211,
+      "significant_after_holm": true,
+      "test": "paired sign-flip (exact)",
+      "unit": "node"
     }
   },
   "epa_targets": {
