@@ -171,7 +171,7 @@ def render(r: dict[str, object]) -> str:
             add(f"| {m} | {_ci(x['mae'])} | {_ci(x['r2'])} | {_ci(x['bias'])} | "
                 f"{_f(100 * x['epa_all']['mean'], 0)}% |")
         add("")
-        add("EPA targets (Duvall et al. 2021): R^2 >= 0.70, slope 1.0 +/- 0.35, "
+        add("EPA targets (U.S. EPA, 2021, EPA/600/R-20/280): R^2 >= 0.70, slope 1.0 +/- 0.35, "
             "intercept within +/-5 ug/m3, RMSE <= 7 ug/m3 or NRMSE <= 30%. Applied "
             "to algorithm output against twin truth; this is not an instrument "
             "certification.")

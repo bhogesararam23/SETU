@@ -15,8 +15,8 @@ today's), and four corrections are scored on the same blocks:
 The unit of replication is the node, not the hour. Intervals are bootstrapped
 over nodes, because hours inside a node are autocorrelated.
 
-The US EPA's published performance targets for PM2.5 sensors (Duvall et al.,
-2021) are applied to every node-block: R^2 >= 0.70, slope 1.0 +/- 0.35,
+The US EPA's published performance targets for PM2.5 sensors (U.S. EPA, 2021,
+EPA/600/R-20/280) are applied to every node-block: R^2 >= 0.70, slope 1.0 +/- 0.35,
 intercept within +/-5 ug/m3, and RMSE <= 7 ug/m3 or NRMSE <= 30%. They were
 written for field evaluation against a reference monitor. Here the reference is
 the twin's ground truth, so a pass is a statement about the algorithm, not an
