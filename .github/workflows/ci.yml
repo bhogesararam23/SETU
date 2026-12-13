@@ -163,3 +163,25 @@ jobs:
             --entrypoint python setu:ci -m setu serve --field --host 0.0.0.0 2>&1 || true)
           echo "$out"
           echo "$out" | grep -q "refusing to bind"
+
+  registry:
+    name: Experiment registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The pre-registration check compares commit ancestry, which a
+          # shallow clone cannot answer (it would report "skipped").
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Verify the registry against its own history
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m setu experiments verify | tee verify.txt
+          ! grep -q "skip" verify.txt || { echo "history was not available"; exit 1; }

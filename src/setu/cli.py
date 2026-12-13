@@ -317,6 +317,25 @@ def _cmd_study(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiments(args: argparse.Namespace) -> int:
+    from . import experiments as ex
+
+    if args.action == "list":
+        for row in ex.summary(ex.load_all()):
+            print(f"  {row['id']}  {row['status']:<13} {row['registration']:<13} "
+                  f"{row['title']}")
+        return 0
+    checks = ex.verify_all()
+    for c in checks:
+        mark = {"ok": " ok ", "fail": "FAIL", "skipped": "skip"}[c.status]
+        print(f"  [{mark}] {c.experiment} {c.name:<34} {c.detail if c.status != 'ok' else ''}")
+    failed = [c for c in checks if c.status == "fail"]
+    skipped = [c for c in checks if c.status == "skipped"]
+    print(f"\n{len(checks) - len(failed) - len(skipped)} ok, {len(skipped)} skipped, "
+          f"{len(failed)} failed")
+    return 1 if failed else 0
+
+
 def _cmd_doctor(args: argparse.Namespace) -> int:
     from .field.doctor import run_checks, worst
 
@@ -549,6 +568,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seeds", type=int, nargs="+")
     p.add_argument("--robustness-nodes", type=int, default=12)
     p.set_defaults(func=_cmd_study)
+
+    p = sub.add_parser("experiments",
+                       help="list or verify the registry of declared experiments")
+    p.add_argument("action", choices=["list", "verify"])
+    p.set_defaults(func=_cmd_experiments)
 
     p = sub.add_parser("doctor", help="check whether this deployment is fit to run")
     p.set_defaults(func=_cmd_doctor)

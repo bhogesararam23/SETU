@@ -1,0 +1,43 @@
+id: X003
+title: How much of the response result is a chosen setting rather than the data?
+status: measured
+registration: retrospective
+registration_note: Designed after the committed run's dispatch counts were known.
+question: >-
+  Moving the action level, posterior floor, persistence, dwell, the uncertainty
+  gate and the lever half-lives one at a time around the shipped values, how
+  far do dispatch counts and the triggered-versus-roster coverage gain move?
+hypotheses:
+  - id: H1
+    statement: Dispatches never increase as the action level rises.
+    falsified_if: Any higher action level yields more dispatches than a lower one.
+  - id: H2
+    statement: The shipped posterior floor is not on a cliff; one step either way changes dispatches by less than 50%.
+    falsified_if: A neighbouring floor changes the dispatch count by 50% or more.
+  - id: H3
+    statement: Triggering beats a fixed roster at equal cost for water sprinkling at every half-life scale tried.
+    falsified_if: The gain is zero or negative at any scale (0.5, 1, 2).
+unit_of_inference: setting (one pipeline run per setting; no sampling uncertainty is estimated)
+analysis:
+  design: one-at-a-time sweeps plus an action-level by posterior-floor grid, on 16 nodes
+  test: none; counts are deterministic given the products
+  correction: not applicable
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only sensitivity
+results: [results/study/sensitivity.json, results/study/provenance.json]
+boundaries:
+  - Counts are deterministic given one draw of the twin; they carry no sampling interval.
+  - Half-life enters only through the dose interval and the equal-cost footprint model.
+  - Does not estimate real intervention effects; none have been measured.
+outcomes:
+  H1:
+    result: supported
+    evidence: results/study/sensitivity.json axes.action_level_ugm3 (4249, 3072, 259, 0, 0, 0)
+  H2:
+    result: supported
+    evidence: results/study/sensitivity.json axes.min_source_posterior; 0.35 unchanged, 0.60 is -16% of 3072
+  H3:
+    result: supported
+    evidence: results/study/sensitivity.json axes.half_life_scale water_sprinkling gain +0.08, +0.17, +0.33
