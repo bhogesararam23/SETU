@@ -19,7 +19,7 @@ from .schema import COUNT_BINS, MASS
 #: Flags that remove a frame from the average. `saturated_inlet`, `low_power`
 #: and `no_humidity` keep the frame but are carried through to the hour.
 EXCLUDING = frozenset({"all_zero", "sps_down", "tamper", "pm25_exceeds_pm10",
-                       "pm1_exceeds_pm25"})
+                       "pm1_exceeds_pm25", "counts_not_cumulative"})
 
 MEAN_COLS = (*MASS, *COUNT_BINS, "rh", "temp_c", "pressure_hpa", "wind_speed_ms")
 
@@ -73,3 +73,27 @@ def to_hourly(frames: pd.DataFrame, min_frames: int = 3,
     out = out[out["n_frames"] >= min_frames]
     out.index.name = "hour"
     return out[cols]
+
+
+def to_model_bins(hourly: pd.DataFrame) -> pd.DataFrame:
+    """Add the differential number bins the attribution model was trained on.
+
+    The PMS5003 reports cumulative counts (`gt0.5` = everything above 0.5 um).
+    The twin, and so the classifier, uses bins labelled by their *upper* cut:
+    `n0.5` is [0.3, 0.5), `n1.0` is [0.5, 1.0) and so on. The sensor cannot see
+    below 0.3 um, so `n0.3` ([0.15, 0.3) in the twin) is unobservable and is
+    set to zero; `field.models.train_attribution` zeroes it in training too, so
+    the model never learns from a channel the field cannot supply.
+
+    Differences of hourly means equal means of differences (the operation is
+    linear), and a small negative from counting noise is clipped to zero.
+    """
+    out = hourly.copy()
+    g = {k: out[f"gt{k}"] for k in ("0.3", "0.5", "1.0", "2.5", "5.0", "10.0")}
+    out["n0.3"] = 0.0
+    out["n0.5"] = (g["0.3"] - g["0.5"]).clip(lower=0.0)
+    out["n1.0"] = (g["0.5"] - g["1.0"]).clip(lower=0.0)
+    out["n2.5"] = (g["1.0"] - g["2.5"]).clip(lower=0.0)
+    out["n5.0"] = (g["2.5"] - g["5.0"]).clip(lower=0.0)
+    out["n10.0"] = (g["5.0"] - g["10.0"]).clip(lower=0.0)
+    return out

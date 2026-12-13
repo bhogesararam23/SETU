@@ -32,7 +32,7 @@ from ..io.cache import HttpCache
 from ..respond import Observation, ResponseEngine
 from ..twin import growth_factor
 from . import models
-from .aggregate import to_hourly
+from .aggregate import to_hourly, to_model_bins
 from .store import Store
 
 #: Humidity exponent shared with the firmware and the twin. If this moves, all
@@ -98,7 +98,7 @@ def _node_frame(hourly_utc: pd.DataFrame, bg: pd.DataFrame, site: Site
     """The raw frame the models expect: the node's channels on the site clock,
     with the regional gases and any missing weather taken from the background.
     """
-    raw = hourly_utc.copy()
+    raw = to_model_bins(hourly_utc)
     raw.index = _local(raw.index, site)
     raw = raw.loc[raw.index.isin(bg.index)]
     for gas in GASES:

@@ -24,6 +24,24 @@ COUNT_SCALE = 1.0e4
 BINS = ("0.3", "0.5", "1.0", "2.5", "5.0", "10.0")
 
 
+def cumulative(row: pd.Series, jitter: float = 1.0) -> dict[str, float]:
+    """The twin's differential bins as the sensor reports them: cumulative.
+
+    Twin bin `nX` holds particles between the previous cut and X, so the count
+    above a cut is the sum of every bin from the next one up. Nothing above
+    10 um exists in the twin; a PMS5003 sees a few, so `gt10.0` is a fixed
+    small share of the 5-10 um bin rather than an impossible zero.
+    """
+    per = {b: float(row[f"n{b}"]) / COUNT_SCALE * jitter for b in BINS}
+    above = {"gt0.3": per["0.5"] + per["1.0"] + per["2.5"] + per["5.0"] + per["10.0"],
+             "gt0.5": per["1.0"] + per["2.5"] + per["5.0"] + per["10.0"],
+             "gt1.0": per["2.5"] + per["5.0"] + per["10.0"],
+             "gt2.5": per["5.0"] + per["10.0"],
+             "gt5.0": per["10.0"],
+             "gt10.0": 0.05 * per["10.0"]}
+    return {k: round(v, 1) for k, v in above.items()}
+
+
 def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                step_min: int = 5, seed: int = 20261010,
                end: pd.Timestamp | None = None, hours: int | None = None
@@ -60,8 +78,7 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                     "health": 0b01111,
                     "raw": {c: round(float(row[c]) * jit, 3)
                             for c in ("pm1", "pm25", "pm4", "pm10")},
-                    "counts": {f"n{b}": round(float(row[f"n{b}"]) / COUNT_SCALE
-                                              * jit, 1) for b in BINS},
+                    "counts": cumulative(row, jit),
                     "met": {"rh": round(float(row["rh"]), 1),
                             "temp_c": round(float(row["temp_c"]), 1),
                             "pressure_hpa": round(float(row.get("pressure_hpa", 1005.0)), 1),

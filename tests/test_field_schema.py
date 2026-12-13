@@ -12,8 +12,8 @@ def frame(**over):
         "schema": "setu.node.v1", "node": "rajkot-07", "seq": 41,
         "ts": "2026-10-10T11:58:00Z", "health": 0b1111,
         "raw": {"pm1": 8.0, "pm25": 14.0, "pm4": 20.0, "pm10": 31.0},
-        "counts": {"n0.3": 900, "n0.5": 300, "n1.0": 90, "n2.5": 12,
-                   "n5.0": 3, "n10.0": 1},
+        "counts": {"gt0.3": 900, "gt0.5": 300, "gt1.0": 90, "gt2.5": 12,
+                   "gt5.0": 3, "gt10.0": 1},
         "met": {"rh": 61.0, "temp_c": 29.5, "pressure_hpa": 1006.0,
                 "wind_speed_ms": 2.4, "wind_dir_deg": 250.0},
         "battery_mv": 3900, "uptime_s": 1234,
@@ -26,7 +26,7 @@ def test_a_good_frame_parses_and_has_no_flags():
     f = parse_frame(frame(), NOW)
     assert f.node == "rajkot-07" and f.seq == 41
     assert f.flags == ()
-    assert f.as_row()["pm25"] == 14.0 and f.as_row()["n2.5"] == 12
+    assert f.as_row()["pm25"] == 14.0 and f.as_row()["gt2.5"] == 12
 
 
 @pytest.mark.parametrize("over,code", [
@@ -70,3 +70,9 @@ def test_inconsistent_masses_and_tamper_are_flagged():
 def test_clock_skew_bounds_are_relative_to_the_server():
     ok = (NOW + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
     assert parse_frame(frame(ts=ok), NOW).ts > NOW
+
+
+def test_counts_that_rise_with_size_are_flagged_as_a_misparsed_frame():
+    f = parse_frame(frame(counts={"gt0.3": 10, "gt0.5": 50, "gt1.0": 5, "gt2.5": 1,
+                                  "gt5.0": 1, "gt10.0": 0}), NOW)
+    assert "counts_not_cumulative" in f.flags

@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS readings (
     node TEXT NOT NULL, seq INTEGER NOT NULL, ts TEXT NOT NULL,
     pm1 REAL, pm25 REAL, pm4 REAL, pm10 REAL,
-    "n0.3" REAL, "n0.5" REAL, "n1.0" REAL, "n2.5" REAL, "n5.0" REAL, "n10.0" REAL,
+    "gt0.3" REAL, "gt0.5" REAL, "gt1.0" REAL, "gt2.5" REAL, "gt5.0" REAL, "gt10.0" REAL,
     rh REAL, temp_c REAL, pressure_hpa REAL, wind_speed_ms REAL, wind_dir_deg REAL,
     health INTEGER NOT NULL, battery_mv INTEGER, flags TEXT NOT NULL DEFAULT '',
     received_at TEXT NOT NULL,

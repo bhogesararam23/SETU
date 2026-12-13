@@ -23,9 +23,12 @@ from ..errors import SetuError
 
 SCHEMA = "setu.node.v1"
 
-#: The six PMS5003 number bins, as the calibration and attribution models name
-#: them. The firmware sends the same keys.
-COUNT_BINS = ("n0.3", "n0.5", "n1.0", "n2.5", "n5.0", "n10.0")
+#: The six PMS5003 cumulative number counts, per 0.1 L, exactly as the sensor
+#: reports them: `gt0.5` is every particle larger than 0.5 um, so each count
+#: contains the ones after it. The firmware sends them unaltered; turning them
+#: into the differential bins the models use is the server's job
+#: (`aggregate.to_model_bins`), where it can be tested and changed in one place.
+COUNT_BINS = ("gt0.3", "gt0.5", "gt1.0", "gt2.5", "gt5.0", "gt10.0")
 MASS = ("pm1", "pm25", "pm4", "pm10")
 
 #: Bits of the firmware health byte.
@@ -180,6 +183,13 @@ def suspect_flags(raw: Mapping[str, float | None],
     if raw["pm1"] is not None and raw["pm25"] is not None \
             and raw["pm1"] > raw["pm25"] * 1.05 + 1.0:
         flags.append("pm1_exceeds_pm25")
+    counts = [doc.get("counts", {}).get(k) for k in COUNT_BINS] \
+        if isinstance(doc.get("counts"), Mapping) else []
+    if len(counts) == len(COUNT_BINS) and all(isinstance(c, (int, float)) for c in counts) \
+            and any(a < b for a, b in zip(counts, counts[1:])):
+        # Cumulative counts cannot rise with size; a rise means a mis-parsed
+        # frame, and the differential bins built from it would be negative.
+        flags.append("counts_not_cumulative")
     if met["rh"] is None:
         flags.append("no_humidity")
     elif met["rh"] >= 95.0:

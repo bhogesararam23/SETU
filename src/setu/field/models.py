@@ -49,7 +49,14 @@ def train_attribution(hourly: pd.DataFrame, site: Site, nodes: int = 16
     sigs, _ = load_signatures()
     lattice = grid.instrumented(grid.build_lattice(site))[:nodes]
     t = twin.DigitalTwin(hourly, lattice, site, twin.TwinConfig())
-    feats = pd.concat([build_features(t.raw(n)) for n in lattice])
+    def observable(raw: pd.DataFrame) -> pd.DataFrame:
+        # A PMS5003 cannot see below 0.3 um; the field supplies n0.3 = 0, so
+        # the model must be fitted on exactly that.
+        raw = raw.copy()
+        raw["n0.3"] = 0.0
+        return raw
+
+    feats = pd.concat([build_features(observable(t.raw(n))) for n in lattice])
     labels = pd.concat([t.truth(n)["dominant_source"] for n in lattice])
     seen = {str(v) for v in labels.unique()}
     present = sorted(seen & set(sigs))
