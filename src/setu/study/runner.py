@@ -400,4 +400,39 @@ def render(r: dict[str, object]) -> str:
             add(f"- {k.replace('_', ' ')}: {v['accuracy_gain']:+.3f} ({v['ci_low']:+.3f} to {v['ci_high']:+.3f}), {verdict}; {_test(v)}")
         add("")
 
+    if "realdata" in r:
+        d = r["realdata"]
+        add("## 8. Real SPS30 sensors against a reference monitor")
+        add("")
+        add(f"Registered as X008. Dataset: five Sensirion SPS30 units and a regional agency's "
+            f"reference monitor in Turin, Italy, 2022 (doi:{d['dataset']['doi']}, "
+            f"{d['dataset']['license']}); files pinned by SHA-256. PM2.5 mass, relative humidity "
+            "and temperature only, so this tests the calibration layer and nothing about "
+            "attribution or response. Whether the units were physically co-located with the "
+            "reference is not stated in the data; poor agreement may partly reflect separation.")
+        add("")
+        add("| Sensor | Hours | Ref. mean | Lag (h) | MAE raw | MAE humidity | MAE linear | MAE boosted | Linear meets EPA |")
+        add("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for sid, s_ in d["sensors"].items():
+            m = s_["mae"]
+            ok = s_["pooled_epa"].get("linear", {}).get("meets", {}).get("all", False)
+            add(f"| {sid} | {s_['hours']} | {s_['reference_mean_ugm3']:.1f} | {s_['lag_hours']:+d} | "
+                f"{m['raw']:.1f} | {m['humidity']:.1f} | {m['linear']:.1f} | {m['boosted']:.1f} | "
+                f"{'yes' if ok else 'no'} |")
+        add("")
+        add("Paired MAE contrasts over sensors (negative favours the first term):")
+        add("")
+        for name, c in d["contrasts"].items():
+            add(f"- {name.replace('_', ' ')}: {c['estimate']:+.2f} ug/m3; {_test(c)}")
+        add("")
+        add(f"The humidity-only correction lowered MAE on {d['humidity_lowers_mae_sensors']} of 5 "
+            f"sensors. Its MAE as a share of raw MAE is {d['humidity_over_raw_mae_ratio']:.2f} here, "
+            f"against {d['twin_ratios'].get('mie_twin', float('nan')):.2f} on the Mie twin and "
+            f"{d['twin_ratios'].get('base_twin', float('nan')):.2f} on the base twin. The linear "
+            f"model met the EPA targets on {d['linear_meets_epa_sensors']} of 5 sensors; the boosted "
+            f"model's MAE was {d['boosted_over_linear_mae']:.2f} times the linear model's. With five "
+            "sensors the exact sign-flip test cannot return a p-value below 1/16, so no contrast "
+            "here can survive a Holm family of three.")
+        add("")
+
     return "\n".join(L) + "\n"

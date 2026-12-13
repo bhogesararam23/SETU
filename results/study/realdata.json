@@ -1,0 +1,572 @@
+{
+  "boosted_over_linear_mae": 1.2052,
+  "contrasts": {
+    "boosted_minus_linear": {
+      "clusters": 5,
+      "estimate": 2.1586,
+      "holm_family": 3,
+      "p": 0.0625,
+      "p_floor": 0.0625,
+      "p_holm": 0.1875,
+      "significant_after_holm": false,
+      "test": "paired sign-flip (exact)",
+      "unit": "sensor"
+    },
+    "linear_minus_humidity": {
+      "clusters": 5,
+      "estimate": -17.2242,
+      "holm_family": 3,
+      "p": 0.25,
+      "p_floor": 0.0625,
+      "p_holm": 0.25,
+      "significant_after_holm": false,
+      "test": "paired sign-flip (exact)",
+      "unit": "sensor"
+    },
+    "linear_minus_raw": {
+      "clusters": 5,
+      "estimate": -33.7486,
+      "holm_family": 3,
+      "p": 0.0625,
+      "p_floor": 0.0625,
+      "p_holm": 0.1875,
+      "significant_after_holm": false,
+      "test": "paired sign-flip (exact)",
+      "unit": "sensor"
+    }
+  },
+  "dataset": {
+    "doi": "10.5281/zenodo.10037781",
+    "license": "CC-BY-4.0",
+    "record": "10037781",
+    "sensors": [
+      "1727",
+      "1952",
+      "1953",
+      "1885",
+      "2049"
+    ],
+    "sha256": {
+      "ari-1727.csv": "ea9b0dec1bc4f49a73cd3e6b1a4d5e5e4e1d18e2f4d297b437335762d308a21c",
+      "ari-1885.csv": "a887f872279959944853f20a43ba3e5b57143a09f6c78d77157b1de44c53e62c",
+      "ari-1952.csv": "888524596baa0ccd83c40e7bbace18c00718d8bf7095acb8c78300df074c6bf9",
+      "ari-1953.csv": "201e9fa2e40b815770a29dfe87483048f11e02c90e5f53a4971fe5295f0e6af1",
+      "ari-2049.csv": "fd5cffcaf94e2c269a93ff0bb6bc8d3ec0a636317af88c66d9f9c9b2b2ab9a25",
+      "rf_1.csv": "135c3b844c67c376ed2d832c7baef213765363e98275408d73f4406db5245c8e",
+      "rf_2.csv": "1bca6b6273142fff7d307f08bf931733a7d3400ef0d8a28e921af814e519c17e"
+    }
+  },
+  "humidity_lowers_mae_sensors": 5,
+  "humidity_over_raw_mae_ratio": 0.7145,
+  "linear_meets_epa_sensors": 0,
+  "methods": {
+    "boosted": {
+      "mae": {
+        "ci_high": 13.603,
+        "ci_low": 12.047,
+        "mean": 12.678,
+        "n": 5,
+        "sd": 0.995
+      }
+    },
+    "humidity": {
+      "mae": {
+        "ci_high": 45.957,
+        "ci_low": 9.53,
+        "mean": 27.744,
+        "n": 5,
+        "sd": 23.875
+      }
+    },
+    "linear": {
+      "mae": {
+        "ci_high": 11.876,
+        "ci_low": 9.099,
+        "mean": 10.519,
+        "n": 5,
+        "sd": 1.789
+      }
+    },
+    "raw": {
+      "mae": {
+        "ci_high": 76.583,
+        "ci_low": 11.953,
+        "mean": 44.268,
+        "n": 5,
+        "sd": 42.669
+      }
+    }
+  },
+  "note": "Five sensors in one city, PM2.5 mass only. Validates the calibration layer; says nothing about attribution or response.",
+  "sensors": {
+    "1727": {
+      "hours": 1319,
+      "lag_hours": 0,
+      "mae": {
+        "boosted": 14.3564,
+        "humidity": 15.8871,
+        "linear": 12.2303,
+        "raw": 19.7183
+      },
+      "pooled_epa": {
+        "boosted": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 11.305067240270397,
+            "intercept": 23.918737392488154,
+            "mae": 14.353240302650677,
+            "n": 792.0,
+            "nrmse": 1.1486106025814045,
+            "pearson_r2": 0.03787514726487497,
+            "r2": -1.334074199785423,
+            "rmse": 17.118938829382447,
+            "slope": 0.15367445268074517
+          }
+        },
+        "humidity": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 10.920502875424578,
+            "intercept": 16.872195994496085,
+            "mae": 15.900916392670357,
+            "n": 792.0,
+            "nrmse": 4.06822004241168,
+            "pearson_r2": 0.012645447261292497,
+            "r2": -28.280459409429163,
+            "rmse": 60.63291588463064,
+            "slope": 0.6006657954672436
+          }
+        },
+        "linear": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 9.506156832484265,
+            "intercept": 20.92242127304187,
+            "mae": 12.23158351728951,
+            "n": 792.0,
+            "nrmse": 1.216847521401885,
+            "pearson_r2": 0.04003344795087627,
+            "r2": -1.619638352476708,
+            "rmse": 18.135944624530115,
+            "slope": 0.2340154662045364
+          }
+        },
+        "raw": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": true
+          },
+          "pooled": {
+            "bias": 15.721385416666667,
+            "intercept": 20.139710728285348,
+            "mae": 19.732077335858587,
+            "n": 792.0,
+            "nrmse": 4.835805047497557,
+            "pearson_r2": 0.012433393022312403,
+            "r2": -40.37200655631698,
+            "rmse": 72.07303381396612,
+            "slope": 0.7035484880716688
+          }
+        }
+      },
+      "reference_mean_ugm3": 21.67
+    },
+    "1885": {
+      "hours": 1359,
+      "lag_hours": 1,
+      "mae": {
+        "boosted": 11.7427,
+        "humidity": 57.3891,
+        "linear": 11.3887,
+        "raw": 91.6398
+      },
+      "pooled_epa": {
+        "boosted": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": -3.394967750658695,
+            "intercept": 21.70184963051949,
+            "mae": 11.743909415904431,
+            "n": 816.0,
+            "nrmse": 0.5348716666638957,
+            "pearson_r2": 0.07572388270449723,
+            "r2": -0.009556697467335784,
+            "rmse": 15.395258376145733,
+            "slope": 0.12807072069479283
+          }
+        },
+        "humidity": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 52.85127282802386,
+            "intercept": 8.322569312398855,
+            "mae": 57.44110983828261,
+            "n": 816.0,
+            "nrmse": 3.656184452819884,
+            "pearson_r2": 0.16478684741505847,
+            "r2": -46.17237295245003,
+            "rmse": 105.23627971002526,
+            "slope": 2.5470439847043025
+          }
+        },
+        "linear": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": -5.00219513759475,
+            "intercept": 19.347537291682595,
+            "mae": 11.389356684711359,
+            "n": 816.0,
+            "nrmse": 0.524164504042758,
+            "pearson_r2": 0.13872585499699908,
+            "r2": 0.030457740434850278,
+            "rmse": 15.087073169671884,
+            "slope": 0.1540264119602199
+          }
+        },
+        "raw": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 89.71611118892001,
+            "intercept": 9.05312311414652,
+            "mae": 91.70205481637099,
+            "n": 816.0,
+            "nrmse": 5.626245908933674,
+            "pearson_r2": 0.1720758345245006,
+            "r2": -110.70405752154903,
+            "rmse": 161.94073243030047,
+            "slope": 3.8024438314393114
+          }
+        }
+      },
+      "reference_mean_ugm3": 25.5
+    },
+    "1952": {
+      "hours": 780,
+      "lag_hours": 0,
+      "mae": {
+        "boosted": 12.3473,
+        "humidity": 7.5369,
+        "linear": 8.2596,
+        "raw": 9.2372
+      },
+      "pooled_epa": {
+        "boosted": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 8.90036206346522,
+            "intercept": 21.05186647773297,
+            "mae": 12.35220364637648,
+            "n": 468.0,
+            "nrmse": 0.9996413600669755,
+            "pearson_r2": 0.058710435250964726,
+            "r2": -0.9099697508833335,
+            "rmse": 15.011708287501504,
+            "slope": 0.190821846061852
+          }
+        },
+        "humidity": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": true,
+            "r2": false,
+            "slope": true
+          },
+          "pooled": {
+            "bias": -0.5246635383599589,
+            "intercept": 4.222866120470582,
+            "mae": 7.538793911037786,
+            "n": 468.0,
+            "nrmse": 0.8871832895390749,
+            "pearson_r2": 0.25011501094283334,
+            "r2": -0.5044049784403632,
+            "rmse": 13.32291486940303,
+            "slope": 0.6838582981882905
+          }
+        },
+        "linear": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 3.932431799390234,
+            "intercept": 13.048029789587734,
+            "mae": 8.258959182573102,
+            "n": 468.0,
+            "nrmse": 0.7295744495077076,
+            "pearson_r2": 0.22972488660936882,
+            "r2": -0.01736616022623294,
+            "rmse": 10.956088100726856,
+            "slope": 0.39298522205287045
+          }
+        },
+        "raw": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": true
+          },
+          "pooled": {
+            "bias": 2.869047008547009,
+            "intercept": 5.778674436717133,
+            "mae": 9.24771866096866,
+            "n": 468.0,
+            "nrmse": 1.342699831358135,
+            "pearson_r2": 0.16297361911574573,
+            "r2": -2.445846477599532,
+            "rmse": 20.163449604241396,
+            "slope": 0.806245640810527
+          }
+        }
+      },
+      "reference_mean_ugm3": 21.83
+    },
+    "1953": {
+      "hours": 877,
+      "lag_hours": -1,
+      "mae": {
+        "boosted": 12.2821,
+        "humidity": 8.3439,
+        "linear": 8.9523,
+        "raw": 10.7862
+      },
+      "pooled_epa": {
+        "boosted": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 7.780695140786007,
+            "intercept": 20.16093914308786,
+            "mae": 12.276162580020104,
+            "n": 527.0,
+            "nrmse": 0.9288959342370724,
+            "pearson_r2": 0.09479087800528889,
+            "r2": -0.48496748921704813,
+            "rmse": 14.753053073177032,
+            "slope": 0.22050315541062449
+          }
+        },
+        "humidity": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": true,
+            "r2": false,
+            "slope": true
+          },
+          "pooled": {
+            "bias": 0.9683407470038924,
+            "intercept": 4.065000440143809,
+            "mae": 8.330234718188334,
+            "n": 527.0,
+            "nrmse": 1.038542376637057,
+            "pearson_r2": 0.26345403737473927,
+            "r2": -0.8562277716026736,
+            "rmse": 16.494496570117963,
+            "slope": 0.8050251304319314
+          }
+        },
+        "linear": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 4.027171711394832,
+            "intercept": 13.878214856963504,
+            "mae": 8.946794540679697,
+            "n": 527.0,
+            "nrmse": 0.7300401232448839,
+            "pearson_r2": 0.2547538099614093,
+            "r2": 0.0827741599519155,
+            "rmse": 11.594754898595214,
+            "slope": 0.37974913527901
+          }
+        },
+        "raw": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": true
+          },
+          "pooled": {
+            "bias": 5.208361163820366,
+            "intercept": 5.161675612789962,
+            "mae": 10.766344718532574,
+            "n": 527.0,
+            "nrmse": 1.6596812304600912,
+            "pearson_r2": 0.18086986321433748,
+            "r2": -3.740587715007673,
+            "rmse": 26.359643072013213,
+            "slope": 1.002939460620433
+          }
+        }
+      },
+      "reference_mean_ugm3": 22.12
+    },
+    "2049": {
+      "hours": 1481,
+      "lag_hours": 1,
+      "mae": {
+        "boosted": 12.6615,
+        "humidity": 49.5608,
+        "linear": 11.7661,
+        "raw": 89.9585
+      },
+      "pooled_epa": {
+        "boosted": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": -4.3061528384570575,
+            "intercept": 22.7949686948567,
+            "mae": 12.66404844300025,
+            "n": 889.0,
+            "nrmse": 0.5931726438680521,
+            "pearson_r2": 0.012991510765239217,
+            "r2": -0.18365715680474226,
+            "rmse": 16.96713966357784,
+            "slope": 0.052542489161354324
+          }
+        },
+        "humidity": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 47.32130070760486,
+            "intercept": 10.565822796997777,
+            "mae": 49.58469756999181,
+            "n": 889.0,
+            "nrmse": 2.909741860587284,
+            "pearson_r2": 0.22854485698477084,
+            "r2": -27.482140510238615,
+            "rmse": 83.230400194459,
+            "slope": 2.284974629852912
+          }
+        },
+        "linear": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": -5.157038841850551,
+            "intercept": 20.330107445259447,
+            "mae": 11.766463181165681,
+            "n": 889.0,
+            "nrmse": 0.5456079799131034,
+            "pearson_r2": 0.10791741818104987,
+            "r2": -0.0014404461999355522,
+            "rmse": 15.60659766165389,
+            "slope": 0.10896720086354983
+          }
+        },
+        "raw": {
+          "meets": {
+            "all": false,
+            "error": false,
+            "intercept": false,
+            "r2": false,
+            "slope": false
+          },
+          "pooled": {
+            "bias": 89.09892189815558,
+            "intercept": 15.731813490629511,
+            "mae": 90.01082478529469,
+            "n": 889.0,
+            "nrmse": 5.066771159412588,
+            "pearson_r2": 0.2123336513928218,
+            "r2": -85.36271368318481,
+            "rmse": 144.93017301766335,
+            "slope": 3.564920341904545
+          }
+        }
+      },
+      "reference_mean_ugm3": 25.38
+    }
+  },
+  "twin_ratios": {
+    "base_twin": 0.36259409380428487,
+    "mie_twin": 0.5904937099454071
+  }
+}
