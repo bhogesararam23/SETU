@@ -4,10 +4,14 @@ This is the layer the novelty claim rests on, so the claim is stated narrowly
 and the honesty is structural rather than rhetorical.
 
 What exists in the literature: Kaur, Mangin and Kelly, Atmos. Meas. Tech.
-19:1077 (2026) use the coarse-to-ultrafine mass ratio from a Plantower
-PMS5003/6003 with humidity to *flag* dust-dominated PM, cutting bias from
-59.8 +- 24.3% and lifting R^2 from 0.290 to 0.653 - with fixed thresholds and
-non-linear regression, explicitly not a learned classifier.
+19:1077 (2026) use two thresholds on relative humidity and the sensor-reported
+ratio of coarse (2.5-10 um) to submicron (0.3-1 um) mass from a Plantower
+PMS5003/6003 to identify dust-dominated periods, and then correct the sensor's
+PM2.5 underestimation by non-linear regression (about 50% lower mean bias error
+for 97 sensors against FEM monitors). Their task is bias correction, not source
+attribution; they do not name a source. They are the closest published use of
+the coarse-to-submicron ratio of this sensor class, which is the channel the
+attribution here also depends on.
 
 What this module adds: a learned multinomial classifier over low-cost size
 fractions, gases and meteorology, whose output is a posterior rather than a

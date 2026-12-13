@@ -65,9 +65,13 @@ Three layers, each independently testable:
   consumer app report only PM2.5 and are structurally blind to it.
 - **Attribute** — calibration that carries an uncertainty a municipal officer can
   act on and defend, then a learned source classifier over size fractions, gases
-  and wind. This is the novelty claim, and it is narrow: the state of the art
-  (Kaur, Mangin & Kelly, *AMT* 19:1077, 2026) uses a fixed coarse/ultrafine
-  threshold to *flag* dust and is explicitly not a learned classifier.
+  and wind. The claim is narrow. The closest published use of the same channel
+  (Kaur, Mangin & Kelly, *AMT* 19:1077, 2026) thresholds the sensor-reported
+  coarse-to-submicron ratio and humidity to find dust-dominated periods and
+  correct PM2.5 underestimation; it does not attribute sources. What this adds is
+  a source posterior with an abstention gate that feeds a response decision.
+  `docs/LITERATURE.md` lays out the prior work and what each paper does and does
+  not show.
 - **Act** — a graded local response table keyed to source, not to a city average,
   with each lever re-applied on a fraction of its **measured** half-life.
 
@@ -77,12 +81,13 @@ Every lever has a published decay constant, and they are brutal:
 
 | Lever | Measured effect | How long it lasts | Source |
 | --- | --- | --- | --- |
-| Water sprinkling, arterial | 37–53% ambient PM | **~62 min**, gone by 72 | *J. Environ. Sci.* 2023, doi:10.1016/j.jes.2021.12.005 |
-| Sweeping + flushing | up to 24% PM10 | 2–3 h | AIRUSE Report 15, 2016 |
-| CaCl₂ at 30 g/m² | 97.6% PM10 emission factor | clearly worse at 24 h | *J. Air Pollut. Health* 8(4), 2023 |
+| Water sprinkling, major arterial (Baoding, China) | 37–53% road-environment PM (TRAKER method) | effective control **~62 min**, gone by 72 | Zhang et al., *J. Environ. Sci.* 124:735, 2023, doi:10.1016/j.jes.2021.12.005 |
+| Sweeping + washing | up to 24.4% of ambient PM10 (sweeping alone: effect lasted no more than 2–3 h) | 2–3 h | Chou et al., *Int. J. Environ. Pollut.* 31:431, 2007, doi:10.1504/ijep.2007.016507 |
+| CaCl₂ at 30 g/m² | 97.6% PM10 emission-factor reduction (Pimpri-Chinchwad) | the paper also samples at 24 h | Shaikh et al., *J. Air Pollut. Health* 8(4), 2023, doi:10.18502/japh.v8i4.14542 |
 
-Delhi's measured road silt load runs 2.0–12.5 g/m² against a recommended ceiling
-under 2 — a six-fold spread no city average can see. So the product is not
+A field campaign across 259 locations in 32 Indian cities found silt loads that differ
+by road type and region by more than an order of magnitude (Katiyar et al., *Sci. Total
+Environ.* 912:169232, 2024) — a spread no city average can see. So the product is not
 "sprinkle more". It is dose to the decay curve, which is only possible if you
 know which street, which source, and when.
 
@@ -308,7 +313,9 @@ not depend on live upstream responses. See `.github/workflows/ci.yml` and
 Recorded with their reasoning in `docs/ARCHITECTURE.md`. The short version:
 
 - **Refuse to act on secondary aerosol.** It is the single largest winter source
-  in the Delhi receptor studies and 84% of it arrives from beyond 30 km. A system
+  in the Delhi receptor studies and, by a government source-apportionment report quoted
+  in the design notes, most of it arrives from beyond 30 km (the exact share could not be
+  verified and nothing depends on it). A system
   that dispatches a sweeper against advection spends the budget and forfeits the
   credibility, so `secondary` maps to an empty action list on purpose.
 - **A do-not-build list next to the policy.** Smog towers (CAQM and NEERI advised
