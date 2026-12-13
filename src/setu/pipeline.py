@@ -561,7 +561,7 @@ def _queue_head(engine, limit: int = 200) -> dict:
 
 
 def run_response(products: Mapping[str, NodeProduct], threshold: float,
-                 per_kind: int = 12) -> tuple[dict, list[dict]]:
+                 per_kind: int = 12, table=None) -> tuple[dict, list[dict]]:
     """Drive the engine over every node; return the summary plus a sample.
 
     The sample is bounded per (node, kind) rather than by a global row count. A
@@ -570,7 +570,9 @@ def run_response(products: Mapping[str, NodeProduct], threshold: float,
     out of 40 rows. The engine still sees every node-hour; only what gets kept
     for display is capped, and every dispatch counts toward the totals either way.
     """
-    table = load_action_table()
+    # A caller may pass a modified table (the sensitivity study does); the
+    # committed run always reads the one on disk.
+    table = table or load_action_table()
     engine = ResponseEngine(table)
     kept: dict[tuple[str, str], list[dict]] = {}
     for nid, p in products.items():
