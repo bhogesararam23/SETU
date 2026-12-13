@@ -13,10 +13,10 @@ from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
 from . import (attribution_ablation, calibration_cv, controls, hardware,
-               misspecification, robustness, sensitivity)
+               misspecification, realdata, robustness, sensitivity)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
-           "controls", "misspecification", "hardware")
+           "controls", "misspecification", "hardware", "realdata")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -88,6 +88,18 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         from ..hardware.mie_twin import MieTwin
         mie = MieTwin(hourly, lattice, site, twin.TwinConfig(hygroscopic_b=0.0))
         out["hardware"] = hardware.run(t, mie, lattice, threshold=threshold)
+    if "realdata" in which:
+        stage("real SPS30 co-location data")
+        prior = load(RESULTS_DIR)
+        ratios = {}
+        try:
+            ratios = {"base_twin": prior["calibration"]["methods"]["humidity"]["mae"]["mean"]
+                      / prior["calibration"]["methods"]["raw"]["mae"]["mean"],
+                      "mie_twin": prior["hardware"]["calibration_mie"]["methods"]["humidity"]["mae"]["mean"]
+                      / prior["hardware"]["calibration_mie"]["methods"]["raw"]["mae"]["mean"]}
+        except KeyError:
+            pass
+        out["realdata"] = realdata.run(twin_ratios=ratios)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 

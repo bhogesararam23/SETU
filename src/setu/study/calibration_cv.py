@@ -97,7 +97,8 @@ def meets_epa(m: dict[str, float]) -> dict[str, bool]:
 
 
 def evaluate_node(raw: pd.DataFrame, truth: pd.Series, *, b: float = 0.20,
-                  folds: int = 5, threshold: float | None = None
+                  folds: int = 5, threshold: float | None = None,
+                  features: Sequence[str] | None = None
                   ) -> list[dict[str, object]]:
     """Every method on every fold of one node. Rows are (fold, method)."""
     rows: list[dict[str, object]] = []
@@ -111,7 +112,8 @@ def evaluate_node(raw: pd.DataFrame, truth: pd.Series, *, b: float = 0.20,
         }
         cover = None
         try:
-            model = CalibrationModel(target="pm25").fit(raw_tr, ref_tr)
+            model = (CalibrationModel(target="pm25") if features is None else
+                     CalibrationModel(target="pm25", features=features)).fit(raw_tr, ref_tr)
             cal = model.predict(raw_te)
             preds["boosted"] = cal["value"].to_numpy()
             inside = (ref_te >= cal["low"].to_numpy()) & (ref_te <= cal["high"].to_numpy())

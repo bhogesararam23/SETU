@@ -30,3 +30,4 @@ var/
 
 # Device credentials
 firmware/setu_node/secrets.h
+data/external/
