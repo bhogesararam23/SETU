@@ -1,9 +1,9 @@
 # SETU node — hardware
 
 **Status: designed and priced, not yet built.** No physical node has been
-assembled. The firmware in `setu_node/` is written against the pin map and the
-library APIs below but has not been compiled or flashed, and nothing in this
-repository should be read as claiming otherwise.
+assembled. The firmware's logic is compiled and tested on a host; the Arduino
+sketch around it has not been built for the board or flashed, and nothing in
+this repository should be read as claiming otherwise.
 
 The reason the repository still carries the firmware is that the size-fraction
 channels the attribution layer depends on are a **hardware** decision, not a
@@ -100,14 +100,51 @@ injects deliberately so the pipeline is tested against them:
   high is mis-calibrated, not drifting, and quarantining it loses a sensor that
   is still reporting change correctly.
 
+## What is tested, and what is not
+
+`setu_node/node_logic.h` holds everything that can be wrong in a way no one
+notices: the wire frame, the Modbus CRC and wind parser, the PMS5003 parser,
+the humidity correction and the "a dead bench is not clean air" rule. It has no
+Arduino dependency, so `firmware/test/test_node_logic.cpp` compiles with a plain
+`g++` and `tests/test_firmware_logic.py` runs it in CI. That test also takes a
+frame the firmware rendered and passes it through the server's own validator, so
+a field renamed on one side breaks the build instead of the deployment.
+
+`setu_node.ino` is the thin Arduino layer around it (SPS30 and BME280 through
+their vendor libraries, UART reads, Wi-Fi, NTP, TLS, a 48-frame store-and-forward
+buffer, a watchdog). It has **not** been compiled for the ESP32-S3 or flashed.
+
+## Bring-up
+
+1. `cp setu_node/secrets.example.h setu_node/secrets.h`; set the node id, Wi-Fi,
+   the server host and the server's root certificate. Get the token from the
+   server with `setu provision-node <node id>`.
+2. Arduino IDE / PlatformIO: ESP32-S3 board, **USB CDC On Boot = Enabled** (this
+   frees UART0 for the anemometer), install the libraries listed in the sketch
+   header, build. Fix whatever the first compile finds; it has never run.
+3. Bench: power the SPS30 and PMS5003 first and read the serial console. Each
+   reading should either show a value or be `null`; the health byte says which
+   sensor is missing (bit 0 SPS30, 1 PMS5003, 2 BME280, 3 anemometer, 4 tamper,
+   5 low battery).
+4. Point it at a server running `setu serve --field` with `SETU_DEVICE_SECRET`
+   set. `GET /api/v1/fleet` should show the node online within one sample
+   period. A 401 means the token or node id is wrong; a rejected frame names its
+   reason in the response.
+5. Run it beside a reference monitor for 60-90 days and supply the monitor's
+   hourly PM2.5 as `var/reference/<node id>.csv`. Until then the node is
+   calibrated provisionally and the console says so.
+
 ## Known gaps in the firmware
 
-- `readBme()` and `readWind()` are stubs with the register and Modbus sequences
-  described in comments. The bench implementation exists but has not been
-  folded back into this tree.
-- `client.setInsecure()` is a placeholder. Cert pinning against the ingest
-  endpoint is required before anything is deployed on public infrastructure.
+- The sketch has not been compiled for the target. Treat everything outside
+  `node_logic.h` as unverified until it flashes and reports.
+- The anemometer register map (speed then direction, in tenths, from register 0)
+  is the common one for RS485 ultrasonic units, not a specific datasheet. Check
+  the vendor's before trusting a direction.
+- No over-the-air update. A node on a pole needs one, and it needs signed
+  images and a rollback partition; none of that exists here and a half-built
+  OTA path is a bigger risk than none.
 - Deep sleep is disabled so the serial console works on the bench. It is the
   first thing that has to change for battery operation.
-- Nothing here has been compiled. Treat every line as unverified until it
-  flashes and reports.
+- The device token authenticates the node to the server; it does not prove the
+  hardware is untampered. The tamper switch sets a health bit and nothing more.

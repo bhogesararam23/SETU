@@ -27,3 +27,6 @@ data/*.parquet
 Thumbs.db
 .DS_Store
 var/
+
+# Device credentials
+firmware/setu_node/secrets.h
