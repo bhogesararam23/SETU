@@ -12,11 +12,11 @@ from ..config import load_action_table, load_site
 from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
-from . import (attribution_ablation, calibration_cv, controls, misspecification,
-               robustness, sensitivity)
+from . import (attribution_ablation, calibration_cv, controls, hardware,
+               misspecification, robustness, sensitivity)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
-           "controls", "misspecification")
+           "controls", "misspecification", "hardware")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -83,6 +83,11 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         out["misspecification"] = misspecification.run(
             site, hourly, nodes=8, threshold=threshold,
             log=lambda m: log(m))
+    if "hardware" in which:
+        stage("Mie-optics hardware simulation")
+        from ..hardware.mie_twin import MieTwin
+        mie = MieTwin(hourly, lattice, site, twin.TwinConfig(hygroscopic_b=0.0))
+        out["hardware"] = hardware.run(t, mie, lattice, threshold=threshold)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -347,4 +352,40 @@ def render(r: dict[str, object]) -> str:
         add(f"The ordering raw > humidity > linear > boosted by MAE "
             f"{'holds' if m['ordering_holds_everywhere'] else 'does NOT hold'} at every setting.")
         add("")
+    if "hardware" in r:
+        h = r["hardware"]
+        add("## 7. Does it survive a sensor with a physical error model?")
+        add("")
+        add("Registered as X007. The same nodes, sources, weather and failures run "
+            "through a Mie-scattering optical counter (PSL-calibrated, kappa-Koehler "
+            "growth, composition-dependent refractive index). Optical parameters are "
+            "assumptions, not manufacturer data.")
+        add("")
+        add("| Method | MAE base twin | MAE Mie twin | Ratio |")
+        add("| --- | --- | --- | --- |")
+        for m in calibration_cv.METHODS:
+            ci, cm = h["calibration_ideal"]["methods"][m]["mae"], h["calibration_mie"]["methods"][m]["mae"]
+            add(f"| {m} | {_ci(ci)} | {_ci(cm)} | {h['mae_ratio_mie_over_ideal'][m]:.2f} |")
+        add("")
+        add("Paired MAE contrasts on the Mie twin:")
+        add("")
+        for k, v in h["calibration_mie"]["contrasts"].items():
+            verdict = ("boosted better" if v["ci_high"] < 0 else
+                       "boosted worse" if v["ci_low"] > 0 else "not distinguishable")
+            add(f"- {k.replace('_', ' ')}: {v['mean']:+.2f} ({v['ci_low']:+.2f} to {v['ci_high']:+.2f}), {verdict}; {_test(v)}")
+        add("")
+        ct = h["classifier_transfer"]
+        add(f"Classifier accuracy over nodes: trained on the base twin and scored on the Mie "
+            f"twin {_ci(ct['trained_on_ideal_scored_on_mie'], 3)}; trained and scored on the "
+            f"Mie twin {_ci(ct['trained_on_mie_scored_on_mie'], 3)}; loss {ct['accuracy_loss']:.3f}; "
+            f"{_test(ct['test'])}.")
+        add("")
+        add("Ablation on the Mie twin (trained and scored on it):")
+        add("")
+        for k, v in h["attribution_mie"]["contrasts"].items():
+            verdict = ("full better" if v["ci_low"] > 0 else
+                       "full worse" if v["ci_high"] < 0 else "not distinguishable")
+            add(f"- {k.replace('_', ' ')}: {v['accuracy_gain']:+.3f} ({v['ci_low']:+.3f} to {v['ci_high']:+.3f}), {verdict}; {_test(v)}")
+        add("")
+
     return "\n".join(L) + "\n"
