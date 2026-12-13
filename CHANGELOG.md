@@ -3,6 +3,27 @@
 Notable changes, newest first. The version in `pyproject.toml` is the one the
 container image and the service report.
 
+## 0.5.0 - hardware simulation, real data, verified literature
+
+- **Optical hardware simulation.** `setu.hardware`: an optical particle counter
+  built on Mie scattering (PSL calibration, kappa-Koehler growth, composition-
+  dependent refractive index); `MieTwin` runs the pipeline against a sensor whose
+  errors have a physical origin. X007: errors are 2-4x larger than on the base
+  twin and a classifier trained on the base twin loses 0.32 accuracy; the method
+  ordering and the value of the size-fraction channels survive.
+- **Real sensor data.** A checksum-pinned loader for Zenodo datasets
+  (`setu.io.zenodo`) and X008 on five real SPS30 units against a reference
+  monitor: raw error 9-92 ug/m3, calibrated pooled R^2 0.04-0.25, none meeting the
+  EPA targets. Three of five hypotheses falsified, one of them because the
+  registered test could not have rejected with five sensors; the record says so.
+- **Bibliography.** 82 references resolved against Crossref (or with their
+  verification method stated), `setu references build|check|verify`, a weekly
+  re-verification workflow, and `docs/LITERATURE.md` positioning the work.
+- **Corrected claims.** The closest prior paper (Kaur, Mangin & Kelly 2026) was
+  mis-described; the sweeping effect was mis-cited; the 84% transport share and a
+  Delhi silt-load range were unsupported. Each is fixed or hedged where it lived.
+- **Fixed.** The evidence-map test caught a stale map, as designed.
+
 ## 0.4.0 - evidence rigor
 
 Claims now carry their unit, their baseline and their boundary.

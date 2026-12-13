@@ -284,6 +284,7 @@ can be verified without hardware verified.
 - Cross-validation, ablations, sensitivity and seed robustness
 
 ### Next
+0. Open research issues: coarse inlet losses (#18), more real datasets (#19), fleet fault injection (#20), remaining unverified citations (#21), and the classifier naming sources on a null twin (#13)
 1. A 60-90 day co-location of one node against a CPCB CAAQMS: nothing else in
    this list is worth more, and it needs the hardware this repository cannot build
 2. Measure the attribution model's sim-to-real gap on that campaign's data
