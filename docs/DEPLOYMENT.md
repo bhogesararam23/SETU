@@ -31,7 +31,7 @@ $EDITOR Caddyfile                      # your host name
 docker compose build
 docker compose run --rm setu token create --name you --role admin   # copy the token
 docker compose up -d
-docker compose exec setu doctor
+docker compose exec setu python -m setu doctor
 ```
 
 The service refuses to start on a routable address with no operator tokens, so

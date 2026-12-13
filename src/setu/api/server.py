@@ -749,7 +749,8 @@ def build_app(site_name: str = "rajkot", field: Any = None) -> FastAPI:
         checks["cycle_recorded"] = last is not None
         ok = checks["store"]
         body = {"ok": ok, "mode": "field", "checks": checks,
-                "last_cycle": None if last is None else last["at"]}
+                "last_cycle": None if last is None else last["at"],
+                "outbox": field.store.outbox_stats()}
         if not ok:
             return JSONResponse(status_code=503, content=body)
         return body

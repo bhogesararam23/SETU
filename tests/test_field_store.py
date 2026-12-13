@@ -91,3 +91,14 @@ def test_database_survives_reopen(tmp_path):
     again = Store(path)
     assert again.nodes() == ["rajkot-07"] and again.integrity() == "ok"
     again.close()
+
+
+def test_a_database_from_a_newer_service_is_refused(tmp_path):
+    from setu.field.store import SCHEMA_VERSION, StoreError
+    path = tmp_path / "future.db"
+    s = Store(path)
+    s._db.execute("UPDATE meta SET value=? WHERE key='schema_version'",
+                  (str(SCHEMA_VERSION + 1),))
+    s.close()
+    with pytest.raises(StoreError, match="Upgrade the service"):
+        Store(path)

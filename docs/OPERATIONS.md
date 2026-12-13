@@ -30,7 +30,7 @@ person on call, so each entry is a symptom, a check, and a fix.
 | No dispatches at all | `setu cycle`, `SETU_ACTION_LEVEL` | At the Indian 24 h limit (60) a clean season never breaches. That is the correct answer. Lower the level on purpose, not to see activity |
 | `/readyz` 503 | `setu doctor` | Database failed its integrity check. Restore the last backup |
 | Cycle `failed: true` | Service log, `setu doctor` | Usually an upstream outage: the background source is unreachable. The next cycle retries; nothing is lost |
-| Webhook notices not arriving | `outbox` stats in `/readyz` logs; receiver signature | Receiver must verify `X-Setu-Signature: sha256=HMAC(secret, body)`; failures retry for ~6 h, then are marked abandoned |
+| Webhook notices not arriving | `outbox` counts in `GET /readyz`; the receiver's signature check | Receiver must verify `X-Setu-Signature: sha256=HMAC(secret, body)`; failures retry for ~6 h, then are marked abandoned |
 
 ## Routine
 

@@ -135,6 +135,14 @@ class Store:
             self._db.execute(
                 "INSERT OR IGNORE INTO meta VALUES ('schema_version', ?)",
                 (str(SCHEMA_VERSION),))
+            found = int(self._db.execute(
+                "SELECT value FROM meta WHERE key='schema_version'").fetchone()[0])
+            if found > SCHEMA_VERSION:
+                self._db.close()
+                raise StoreError(
+                    f"{self.path} is schema {found}; this service understands "
+                    f"up to {SCHEMA_VERSION}. Upgrade the service, do not "
+                    "downgrade the database.")
 
     def close(self) -> None:
         with self._lock:

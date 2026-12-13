@@ -187,3 +187,9 @@ def test_the_csp_still_forbids_inline_script_on_the_console_page(open_client):
     client, _ = open_client
     csp = client.get("/").headers["content-security-policy"]
     assert "script-src 'self'" in csp and "unsafe-inline" not in csp.split("style-src")[0]
+
+
+def test_readyz_reports_the_notification_queue(open_client):
+    client, _ = open_client
+    assert client.get("/readyz").json()["outbox"] == {"delivered": 0, "pending": 0,
+                                                       "abandoned": 0}
