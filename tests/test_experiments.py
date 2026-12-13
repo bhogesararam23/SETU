@@ -172,3 +172,17 @@ def test_cli_lists_and_verifies(capsys):
     assert cli.main(["experiments", "list"]) == 0
     assert "X001" in capsys.readouterr().out
     assert cli.main(["experiments", "verify"]) == 0
+
+
+def test_shared_provenance_supplies_the_fingerprint_but_is_exempt_from_ordering(repo):
+    (repo / "results").mkdir()
+    (repo / "results/prov.json").write_text(json.dumps({"fingerprint": "abc123"}))
+    commit(repo, "provenance is older than any experiment")
+    write(repo, record())
+    commit(repo, "register")
+    (repo / "results/a.json").write_text(json.dumps({"rows": 1}))
+    write(repo, measured(provenance="results/prov.json"))
+    commit(repo, "results")
+    c = checks(repo)
+    assert c["fingerprint_matches"].status == "ok"
+    assert c["registered_before_results"].status == "ok"

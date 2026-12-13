@@ -25,7 +25,8 @@ inputs:
   fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only robustness
-results: [results/study/robustness.json, results/study/provenance.json]
+results: [results/study/robustness.json]
+provenance: results/study/provenance.json
 boundaries:
   - Replicates differ only in the twin's randomness; the weather is the same snapshot every time.
   - With 5 seeds an interval over seeds is wide and coarse; it is a check on fragility, not a variance estimate.

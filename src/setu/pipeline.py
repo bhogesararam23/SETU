@@ -616,7 +616,8 @@ def run_response(products: Mapping[str, NodeProduct], threshold: float,
 def run(site_name: str = "rajkot", past_days: int = 92,
         node_limit: int | None = None, verbose: bool = False,
         threshold: float | None = None,
-        twin_seed: int | None = None) -> RunResult:
+        twin_seed: int | None = None,
+        twin_overrides: Mapping[str, object] | None = None) -> RunResult:
     site = load_site(site_name)
     cache = HttpCache()
     hourly, prov = om.load_hourly(site, cache, past_days=past_days,
@@ -624,7 +625,8 @@ def run(site_name: str = "rajkot", past_days: int = 92,
     nodes = grid.instrumented(grid.build_lattice(site))
     if node_limit:
         nodes = nodes[:node_limit]
-    cfg = twin.TwinConfig() if twin_seed is None else twin.TwinConfig(seed=twin_seed)
+    cfg = twin.TwinConfig(**{**({} if twin_seed is None else {"seed": twin_seed}),
+                             **dict(twin_overrides or {})})
     t = twin.DigitalTwin(hourly, nodes, site, cfg)
 
     # Default is the notified Indian 24-hour standard. In a monsoon window

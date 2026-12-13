@@ -1,0 +1,643 @@
+{
+  "expected_ordering": [
+    "raw",
+    "humidity",
+    "linear",
+    "boosted"
+  ],
+  "grid": {
+    "drift_fraction": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "gain_spread": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "hygroscopic_b": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "offset_spread": [
+      0.75,
+      1.5,
+      3.0
+    ]
+  },
+  "nodes": 8,
+  "note": "The twin's parameters were perturbed; the pipeline's assumptions (b = 0.20 in the humidity correction) were not.",
+  "ordering_holds_everywhere": true,
+  "seeds": [
+    20261010,
+    7,
+    19
+  ],
+  "settings": [
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.845,
+          "ci_low": 0.764,
+          "mean": 0.812,
+          "n": 3,
+          "sd": 0.042
+        },
+        "dispatches": {
+          "ci_high": 1695.0,
+          "ci_low": 1379.0,
+          "mean": 1552.333,
+          "n": 3,
+          "sd": 160.217
+        },
+        "mae_boosted": {
+          "ci_high": 0.332,
+          "ci_low": 0.303,
+          "mean": 0.317,
+          "n": 3,
+          "sd": 0.015
+        },
+        "mae_humidity": {
+          "ci_high": 5.376,
+          "ci_low": 3.92,
+          "mean": 4.623,
+          "n": 3,
+          "sd": 0.729
+        },
+        "mae_linear": {
+          "ci_high": 2.824,
+          "ci_low": 2.38,
+          "mean": 2.63,
+          "n": 3,
+          "sd": 0.227
+        },
+        "mae_raw": {
+          "ci_high": 8.457,
+          "ci_low": 6.072,
+          "mean": 7.166,
+          "n": 3,
+          "sd": 1.205
+        }
+      },
+      "parameter": "base",
+      "relative_to_base": {
+        "attribution_accuracy": 0.0,
+        "dispatches": 0.0,
+        "mae_boosted": 0.0,
+        "mae_humidity": 0.0,
+        "mae_linear": 0.0,
+        "mae_raw": 0.0
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": null
+    },
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.842,
+          "ci_low": 0.764,
+          "mean": 0.81,
+          "n": 3,
+          "sd": 0.041
+        },
+        "dispatches": {
+          "ci_high": 1730.0,
+          "ci_low": 1389.0,
+          "mean": 1570.333,
+          "n": 3,
+          "sd": 171.529
+        },
+        "mae_boosted": {
+          "ci_high": 0.341,
+          "ci_low": 0.306,
+          "mean": 0.323,
+          "n": 3,
+          "sd": 0.018
+        },
+        "mae_humidity": {
+          "ci_high": 5.538,
+          "ci_low": 5.102,
+          "mean": 5.325,
+          "n": 3,
+          "sd": 0.218
+        },
+        "mae_linear": {
+          "ci_high": 2.23,
+          "ci_low": 1.808,
+          "mean": 2.034,
+          "n": 3,
+          "sd": 0.213
+        },
+        "mae_raw": {
+          "ci_high": 6.333,
+          "ci_low": 4.571,
+          "mean": 5.494,
+          "n": 3,
+          "sd": 0.884
+        }
+      },
+      "parameter": "hygroscopic_b",
+      "relative_to_base": {
+        "attribution_accuracy": -0.0025,
+        "dispatches": 0.0116,
+        "mae_boosted": 0.0189,
+        "mae_humidity": 0.1518,
+        "mae_linear": -0.2266,
+        "mae_raw": -0.2333
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": 0.1
+    },
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.843,
+          "ci_low": 0.766,
+          "mean": 0.812,
+          "n": 3,
+          "sd": 0.041
+        },
+        "dispatches": {
+          "ci_high": 1639.0,
+          "ci_low": 1361.0,
+          "mean": 1523.667,
+          "n": 3,
+          "sd": 144.918
+        },
+        "mae_boosted": {
+          "ci_high": 0.328,
+          "ci_low": 0.295,
+          "mean": 0.312,
+          "n": 3,
+          "sd": 0.017
+        },
+        "mae_humidity": {
+          "ci_high": 6.22,
+          "ci_low": 4.497,
+          "mean": 5.378,
+          "n": 3,
+          "sd": 0.862
+        },
+        "mae_linear": {
+          "ci_high": 3.611,
+          "ci_low": 3.121,
+          "mean": 3.402,
+          "n": 3,
+          "sd": 0.253
+        },
+        "mae_raw": {
+          "ci_high": 12.132,
+          "ci_low": 8.849,
+          "mean": 10.168,
+          "n": 3,
+          "sd": 1.734
+        }
+      },
+      "parameter": "hygroscopic_b",
+      "relative_to_base": {
+        "attribution_accuracy": 0.0,
+        "dispatches": -0.0185,
+        "mae_boosted": -0.0158,
+        "mae_humidity": 0.1633,
+        "mae_linear": 0.2935,
+        "mae_raw": 0.4189
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": 0.3
+    },
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.844,
+          "ci_low": 0.766,
+          "mean": 0.812,
+          "n": 3,
+          "sd": 0.041
+        },
+        "dispatches": {
+          "ci_high": 1690.0,
+          "ci_low": 1398.0,
+          "mean": 1559.667,
+          "n": 3,
+          "sd": 148.5
+        },
+        "mae_boosted": {
+          "ci_high": 0.332,
+          "ci_low": 0.303,
+          "mean": 0.317,
+          "n": 3,
+          "sd": 0.015
+        },
+        "mae_humidity": {
+          "ci_high": 5.082,
+          "ci_low": 3.844,
+          "mean": 4.402,
+          "n": 3,
+          "sd": 0.628
+        },
+        "mae_linear": {
+          "ci_high": 2.825,
+          "ci_low": 2.379,
+          "mean": 2.629,
+          "n": 3,
+          "sd": 0.228
+        },
+        "mae_raw": {
+          "ci_high": 7.915,
+          "ci_low": 6.272,
+          "mean": 6.972,
+          "n": 3,
+          "sd": 0.848
+        }
+      },
+      "parameter": "gain_spread",
+      "relative_to_base": {
+        "attribution_accuracy": 0.0,
+        "dispatches": 0.0047,
+        "mae_boosted": 0.0,
+        "mae_humidity": -0.0478,
+        "mae_linear": -0.0004,
+        "mae_raw": -0.0271
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": 0.05
+    },
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.842,
+          "ci_low": 0.765,
+          "mean": 0.812,
+          "n": 3,
+          "sd": 0.041
+        },
+        "dispatches": {
+          "ci_high": 1738.0,
+          "ci_low": 1341.0,
+          "mean": 1550.0,
+          "n": 3,
+          "sd": 199.331
+        },
+        "mae_boosted": {
+          "ci_high": 0.333,
+          "ci_low": 0.303,
+          "mean": 0.317,
+          "n": 3,
+          "sd": 0.015
+        },
+        "mae_humidity": {
+          "ci_high": 5.999,
+          "ci_low": 4.917,
+          "mean": 5.361,
+          "n": 3,
+          "sd": 0.566
+        },
+        "mae_linear": {
+          "ci_high": 2.821,
+          "ci_low": 2.381,
+          "mean": 2.633,
+          "n": 3,
+          "sd": 0.227
+        },
+        "mae_raw": {
+          "ci_high": 9.634,
+          "ci_low": 5.901,
+          "mean": 7.706,
+          "n": 3,
+          "sd": 1.87
+        }
+      },
+      "parameter": "gain_spread",
+      "relative_to_base": {
+        "attribution_accuracy": 0.0,
+        "dispatches": -0.0015,
+        "mae_boosted": 0.0,
+        "mae_humidity": 0.1596,
+        "mae_linear": 0.0011,
+        "mae_raw": 0.0754
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": 0.2
+    },
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.845,
+          "ci_low": 0.765,
+          "mean": 0.812,
+          "n": 3,
+          "sd": 0.042
+        },
+        "dispatches": {
+          "ci_high": 1681.0,
+          "ci_low": 1371.0,
+          "mean": 1542.667,
+          "n": 3,
+          "sd": 157.665
+        },
+        "mae_boosted": {
+          "ci_high": 0.333,
+          "ci_low": 0.303,
+          "mean": 0.317,
+          "n": 3,
+          "sd": 0.015
+        },
+        "mae_humidity": {
+          "ci_high": 5.322,
+          "ci_low": 3.95,
+          "mean": 4.546,
+          "n": 3,
+          "sd": 0.703
+        },
+        "mae_linear": {
+          "ci_high": 2.797,
+          "ci_low": 2.371,
+          "mean": 2.612,
+          "n": 3,
+          "sd": 0.219
+        },
+        "mae_raw": {
+          "ci_high": 8.137,
+          "ci_low": 5.886,
+          "mean": 6.888,
+          "n": 3,
+          "sd": 1.146
+        }
+      },
+      "parameter": "offset_spread",
+      "relative_to_base": {
+        "attribution_accuracy": 0.0,
+        "dispatches": -0.0062,
+        "mae_boosted": 0.0,
+        "mae_humidity": -0.0167,
+        "mae_linear": -0.0068,
+        "mae_raw": -0.0388
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": 0.75
+    },
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.844,
+          "ci_low": 0.766,
+          "mean": 0.813,
+          "n": 3,
+          "sd": 0.042
+        },
+        "dispatches": {
+          "ci_high": 1713.0,
+          "ci_low": 1394.0,
+          "mean": 1553.333,
+          "n": 3,
+          "sd": 159.5
+        },
+        "mae_boosted": {
+          "ci_high": 0.333,
+          "ci_low": 0.305,
+          "mean": 0.317,
+          "n": 3,
+          "sd": 0.014
+        },
+        "mae_humidity": {
+          "ci_high": 5.526,
+          "ci_low": 4.016,
+          "mean": 4.855,
+          "n": 3,
+          "sd": 0.769
+        },
+        "mae_linear": {
+          "ci_high": 2.878,
+          "ci_low": 2.397,
+          "mean": 2.667,
+          "n": 3,
+          "sd": 0.246
+        },
+        "mae_raw": {
+          "ci_high": 9.208,
+          "ci_low": 6.476,
+          "mean": 7.771,
+          "n": 3,
+          "sd": 1.372
+        }
+      },
+      "parameter": "offset_spread",
+      "relative_to_base": {
+        "attribution_accuracy": 0.0012,
+        "dispatches": 0.0006,
+        "mae_boosted": 0.0,
+        "mae_humidity": 0.0502,
+        "mae_linear": 0.0141,
+        "mae_raw": 0.0844
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": 3.0
+    },
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.843,
+          "ci_low": 0.764,
+          "mean": 0.812,
+          "n": 3,
+          "sd": 0.042
+        },
+        "dispatches": {
+          "ci_high": 1693.0,
+          "ci_low": 1369.0,
+          "mean": 1548.0,
+          "n": 3,
+          "sd": 164.654
+        },
+        "mae_boosted": {
+          "ci_high": 0.322,
+          "ci_low": 0.299,
+          "mean": 0.312,
+          "n": 3,
+          "sd": 0.012
+        },
+        "mae_humidity": {
+          "ci_high": 4.408,
+          "ci_low": 4.326,
+          "mean": 4.379,
+          "n": 3,
+          "sd": 0.046
+        },
+        "mae_linear": {
+          "ci_high": 2.637,
+          "ci_low": 2.326,
+          "mean": 2.491,
+          "n": 3,
+          "sd": 0.156
+        },
+        "mae_raw": {
+          "ci_high": 7.106,
+          "ci_low": 5.638,
+          "mean": 6.41,
+          "n": 3,
+          "sd": 0.737
+        }
+      },
+      "parameter": "drift_fraction",
+      "relative_to_base": {
+        "attribution_accuracy": 0.0,
+        "dispatches": -0.0028,
+        "mae_boosted": -0.0158,
+        "mae_humidity": -0.0528,
+        "mae_linear": -0.0529,
+        "mae_raw": -0.1055
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": 0.0
+    },
+    {
+      "mae_ordering_worst_to_best": [
+        "raw",
+        "humidity",
+        "linear",
+        "boosted"
+      ],
+      "metrics": {
+        "attribution_accuracy": {
+          "ci_high": 0.843,
+          "ci_low": 0.766,
+          "mean": 0.812,
+          "n": 3,
+          "sd": 0.041
+        },
+        "dispatches": {
+          "ci_high": 1710.0,
+          "ci_low": 1354.0,
+          "mean": 1552.0,
+          "n": 3,
+          "sd": 181.339
+        },
+        "mae_boosted": {
+          "ci_high": 0.339,
+          "ci_low": 0.305,
+          "mean": 0.321,
+          "n": 3,
+          "sd": 0.017
+        },
+        "mae_humidity": {
+          "ci_high": 6.347,
+          "ci_low": 4.027,
+          "mean": 5.097,
+          "n": 3,
+          "sd": 1.17
+        },
+        "mae_linear": {
+          "ci_high": 3.105,
+          "ci_low": 2.494,
+          "mean": 2.846,
+          "n": 3,
+          "sd": 0.316
+        },
+        "mae_raw": {
+          "ci_high": 9.808,
+          "ci_low": 6.67,
+          "mean": 7.977,
+          "n": 3,
+          "sd": 1.633
+        }
+      },
+      "parameter": "drift_fraction",
+      "relative_to_base": {
+        "attribution_accuracy": 0.0,
+        "dispatches": -0.0002,
+        "mae_boosted": 0.0126,
+        "mae_humidity": 0.1025,
+        "mae_linear": 0.0821,
+        "mae_raw": 0.1132
+      },
+      "seeds": [
+        20261010,
+        7,
+        19
+      ],
+      "value": 0.5
+    }
+  ]
+}

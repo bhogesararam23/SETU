@@ -562,7 +562,8 @@ def build_parser() -> argparse.ArgumentParser:
         "study", help="calibration cross-validation, ablations, sensitivity and "
                       "seed robustness; writes results/study and results/STUDY.md")
     p.add_argument("--only", nargs="+",
-                   choices=["calibration", "attribution", "sensitivity", "robustness"])
+                   choices=["calibration", "attribution", "sensitivity", "robustness",
+                            "controls", "misspecification"])
     p.add_argument("--render-only", action="store_true",
                    help="rebuild STUDY.md from the committed JSON, without rerunning")
     p.add_argument("--nodes", type=int, default=16)
