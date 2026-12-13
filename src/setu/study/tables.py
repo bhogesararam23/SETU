@@ -113,6 +113,29 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
         out["misspecification.csv"] = _csv(
             ["parameter", "value", "mae_raw", "mae_humidity", "mae_linear",
              "mae_boosted", "attribution_accuracy", "dispatches"], rows)
+    hw = results.get("hardware")
+    if hw:
+        rows = []
+        for method in hw["mae_ratio_mie_over_ideal"]:
+            a = hw["calibration_ideal"]["methods"][method]["mae"]
+            b = hw["calibration_mie"]["methods"][method]["mae"]
+            rows.append([method, a["mean"], b["mean"], hw["mae_ratio_mie_over_ideal"][method]])
+        out["hardware_calibration.csv"] = _csv(
+            ["method", "mae_base_twin", "mae_mie_twin", "ratio"], rows)
+        ct = hw["classifier_transfer"]
+        out["hardware_classifier.csv"] = _csv(
+            ["training_twin", "scoring_twin", "accuracy_mean", "ci_low", "ci_high", "nodes"],
+            [["base", "mie", *_ci(ct["trained_on_ideal_scored_on_mie"])],
+             ["mie", "mie", *_ci(ct["trained_on_mie_scored_on_mie"])]])
+    rd = results.get("realdata")
+    if rd:
+        out["realdata_sensors.csv"] = _csv(
+            ["sensor", "hours", "lag_hours", "reference_mean", "mae_raw", "mae_humidity",
+             "mae_linear", "mae_boosted", "linear_meets_epa"],
+            [[sid, s_["hours"], s_["lag_hours"], s_["reference_mean_ugm3"],
+              s_["mae"]["raw"], s_["mae"]["humidity"], s_["mae"]["linear"], s_["mae"]["boosted"],
+              s_["pooled_epa"].get("linear", {}).get("meets", {}).get("all", False)]
+             for sid, s_ in sorted(rd["sensors"].items())])
     return out
 
 
