@@ -1,0 +1,31 @@
+axis,value,shipped,lever,dispatches_or_gain,per_node_day,suppressed
+action_level_ugm3,10,false,,4249,3.5968,24103
+action_level_ugm3,15,true,,3072,2.6005,25280
+action_level_ugm3,20,false,,259,0.2192,28093
+action_level_ugm3,25,false,,0,0,28352
+action_level_ugm3,35,false,,0,0,28352
+action_level_ugm3,60,false,,0,0,28352
+half_life_scale,0.5,false,chemical_suppressant,0.167,,
+half_life_scale,0.5,false,vacuum_sweeping,0.167,,
+half_life_scale,0.5,false,water_sprinkling,0.083,,
+half_life_scale,1,true,chemical_suppressant,0,,
+half_life_scale,1,true,vacuum_sweeping,0.333,,
+half_life_scale,1,true,water_sprinkling,0.167,,
+half_life_scale,2,false,chemical_suppressant,0,,
+half_life_scale,2,false,vacuum_sweeping,0.5,,
+half_life_scale,2,false,water_sprinkling,0.333,,
+interval_excludes_threshold,true,true,,3072,2.6005,25280
+interval_excludes_threshold,false,false,,3431,2.9043,24921
+min_dwell_minutes,30,false,,5298,4.4848,23054
+min_dwell_minutes,60,false,,5298,4.4848,23054
+min_dwell_minutes,90,true,,3072,2.6005,25280
+min_dwell_minutes,180,false,,2286,1.9351,26066
+min_dwell_minutes,360,false,,1530,1.2951,26822
+min_source_posterior,0.35,false,,3072,2.6005,25280
+min_source_posterior,0.45,true,,3072,2.6005,25280
+min_source_posterior,0.6,false,,2592,2.1941,25760
+min_source_posterior,0.75,false,,2021,1.7108,26331
+persistence_k_of_n,1 of 1,false,,3360,2.8442,24992
+persistence_k_of_n,2 of 3,false,,3219,2.7249,25133
+persistence_k_of_n,3 of 4,true,,3072,2.6005,25280
+persistence_k_of_n,3 of 6,false,,3090,2.6157,25262

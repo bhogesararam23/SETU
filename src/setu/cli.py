@@ -295,7 +295,7 @@ def _cmd_seed(args: argparse.Namespace) -> int:
 
 def _cmd_study(args: argparse.Namespace) -> int:
     from .study.runner import (DEFAULT_SEEDS, STUDIES, load, render, run_all,
-                               write)
+                               write, write_manifest)
 
     if args.render_only:
         # Re-render the report from the JSON already on disk, without rerunning
@@ -308,6 +308,11 @@ def _cmd_study(args: argparse.Namespace) -> int:
         print(f"wrote {RESULTS_DIR / 'STUDY.md'}")
         return 0
     which = args.only or list(STUDIES)
+    from .study import manifest as mf
+    # Built before the run: a tree that is clean now describes the code that
+    # runs; one that is dirty afterwards only reflects the results being written.
+    man = mf.build(command="python -m setu study",
+                   fingerprint=None, seeds=args.seeds or DEFAULT_SEEDS)
     fresh = run_all(which=which, nodes=args.nodes, days=args.days,
                     threshold=args.threshold,
                     seeds=args.seeds or DEFAULT_SEEDS,
@@ -316,6 +321,29 @@ def _cmd_study(args: argparse.Namespace) -> int:
     # report is never silently reduced to whatever was rerun.
     results = {**load(RESULTS_DIR), **fresh}
     for path in write(results):
+        print(f"wrote {path}")
+    man["input_fingerprint"] = (results.get("provenance") or {}).get("fingerprint")
+    man["command"] = "python -m setu study" + (
+        " --only " + " ".join(which) if args.only else "")
+    print(f"wrote {write_manifest(man, which)}")
+    for issue in mf.problems(man):
+        print(f"warning: manifest: {issue}", file=sys.stderr)
+    return 0
+
+
+def _cmd_figures(args: argparse.Namespace) -> int:
+    from . import experiments as ex
+    from .study import evidence_map, figures, tables
+    from .study.runner import load
+
+    results = load(RESULTS_DIR)
+    if not results:
+        print("error: no results/study/*.json; run `setu study` first", file=sys.stderr)
+        return 2
+    made = [*tables.write(results, RESULTS_DIR / "tables"),
+            *figures.build(results, RESULTS_DIR / "figures"),
+            evidence_map.write(RESULTS_DIR, ex.load_all())]
+    for path in made:
         print(f"wrote {path}")
     return 0
 
@@ -577,6 +605,10 @@ def build_parser() -> argparse.ArgumentParser:
                        help="list or verify the registry of declared experiments")
     p.add_argument("action", choices=["list", "verify"])
     p.set_defaults(func=_cmd_experiments)
+
+    p = sub.add_parser("figures", help="build tables, figures and the evidence map "
+                                       "from the committed study results")
+    p.set_defaults(func=_cmd_figures)
 
     p = sub.add_parser("doctor", help="check whether this deployment is fit to run")
     p.set_defaults(func=_cmd_doctor)

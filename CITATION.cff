@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use SETU, please cite it as below."
+title: "SETU: source-attributed, evidence-graded trigger for urban air"
+type: software
+license: MIT
+repository-code: "https://github.com/bhogesararam23/SETU"
+authors:
+  - family-names: Bhogesara
+    given-names: Ram
+    orcid: "https://orcid.org/0009-0006-0795-4298"
+  - family-names: Pandit
+    given-names: Bhavik
+version: 0.3.0

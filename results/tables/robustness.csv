@@ -1,0 +1,15 @@
+metric,mean,ci_low,ci_high,min,max,seeds
+attribution_abstained,0.575,0.53,0.624,0.511,0.667,5
+attribution_accuracy,0.594,0.541,0.657,0.516,0.718,5
+attribution_accuracy_above_060,0.882,0.846,0.922,0.819,0.948,5
+calibration_mae_after,5.119,4.111,6.213,3.597,6.989,5
+calibration_mae_before,10.164,9.554,10.774,9.362,11.213,5
+calibration_r2_after,0.308,0.16,0.438,0.051,0.498,5
+dispatches,2436.6,2202.8,2722.22,2153,2969,5
+forecast_skill_1h,0.065,0.028,0.116,0.01,0.16,5
+forecast_skill_3h,0.086,0.027,0.141,-0.018,0.177,5
+forecast_skill_6h,0.165,0.107,0.219,0.061,0.247,5
+interval_coverage,0.617,0.573,0.685,0.556,0.745,5
+nodes_quarantined,12,12,12,12,12,5
+suppressed,18827.4,18541.8,19061.2,18295,19111,5
+transfer_mae_after,5.493,4.422,6.668,4.223,7.601,5

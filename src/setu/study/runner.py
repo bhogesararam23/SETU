@@ -105,6 +105,22 @@ def write(results: dict[str, object], directory: Path = RESULTS_DIR) -> list[Pat
     return written
 
 
+def write_manifest(manifest: dict, studies: Sequence[str],
+                   directory: Path = RESULTS_DIR) -> Path:
+    """Record which command and code produced each study. A partial run
+    replaces only the entries for the studies it reran."""
+    path = directory / "study" / "manifest.json"
+    runs: dict = {}
+    if path.exists():
+        runs = json.loads(path.read_text(encoding="utf-8")).get("runs", {})
+    for name in studies:
+        runs[name] = manifest
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"runs": runs}, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8")
+    return path
+
+
 def load(directory: Path = RESULTS_DIR) -> dict[str, object]:
     """The studies previously written to `results/study/`."""
     study_dir = directory / "study"
