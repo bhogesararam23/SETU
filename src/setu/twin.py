@@ -387,15 +387,30 @@ class DigitalTwin:
         counting noise, and dead-node dropouts.
         """
         truth = self.truth(node)
+        g = growth_factor(truth["rh"], self.cfg.hygroscopic_b)
+        mass = {ch: truth[ch].to_numpy(dtype=float) * g for ch in MASS_CHANNELS}
+        counts = {f"n{cut}": truth[f"n{cut}"].to_numpy(dtype=float)
+                  for cut in NUMBER_BINS}
+        return self._apply_sensor(node, truth, mass, counts)
+
+    def _apply_sensor(self, node: Node, truth: pd.DataFrame,
+                      mass: dict[str, np.ndarray], counts: dict[str, np.ndarray]
+                      ) -> pd.DataFrame:
+        """Everything that happens after the optics: per-node gain and offset,
+        drift, obstruction, counting noise, a dead bench. `mass` and `counts`
+        are what the optics delivered (the base model derives them from truth
+        with a humidity exponent; a physics-based subclass derives them from
+        scattering). The random streams are drawn in a fixed order so the base
+        model's output is unchanged by this split.
+        """
         prof = self._node_profile.loc[node.id]
         n = len(truth)
         t = np.arange(n) / max(n - 1, 1)
         rng = self._node_rng(node, stream=2)
 
-        g = growth_factor(truth["rh"], self.cfg.hygroscopic_b)
         out = truth.copy()
         for ch in MASS_CHANNELS:
-            base = truth[ch].to_numpy(dtype=float) * g
+            base = mass[ch]
             base = base * prof.gain * (1.0 + prof.drift_fraction * t)
             base = base + prof.offset
             if prof.obstructed:
@@ -407,8 +422,7 @@ class DigitalTwin:
         out["coarse"] = out["pm10"] - out["pm25"]
         for cut in NUMBER_BINS:
             col = f"n{cut}"
-            counts = truth[col].to_numpy(dtype=float)
-            noisy = rng.poisson(np.clip(counts, 0, None)).astype(float)
+            noisy = rng.poisson(np.clip(counts[col], 0, None)).astype(float)
             out[col] = noisy * float(prof.gain)
 
         if bool(prof.dead):
