@@ -1,0 +1,42 @@
+id: X008
+title: Do the calibration conclusions hold on real SPS30 sensors against a reference monitor?
+status: preregistered
+registration: prospective
+question: >-
+  Every calibration result so far is against a simulator. An open dataset holds
+  five real Sensirion SPS30 units co-located with a regulatory reference
+  monitor (Turin, Italy, 2022; Casari and Po, Zenodo 10.5281/zenodo.10037781,
+  CC-BY 4.0), with the sensor's own relative humidity and temperature. On it,
+  does the method ordering found on the twins hold, and are the twins' error
+  ratios realistic?
+hypotheses:
+  - id: H1
+    statement: The humidity-only correction (the SETU form, divide by (1 - RH/100)^-b with b = 0.20) lowers per-sensor MAE relative to the raw SPS30 PM2.5.
+    falsified_if: It does not lower MAE for at least 4 of the 5 sensors in the forward-chaining blocks.
+  - id: H2
+    statement: A model fitted on the past (linear on PM2.5, RH and temperature) has lower per-sensor MAE than the raw sensor and than the humidity-only correction.
+    falsified_if: Either paired contrast is not significant after Holm over the declared family of 3 contrasts (linear minus raw, linear minus humidity-only, boosted minus linear), or reverses sign.
+  - id: H3
+    statement: The boosted model (the pipeline's own calibration, fitted per sensor on PM2.5, RH and temperature only) is not worse than the linear model on forward blocks.
+    falsified_if: The boosted model's mean MAE exceeds the linear model's by more than 10%.
+  - id: H4
+    statement: The ratio of humidity-only MAE to raw MAE on the real data lies closer to the Mie twin's ratio (0.59) than to the base twin's (0.36).
+    falsified_if: The real ratio is nearer 0.36 than 0.59.
+  - id: H5
+    statement: The calibrated (linear) sensors meet the EPA PM2.5 targets (R^2 >= 0.70, slope 1.0 +/- 0.35, intercept within +/-5 ug/m3, RMSE <= 7 ug/m3 or NRMSE <= 30%) in at least 4 of 5 sensors over forward blocks.
+    falsified_if: Fewer than 4 of 5 sensors meet all targets.
+unit_of_inference: sensor
+analysis:
+  design: per sensor, hourly means of the SPS30 matched to the reference by hour; forward-chaining folds (5, minimum training fraction 0.4), as X001; raw, humidity-only (b = 0.20), linear and boosted methods; the reference column used is the agency-validated PM2.5
+  test: paired sign-flip over sensors (exact, 2^5 assignments, so the p-value floor is 1/16)
+  family: [linear_minus_raw, linear_minus_humidity, boosted_minus_linear]   # H2 and H3; H1, H4 and H5 are counts or ratios against stated bounds
+  correction: Holm, alpha 0.05, within the named family
+  interval: percentile bootstrap over sensors
+inputs:
+  dataset: "Casari and Po (2023), doi:10.5281/zenodo.10037781, license CC-BY-4.0"
+command: python -m setu study --only realdata
+boundaries:
+  - Five sensors from one city, in a low-concentration European setting; the exact sign-flip test over 5 sensors cannot return a p-value below 1/16, so no result here can be significant at 0.05 without the Holm family being small.
+  - Only PM2.5 mass, RH and temperature are available: no size bins, no coarse channel, no gases. It validates the calibration layer and nothing about attribution or response.
+  - The reference is a regulatory monitor at one site; sensor placement relative to it is not described in the data.
+  - Does not estimate performance in India or at high concentration.
