@@ -141,6 +141,19 @@ def _findings(out: Mapping) -> list[str]:
     notes.append(f"Moving the posterior floor across {floors[0]['value']:g}-"
                  f"{floors[-1]['value']:g} changes dispatches by {spread} "
                  f"({spread / base:.0%} of the shipped count).")
+    for axis, why in (
+            ("min_source_posterior",
+             "the attribution step has already abstained below its own 0.45 floor, "
+             "so a looser response floor has nothing left to admit"),
+            ("min_dwell_minutes",
+             "observations arrive hourly, so a dwell shorter than the cadence can "
+             "never bind")):
+        rows = out["axes"][axis]
+        for a, b in zip(rows, rows[1:]):
+            if a["dispatches"] == b["dispatches"]:
+                notes.append(
+                    f"{axis.replace('_', ' ')} {a['value']:g} and {b['value']:g} give "
+                    f"identical results: {why}.")
     for row in out["axes"]["half_life_scale"]:
         gains = [v["gain"] for v in row["levers"].values()]
         if gains and row["scale"] != 1.0:

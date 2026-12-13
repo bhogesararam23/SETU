@@ -80,6 +80,17 @@ def write(results: dict[str, object], directory: Path = RESULTS_DIR) -> list[Pat
     return written
 
 
+def load(directory: Path = RESULTS_DIR) -> dict[str, object]:
+    """The studies previously written to `results/study/`."""
+    study_dir = directory / "study"
+    out: dict[str, object] = {}
+    for key in ("provenance", *STUDIES):
+        path = study_dir / f"{key}.json"
+        if path.exists():
+            out[key] = json.loads(path.read_text(encoding="utf-8"))
+    return out
+
+
 def render(r: dict[str, object]) -> str:
     L: list[str] = []
     add = L.append
@@ -123,13 +134,25 @@ def render(r: dict[str, object]) -> str:
             "boosted model):")
         add("")
         for k, v in c["contrasts"].items():
-            verdict = "boosted better" if v["boosted_better"] else "not distinguishable or worse"
+            verdict = ("boosted better" if v["ci_high"] < 0 else
+                       "boosted worse" if v["ci_low"] > 0 else "not distinguishable")
             add(f"- {k.replace('_', ' ')}: {v['mean']:+.2f} ({v['ci_low']:+.2f} to "
                 f"{v['ci_high']:+.2f}), {verdict}")
         cov = c["methods"].get("boosted", {}).get("coverage")
         if cov:
             add(f"- 10th-90th interval coverage out of sample: {_ci(cov, 3)} "
                 "against 0.80 nominal")
+        add("")
+        add("**Read the boosted row with care.** It is fitted per node against that "
+            "node's own reference, and the twin's sensor model (gain, offset, "
+            "humidity growth, 3% noise) is close to a deterministic function of the "
+            "truth it is scored against, so a flexible model can nearly invert it. "
+            "A mean error of a few tenths of a ug/m3 and a 100% EPA pass rate are "
+            "what recovering a known transformation looks like; they are an upper "
+            "bound, not a forecast of what a real unit will do. The result that "
+            "bounds scalability is the *transfer* figure in `VALIDATION.md` (a node "
+            "calibrated without ever seeing a reference), and the ordering of the "
+            "four methods is the finding here, not the absolute error.")
         add("")
 
     if "attribution" in r:
@@ -154,9 +177,17 @@ def render(r: dict[str, object]) -> str:
         add("Per-node paired gain of the full classifier over each alternative:")
         add("")
         for k, v in a["contrasts"].items():
+            verdict = ("full better" if v["ci_low"] > 0 else
+                       "full worse" if v["ci_high"] < 0 else "not distinguishable")
             add(f"- {k.replace('_', ' ')}: {v['accuracy_gain']:+.3f} "
-                f"({v['ci_low']:+.3f} to {v['ci_high']:+.3f}), "
-                f"{'full better' if v['full_better'] else 'not distinguishable'}")
+                f"({v['ci_low']:+.3f} to {v['ci_high']:+.3f}), {verdict}")
+        worse = [k for k, v in a["contrasts"].items() if v["ci_high"] < 0]
+        if worse:
+            add("")
+            add("Where the full model is *worse* than a reduced one, the extra input "
+                "hurts out of sample (it fits the training period's timing and the "
+                "test period does not repeat it). That is reported, not tuned away: "
+                f"{', '.join(w.replace('full_minus_', '') for w in worse)}.")
         add("")
 
     if "sensitivity" in r:

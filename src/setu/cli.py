@@ -294,8 +294,19 @@ def _cmd_seed(args: argparse.Namespace) -> int:
 
 
 def _cmd_study(args: argparse.Namespace) -> int:
-    from .study.runner import DEFAULT_SEEDS, STUDIES, run_all, write
+    from .study.runner import (DEFAULT_SEEDS, STUDIES, load, render, run_all,
+                               write)
 
+    if args.render_only:
+        # Re-render the report from the JSON already on disk, without rerunning
+        # a ten-minute study: for a wording change, not a number change.
+        results = load(RESULTS_DIR)
+        if not results:
+            print("error: no results/study/*.json to render", file=sys.stderr)
+            return 2
+        (RESULTS_DIR / "STUDY.md").write_text(render(results), encoding="utf-8")
+        print(f"wrote {RESULTS_DIR / 'STUDY.md'}")
+        return 0
     which = args.only or list(STUDIES)
     results = run_all(which=which, nodes=args.nodes, days=args.days,
                       threshold=args.threshold,
@@ -530,6 +541,8 @@ def build_parser() -> argparse.ArgumentParser:
                       "seed robustness; writes results/study and results/STUDY.md")
     p.add_argument("--only", nargs="+",
                    choices=["calibration", "attribution", "sensitivity", "robustness"])
+    p.add_argument("--render-only", action="store_true",
+                   help="rebuild STUDY.md from the committed JSON, without rerunning")
     p.add_argument("--nodes", type=int, default=16)
     p.add_argument("--days", type=int, default=92)
     p.add_argument("--threshold", type=float, default=15.0)
