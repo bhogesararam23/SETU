@@ -1,0 +1,24 @@
+name: References
+
+# Re-resolves every DOI in the bibliography against Crossref. Citations rot and
+# records move; this is the check that says so, weekly and on demand.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Re-verify the bibliography
+        env:
+          PYTHONPATH: src
+        run: python -m setu references verify

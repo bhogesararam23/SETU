@@ -16,11 +16,16 @@ levers:
     effect_pct: 24.0            # PM10, sweeping combined with flushing
     half_life_min: 150.0        # benefit reported as 2-3 h for PM10
     reentrainment_risk: low
-    # AIRUSE LIFE11 ENV/ES/584, Report 15, 2016: sweeping alone frequently
-    # shows no observable ambient change; sweeping plus flushing reached up to
-    # 30% on TSP and 24% on PM10, with benefits lasting 3-4 h and 2-3 h.
+    # Chou et al., Int. J. Environ. Pollut. 31:431 (2007), doi:10.1504/ijep.2007.016507
+    # (abstract checked): with a regenerative-air vacuum sweeper, "the impact of
+    # sweeping alone on ambient PM10 concentrations was short-lived, lasting no
+    # more than about 2-3 h"; sweeping followed by washing reached "up to 24.4%
+    # of ambient PM10". The 24% is therefore the combined effect and the 2-3 h
+    # the duration for sweeping alone. This lever joins the two, which a reviewer
+    # should know. An earlier version cited AIRUSE Report 15 (2016) for these
+    # figures; that report could not be located and is no longer cited.
     # Mechanical broom sweepers re-entrain fines relative to vacuum types.
-    source: AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)
+    source: Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507
     owner: ward_sanitation_supervisor
     unit_cost_inr: 1400
 
@@ -29,11 +34,15 @@ levers:
     effect_pct: 45.0            # midpoint of the 37-53% arterial range
     half_life_min: 62.0         # effective ~62 min, fully decayed by ~72 min
     reentrainment_risk: high    # re-dries to silt and is re-entrained
-    # J. Environ. Sci. (2023), doi:10.1016/j.jes.2021.12.005 - TRAKER method,
-    # Baoding: ambient road-environment PM reduction 37-53% on a major
-    # arterial, 46-58% on a branch, 70% on a minor arterial, with surface-PM
-    # removal of 68-100% but effective control for only about 62 minutes.
-    source: J. Environ. Sci. (2023) doi:10.1016/j.jes.2021.12.005
+    # Zhang et al., J. Environ. Sci. 124:735 (2023), doi:10.1016/j.jes.2021.12.005
+    # (abstract checked): TRAKER method, Baoding, China. PM reduction in the road
+    # environment of 37-53% on major arterials, 46-58% on branch roads and 70% on
+    # minor arterials; surface-PM removal 68-100%; average effective control time
+    # 62 min on major and minor arterials; the concentration benefit had gone by
+    # 72 min on average. This is one Chinese city and one measurement method, not
+    # Rajkot, and the figure is concentration in the road environment within an
+    # hour of sprinkling, not city ambient air.
+    source: Zhang et al., J. Environ. Sci. 124:735 (2023) doi:10.1016/j.jes.2021.12.005
     owner: ward_sanitation_supervisor
     unit_cost_inr: 600
 

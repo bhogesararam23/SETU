@@ -171,7 +171,7 @@ def test_action_carries_the_evidence_and_the_owner(engine):
     assert action.owner == "ward_sanitation_supervisor"
     assert action.lever == "vacuum_sweeping"
     assert action.requires_signoff is True
-    assert action.evidence["lever_source"].startswith("AIRUSE")
+    assert action.evidence["lever_source"].startswith("Chou")
     assert action.evidence["posterior"]["road_dust"] == pytest.approx(0.72, abs=1e-6)
 
 

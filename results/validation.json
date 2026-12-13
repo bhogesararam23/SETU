@@ -56,7 +56,7 @@
         "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=22.3039&longitude=70.7962&hourly=pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,ozone,sulphur_dioxide,dust,aerosol_optical_depth&past_days=92&forecast_days=0&timezone=Asia/Kolkata&wind_speed_unit=ms",
         "fetched_at_iso": "2026-10-10T21:41:02Z",
         "from_cache": true,
-        "age_seconds": 5312340.7,
+        "age_seconds": 5515325.2,
         "stale": true
       },
       {
@@ -64,7 +64,7 @@
         "url": "https://api.open-meteo.com/v1/forecast?latitude=22.3039&longitude=70.7962&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,surface_pressure,boundary_layer_height&past_days=92&forecast_days=0&timezone=Asia/Kolkata&wind_speed_unit=ms",
         "fetched_at_iso": "2026-10-10T21:41:04Z",
         "from_cache": true,
-        "age_seconds": 5312339.5,
+        "age_seconds": 5515324.0,
         "stale": true
       }
     ],
@@ -102,8 +102,8 @@
       "directory": "data/fixtures/upstream",
       "entries": 8,
       "bytes": 668133,
-      "oldest_age_hours": 1476.0,
-      "newest_age_hours": 1474.9,
+      "oldest_age_hours": 1532.4,
+      "newest_age_hours": 1531.3,
       "offline_only": true
     },
     "sources": {
@@ -2480,7 +2480,7 @@
     "classes_excluded_for_no_training_data": [],
     "sign_check": {
       "coarse_count_ratio_on_dust": 1.271,
-      "coarse_count_ratio_on_burning": -0.974,
+      "coarse_count_ratio_on_burning": -0.973,
       "rh_on_secondary": 5.733
     },
     "feature_importance": [
@@ -2501,7 +2501,7 @@
       },
       {
         "feature": "log_coarse_count_ratio",
-        "importance_mean": 0.0503,
+        "importance_mean": 0.0504,
         "importance_std": 0.0012
       },
       {
@@ -2591,18 +2591,18 @@
         {
           "bin_lo": 0.5,
           "bin_hi": 0.6,
-          "n": 1211,
-          "mean_confidence": 0.549,
-          "accuracy": 0.3278,
-          "gap": 0.2212
+          "n": 1212,
+          "mean_confidence": 0.5491,
+          "accuracy": 0.3276,
+          "gap": 0.2215
         },
         {
           "bin_lo": 0.6,
           "bin_hi": 0.7,
-          "n": 1199,
+          "n": 1198,
           "mean_confidence": 0.649,
-          "accuracy": 0.4204,
-          "gap": 0.2286
+          "accuracy": 0.4207,
+          "gap": 0.2283
         },
         {
           "bin_lo": 0.7,
@@ -2616,7 +2616,7 @@
           "bin_lo": 0.8,
           "bin_hi": 0.9,
           "n": 1457,
-          "mean_confidence": 0.8513,
+          "mean_confidence": 0.8512,
           "accuracy": 0.6397,
           "gap": 0.2116
         },
@@ -2641,7 +2641,7 @@
           "feature": "coarse_ratio",
           "direction": "up",
           "strength": 1.0,
-          "coefficient": 7.1779,
+          "coefficient": 7.1778,
           "agrees": true,
           "note": ""
         },
@@ -2651,7 +2651,7 @@
           "feature": "coarse_ratio",
           "direction": "down",
           "strength": 0.7,
-          "coefficient": -7.1779,
+          "coefficient": -7.1778,
           "agrees": true,
           "note": ""
         },
@@ -2681,7 +2681,7 @@
           "feature": "no2_excess",
           "direction": "flat",
           "strength": 0.05,
-          "coefficient": -1.9397,
+          "coefficient": -1.9396,
           "agrees": null,
           "note": "sign not required"
         },
@@ -2691,7 +2691,7 @@
           "feature": "co_excess",
           "direction": "flat",
           "strength": 0.05,
-          "coefficient": 0.8218,
+          "coefficient": 0.8219,
           "agrees": null,
           "note": "sign not required"
         },
@@ -2731,7 +2731,7 @@
           "feature": "no2_excess",
           "direction": "up",
           "strength": 0.45,
-          "coefficient": 1.0262,
+          "coefficient": 1.0261,
           "agrees": true,
           "note": ""
         },
@@ -2741,7 +2741,7 @@
           "feature": "rh_frac",
           "direction": "up",
           "strength": 0.3,
-          "coefficient": -0.1732,
+          "coefficient": -0.1733,
           "agrees": false,
           "note": ""
         },
@@ -2751,7 +2751,7 @@
           "feature": "wind_speed_ms",
           "direction": "down",
           "strength": 0.35,
-          "coefficient": 0.2004,
+          "coefficient": 0.2003,
           "agrees": false,
           "note": ""
         },
@@ -2821,7 +2821,7 @@
           "feature": "coarse_ratio",
           "direction": "up",
           "strength": 0.85,
-          "coefficient": 1.6077,
+          "coefficient": 1.6076,
           "agrees": true,
           "note": ""
         },
@@ -2831,7 +2831,7 @@
           "feature": "coarse_ratio",
           "direction": "down",
           "strength": 0.75,
-          "coefficient": -1.6077,
+          "coefficient": -1.6076,
           "agrees": true,
           "note": ""
         },
@@ -3311,7 +3311,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -3344,7 +3344,7 @@
             "wind_from_deg": 273.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -3443,7 +3443,7 @@
             "wind_from_deg": 272.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -3509,7 +3509,7 @@
             "wind_from_deg": 285.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -3608,7 +3608,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -4433,7 +4433,7 @@
             "wind_from_deg": 266.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -4598,7 +4598,7 @@
             "wind_from_deg": 259.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -4961,7 +4961,7 @@
             "wind_from_deg": 259.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -4994,7 +4994,7 @@
             "wind_from_deg": 299.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5027,7 +5027,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5060,7 +5060,7 @@
             "wind_from_deg": 280.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5093,7 +5093,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5126,7 +5126,7 @@
             "wind_from_deg": 273.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5159,7 +5159,7 @@
             "wind_from_deg": 262.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5192,7 +5192,7 @@
             "wind_from_deg": 295.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5225,7 +5225,7 @@
             "wind_from_deg": 273.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5258,7 +5258,7 @@
             "wind_from_deg": 285.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5291,7 +5291,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5324,7 +5324,7 @@
             "wind_from_deg": 272.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5357,7 +5357,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5390,7 +5390,7 @@
             "wind_from_deg": 272.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5423,7 +5423,7 @@
             "wind_from_deg": 285.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5456,7 +5456,7 @@
             "wind_from_deg": 273.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5489,7 +5489,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5555,7 +5555,7 @@
             "wind_from_deg": 305.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5588,7 +5588,7 @@
             "wind_from_deg": 263.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5621,7 +5621,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5687,7 +5687,7 @@
             "wind_from_deg": 266.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5720,7 +5720,7 @@
             "wind_from_deg": 266.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5753,7 +5753,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5786,7 +5786,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5819,7 +5819,7 @@
             "wind_from_deg": 291.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5885,7 +5885,7 @@
             "wind_from_deg": 266.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5918,7 +5918,7 @@
             "wind_from_deg": 290.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5951,7 +5951,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -5984,7 +5984,7 @@
             "wind_from_deg": 272.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6017,7 +6017,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6050,7 +6050,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6083,7 +6083,7 @@
             "wind_from_deg": 266.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6116,7 +6116,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6149,7 +6149,7 @@
             "wind_from_deg": 263.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6182,7 +6182,7 @@
             "wind_from_deg": 273.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6215,7 +6215,7 @@
             "wind_from_deg": 290.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6248,7 +6248,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6281,7 +6281,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6314,7 +6314,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6347,7 +6347,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6380,7 +6380,7 @@
             "wind_from_deg": 295.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6413,7 +6413,7 @@
             "wind_from_deg": 272.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6446,7 +6446,7 @@
             "wind_from_deg": 286.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6479,7 +6479,7 @@
             "wind_from_deg": 262.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6545,7 +6545,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6578,7 +6578,7 @@
             "wind_from_deg": 256.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6611,7 +6611,7 @@
             "wind_from_deg": 285.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6644,7 +6644,7 @@
             "wind_from_deg": 263.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6677,7 +6677,7 @@
             "wind_from_deg": 266.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6743,7 +6743,7 @@
             "wind_from_deg": 272.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6776,7 +6776,7 @@
             "wind_from_deg": 260.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6809,7 +6809,7 @@
             "wind_from_deg": 263.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6842,7 +6842,7 @@
             "wind_from_deg": 256.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6875,7 +6875,7 @@
             "wind_from_deg": 273.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6908,7 +6908,7 @@
             "wind_from_deg": 263.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6941,7 +6941,7 @@
             "wind_from_deg": 262.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -6974,7 +6974,7 @@
             "wind_from_deg": 269.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7007,7 +7007,7 @@
             "wind_from_deg": 280.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7040,46 +7040,13 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
           "requires_signoff": true,
           "priority": 0.2537,
           "rank": 114
-        },
-        {
-          "id": "A02040",
-          "node": "rajkot-17",
-          "source": "road_dust",
-          "lever": "vacuum_sweeping",
-          "owner": "ward_sanitation_supervisor",
-          "dispatched_at": "2026-07-30 18:00:00",
-          "recheck_at": "2026-07-30 19:52:30",
-          "trigger_value": 32.26386406403643,
-          "trigger_sigma": 2.910801448255089,
-          "threshold": 15.0,
-          "evidence": {
-            "posterior": {
-              "construction": 0.0,
-              "open_burning": 0.0,
-              "road_dust": 0.9161,
-              "secondary": 0.0001,
-              "traffic_combustion": 0.0,
-              "mixed": 0.0108,
-              "regional_background": 0.073
-            },
-            "coarse_ratio": 0.613,
-            "wind_from_deg": 326.0,
-            "lever_effect_pct": 24.0,
-            "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
-            "gate_min_posterior": 0.45,
-            "provenance": "digital-twin"
-          },
-          "requires_signoff": true,
-          "priority": 0.2531,
-          "rank": 115
         },
         {
           "id": "A05326",
@@ -7106,7 +7073,40 @@
             "wind_from_deg": 262.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
+            "gate_min_posterior": 0.45,
+            "provenance": "digital-twin"
+          },
+          "requires_signoff": true,
+          "priority": 0.2532,
+          "rank": 115
+        },
+        {
+          "id": "A02040",
+          "node": "rajkot-17",
+          "source": "road_dust",
+          "lever": "vacuum_sweeping",
+          "owner": "ward_sanitation_supervisor",
+          "dispatched_at": "2026-07-30 18:00:00",
+          "recheck_at": "2026-07-30 19:52:30",
+          "trigger_value": 32.26386406403643,
+          "trigger_sigma": 2.910801448255089,
+          "threshold": 15.0,
+          "evidence": {
+            "posterior": {
+              "construction": 0.0,
+              "open_burning": 0.0,
+              "road_dust": 0.9161,
+              "secondary": 0.0001,
+              "traffic_combustion": 0.0,
+              "mixed": 0.0108,
+              "regional_background": 0.073
+            },
+            "coarse_ratio": 0.613,
+            "wind_from_deg": 326.0,
+            "lever_effect_pct": 24.0,
+            "lever_half_life_min": 150.0,
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7139,7 +7139,7 @@
             "wind_from_deg": 273.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7172,7 +7172,7 @@
             "wind_from_deg": 262.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7238,7 +7238,7 @@
             "wind_from_deg": 262.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7337,7 +7337,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7370,7 +7370,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7403,7 +7403,7 @@
             "wind_from_deg": 300.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7469,7 +7469,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7535,7 +7535,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7634,7 +7634,7 @@
             "wind_from_deg": 274.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7832,7 +7832,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -7865,7 +7865,7 @@
             "wind_from_deg": 263.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8096,7 +8096,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8129,7 +8129,7 @@
             "wind_from_deg": 266.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8294,7 +8294,7 @@
             "wind_from_deg": 263.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8327,7 +8327,7 @@
             "wind_from_deg": 285.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8426,7 +8426,7 @@
             "wind_from_deg": 272.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8459,7 +8459,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8525,7 +8525,7 @@
             "wind_from_deg": 273.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -8558,7 +8558,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -9020,7 +9020,7 @@
             "wind_from_deg": 271.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -9053,7 +9053,7 @@
             "wind_from_deg": 285.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -9086,7 +9086,7 @@
             "wind_from_deg": 256.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -9614,7 +9614,7 @@
             "wind_from_deg": 326.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -9746,7 +9746,7 @@
             "wind_from_deg": 258.0,
             "lever_effect_pct": 24.0,
             "lever_half_life_min": 150.0,
-            "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+            "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
             "gate_min_posterior": 0.45,
             "provenance": "digital-twin"
           },
@@ -9923,7 +9923,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -9963,7 +9963,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10003,7 +10003,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10043,7 +10043,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10083,7 +10083,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10123,7 +10123,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10163,7 +10163,7 @@
         "wind_from_deg": 258.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10203,7 +10203,7 @@
         "wind_from_deg": 258.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10243,7 +10243,7 @@
         "wind_from_deg": 258.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10283,7 +10283,7 @@
         "wind_from_deg": 258.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10323,7 +10323,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10363,7 +10363,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10403,7 +10403,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10443,7 +10443,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10483,7 +10483,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10523,7 +10523,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10563,7 +10563,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10603,7 +10603,7 @@
         "wind_from_deg": 258.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10643,7 +10643,7 @@
         "wind_from_deg": 258.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },
@@ -10683,7 +10683,7 @@
         "wind_from_deg": 251.0,
         "lever_effect_pct": 24.0,
         "lever_half_life_min": 150.0,
-        "lever_source": "AIRUSE LIFE11 ENV/ES/584 Report 15 (2016)",
+        "lever_source": "Chou et al., Int. J. Environ. Pollut. 31:431 (2007) doi:10.1504/ijep.2007.016507",
         "gate_min_posterior": 0.45,
         "provenance": "digital-twin"
       },

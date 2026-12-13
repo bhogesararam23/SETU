@@ -93,10 +93,13 @@ sources:
 
   secondary:
     label: Secondary inorganic aerosol and regional transport
-    # Fine, humidity-driven and imported. 84% of Delhi's winter secondary
-    # inorganic aerosol arrives from more than 30 km away (AQuaIM/DPCC, 2023),
-    # and secondary ions were 26-32% of winter PM2.5 in the same and the
-    # earlier ARAI/CPCB receptor work.
+    # Fine, humidity-driven and largely imported. A Delhi government
+    # source-apportionment report (AQuaIM/DPCC, 2023) is quoted for 84% of
+    # winter secondary inorganic aerosol arriving from beyond 30 km; the report
+    # could not be retrieved to check the wording, so the figure is recorded as
+    # quoted and nothing in the design depends on its exact value. Secondary ions
+    # were 26-32% of winter PM2.5 in the ARAI/CPCB receptor work as cited here;
+    # that range is likewise not independently verified.
     #
     # Deliberately marked NOT actionable locally. Recommending a sweep to fix
     # advection is the single most expensive mistake a system like this can
@@ -112,8 +115,7 @@ sources:
     channels_simulated: [upwind_excess]
     corroborates: upwind_node_excess
     actionable_locally: false
-    # Secondary ions were 26-32% of winter PM2.5 in the ARAI/CPCB receptor
-    # work, with 84% of it arriving from beyond 30 km.
+    # Quoted range from the receptor work cited above; not independently verified.
     published_share: [0.10, 0.40]
 
   traffic_combustion:
