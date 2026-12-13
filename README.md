@@ -106,7 +106,9 @@ over 1,772 hours of real Rajkot background:| | Raw sensor | Calibrated |
   0.837 above a 0.60 posterior, on 66.7% of hours. The model declines to name a
   source on 53.3% of hours rather than guessing, and 84.3% of the hours the twin
   labelled background or mixed stay unnamed — the reject class is what keeps the
-  other numbers from being confabulation. Coefficient signs are scored against
+  other numbers from being confabulation. That holds for the twin's own background;
+  on a twin with nothing injected the model names a source on 51% of hours
+  (`results/STUDY.md` section 5), so abstention here is not detection of absence. Coefficient signs are scored against
   every published direction the grid can test, and 15 of 25 agree; the 10 that
   do not are in the report rather than tuned away.
 - **Forecast** — pooled skill against persistence is −0.028 / −0.092 / −0.016 at 1/3/6 h. The model loses to persistence across the full evaluation window; only the nearest walk-forward fold is positive. See `results/VALIDATION.md` for the decay curve and under-nominal forecast interval coverage.
