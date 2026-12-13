@@ -85,7 +85,10 @@ def write(results: dict[str, object], directory: Path = RESULTS_DIR) -> list[Pat
                         encoding="utf-8")
         written.append(path)
     md = directory / "STUDY.md"
-    md.write_text(render(results), encoding="utf-8")
+    # Rendered from what was just written, not from the in-memory dict: JSON is
+    # stored with sorted keys, and the report must be a pure function of the
+    # committed files or it cannot be regenerated from them.
+    md.write_text(render(load(directory)), encoding="utf-8")
     written.append(md)
     return written
 
