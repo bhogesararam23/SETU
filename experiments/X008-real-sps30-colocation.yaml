@@ -1,6 +1,6 @@
 id: X008
 title: Do the calibration conclusions hold on real SPS30 sensors against a reference monitor?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   Every calibration result so far is against a simulator. An open dataset holds
@@ -40,3 +40,20 @@ boundaries:
   - Only PM2.5 mass, RH and temperature are available: no size bins, no coarse channel, no gases. It validates the calibration layer and nothing about attribution or response.
   - The reference is a regulatory monitor at one site; sensor placement relative to it is not described in the data.
   - Does not estimate performance in India or at high concentration.
+results: [results/study/realdata.json]
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/realdata.json humidity_lowers_mae_sensors = 5 of 5; mean MAE 27.7 against 44.3 raw"
+  H2:
+    result: falsified
+    evidence: "results/study/realdata.json contrasts; linear minus raw -33.7 (p_holm 0.1875) and linear minus humidity -17.2 (p_holm 0.25), not significant after Holm, so the registered criterion is met. Interpretation: this is a flaw in the registration, not evidence against the direction. With 5 sensors the exact test cannot return p below 0.0625, so no contrast could survive Holm over 3 (minimum 0.1875). Linear beat raw on all 5 sensors and humidity-only on 3 of 5"
+  H3:
+    result: falsified
+    evidence: "results/study/realdata.json boosted_over_linear_mae = 1.205; the boosted model's mean MAE exceeds the linear model's by 20.5%, above the registered 10%. Fitted on a few hundred hours per fold with three inputs, the flexible model does not help"
+  H4:
+    result: supported
+    evidence: "results/study/realdata.json humidity_over_raw_mae_ratio = 0.715, nearer the Mie twin (0.590) than the base twin (0.363)"
+  H5:
+    result: falsified
+    evidence: "results/study/realdata.json linear_meets_epa_sensors = 0 of 5; pooled out-of-sample R^2 for the linear model is 0.04 to 0.25 (all five fail the R^2, slope and intercept targets; slopes 0.11 to 0.39 against a required 0.65 to 1.35). The dataset does not state that the units were physically co-located with the reference, so part of this may be spatial separation rather than sensor error"
