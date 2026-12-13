@@ -80,6 +80,8 @@ TAGS = [
     {"name": "attribution", "description": "Source posteriors: importance, calibration, signatures."},
     {"name": "evidence", "description": "One folder-ready record per dispatch."},
     {"name": "validation", "description": "The run-wide report numbers, including the failures."},
+    {"name": "field", "description": "Live operation: node ingest, fleet state, dispatches and human sign-off."},
+    {"name": "ops", "description": "Liveness and readiness for the process manager."},
 ]
 
 
@@ -397,7 +399,9 @@ def _clamp(value: int, low: int, high: int) -> int:
     return max(low, min(int(value), high))
 
 
-def build_app(site_name: str = "rajkot") -> FastAPI:
+def build_app(site_name: str = "rajkot", field: Any = None) -> FastAPI:
+    """`field` is a `FieldServices`; without it the service is the read-only
+    console over a completed run, exactly as before."""
     site = load_site(site_name)
     table = load_action_table()
     nodes = build_lattice(site)
@@ -706,6 +710,31 @@ def build_app(site_name: str = "rajkot") -> FastAPI:
     def get_quality():
         return _quality(_load_results(site_name))
 
+    if field is not None:
+        from . import field as field_api
+        field_api.register(app, field)
+        _guard_legacy_routes(app, field)
+
+    @app.get("/healthz", tags=["ops"], summary="Liveness: the process is up")
+    def healthz():
+        return {"ok": True}
+
+    @app.get("/readyz", tags=["ops"],
+             summary="Readiness: the store opens and the cycle is current",
+             responses={503: {"description": "Not ready to serve."}})
+    def readyz():
+        if field is None:
+            return {"ok": True, "mode": "console"}
+        checks = {"store": field.store.integrity() == "ok"}
+        last = field.store.last_cycle()
+        checks["cycle_recorded"] = last is not None
+        ok = checks["store"]
+        body = {"ok": ok, "mode": "field", "checks": checks,
+                "last_cycle": None if last is None else last["at"]}
+        if not ok:
+            return JSONResponse(status_code=503, content=body)
+        return body
+
     if DASHBOARD_DIR.exists():
         # no-store, deliberately. The console is edited between local development
         # iterations, and a browser holding an old app.js against a changed API
@@ -716,3 +745,36 @@ def build_app(site_name: str = "rajkot") -> FastAPI:
                   NoStoreStaticFiles(directory=str(DASHBOARD_DIR)),
                   name="static")
     return app
+
+
+#: Paths that stay open when operator auth is configured: the page itself holds
+#: no data, and the process manager must be able to probe liveness.
+_OPEN_PATHS = {"/", "/healthz", "/readyz", "/docs", "/redoc", "/openapi.json"}
+
+
+def _guard_legacy_routes(app: FastAPI, field: Any) -> None:
+    """Put the older read-only `/api/*` routes behind the viewer role.
+
+    Done as one middleware rather than a dependency per route so a route added
+    later cannot be forgotten. `/api/v1/*` guards itself (ingest uses a device
+    token, not a bearer).
+    """
+    if not field.auth_required:
+        return
+
+    @app.middleware("http")
+    async def _require_operator(request: Request, call_next: Callable):
+        path = request.url.path
+        if (path.startswith("/api/") and not path.startswith("/api/v1/")
+                and path not in _OPEN_PATHS):
+            from ..field.auth import bearer
+            if field.operators.authenticate(
+                    bearer(request.headers.get("authorization"))) is None:
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "a valid operator token is required",
+                             "code": "unauthorized",
+                             "hint": "Send `Authorization: Bearer <token>`."},
+                    headers={"Cache-Control": "no-store",
+                             "WWW-Authenticate": "Bearer"})
+        return await call_next(request)
