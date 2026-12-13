@@ -1,0 +1,42 @@
+id: X004
+title: Do the headline numbers survive a different draw of the twin?
+status: measured
+registration: retrospective
+registration_note: Designed after the committed run, which used one seed.
+question: >-
+  Rerunning the full pipeline under five twin seeds, do the headline metrics
+  keep their sign and rough size?
+hypotheses:
+  - id: H1
+    statement: Forecast skill against persistence is positive at 1, 3 and 6 h in every seed.
+    falsified_if: Skill is not positive at some horizon in some seed.
+  - id: H2
+    statement: Attribution accuracy is distinguishable from chance (0.20).
+    falsified_if: The bootstrap interval over seeds includes 0.20.
+  - id: H3
+    statement: Calibration reduces MAE in every seed.
+    falsified_if: Any seed has post-calibration MAE at or above the raw MAE.
+unit_of_inference: twin seed
+analysis:
+  design: 5 seeds (20261010, 7, 19, 101, 2027), 12 nodes each, same background snapshot
+  interval: percentile bootstrap over seeds, 4000 draws
+  correction: none; three single hypotheses reported separately
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only robustness
+results: [results/study/robustness.json, results/study/provenance.json]
+boundaries:
+  - Replicates differ only in the twin's randomness; the weather is the same snapshot every time.
+  - With 5 seeds an interval over seeds is wide and coarse; it is a check on fragility, not a variance estimate.
+  - Does not estimate how a real fleet differs from the simulation.
+outcomes:
+  H1:
+    result: falsified
+    evidence: results/study/robustness.json forecast_skill_positive_in_every_seed; 3 h is negative in at least one seed (min -0.018)
+  H2:
+    result: supported
+    evidence: results/study/robustness.json metrics.attribution_accuracy; mean 0.594 (0.541 to 0.657)
+  H3:
+    result: supported
+    evidence: results/study/robustness.json per_seed; calibration_mae_after below calibration_mae_before in all 5 seeds

@@ -1,0 +1,44 @@
+id: X002
+title: Which inputs carry source attribution, and does the classifier beat the rule it replaces?
+status: measured
+registration: retrospective
+registration_note: Designed after the headline attribution accuracy was known.
+question: >-
+  On the same chronological split, what does each input group contribute, and
+  does the learned classifier beat the majority class and a fixed coarse/fine
+  threshold tuned in the rule's favour?
+hypotheses:
+  - id: H1
+    statement: The full classifier beats both the majority class and the fixed threshold rule.
+    falsified_if: Either paired contrast is not significant after Holm over the family of 7, or has the opposite sign.
+  - id: H2
+    statement: Removing the size-fraction channels lowers accuracy.
+    falsified_if: The paired contrast is not significant after Holm, or the full model is not better.
+  - id: H3
+    statement: Removing the time-of-day inputs lowers accuracy.
+    falsified_if: The full model is not better than the model without them.
+unit_of_inference: node
+analysis:
+  design: chronological 60/40 split across nodes; a removed group is held at zero
+  test: paired sign-flip over nodes (exact, 2^16 assignments)
+  family: all 7 contrasts of the full model against a variant or baseline
+  correction: Holm, alpha 0.05
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only attribution
+results: [results/study/attribution.json, results/study/provenance.json]
+boundaries:
+  - Labels are the twin's injected sources; accuracy is recovery of a known signal, not agreement with a receptor study.
+  - Accuracy is the argmax over named sources only and is not comparable to the headline in results/VALIDATION.md, which also lets the model choose reject classes.
+  - Does not estimate the sim-to-real gap.
+outcomes:
+  H1:
+    result: supported
+    evidence: results/study/attribution.json contrasts full_minus_majority_class (+0.349) and full_minus_fixed_threshold_rule (+0.403), both significant after Holm over 7
+  H2:
+    result: supported
+    evidence: results/study/attribution.json contrasts full_minus_without_size_fraction (+0.074, significant after Holm)
+  H3:
+    result: falsified
+    evidence: results/study/attribution.json contrasts full_minus_without_time_of_day (-0.020; the full model is worse, significant after Holm)

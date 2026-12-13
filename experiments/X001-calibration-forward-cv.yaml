@@ -1,0 +1,42 @@
+id: X001
+title: Does the calibration generalise forward in time, and beat cheaper corrections?
+status: measured
+registration: retrospective
+registration_note: >-
+  Designed after the single 60/40 split in results/validation.json had been
+  seen; the folds, methods and node set were fixed before this study ran, but
+  not before the headline number it extends.
+question: >-
+  Fitted on the past and scored on the next block, does the boosted calibration
+  have lower error than the raw sensor, a humidity-only correction and a linear
+  correction, and is its 10th-90th interval calibrated out of sample?
+hypotheses:
+  - id: H1
+    statement: The boosted model has lower per-node MAE than each of raw, humidity and linear.
+    falsified_if: The Holm-adjusted paired sign-flip test over nodes does not reject for any one of the three contrasts, or the sign reverses.
+  - id: H2
+    statement: Out-of-sample interval coverage is within 0.75-0.85 for a nominal 0.80.
+    falsified_if: The bootstrap interval for coverage lies entirely outside 0.75-0.85.
+unit_of_inference: node
+analysis:
+  design: expanding-window folds (5 per node, minimum training fraction 0.4); dead benches excluded
+  test: paired sign-flip over nodes (exact, 2^14 assignments)
+  family: [boosted_minus_raw_mae, boosted_minus_humidity_mae, boosted_minus_linear_mae]
+  correction: Holm, alpha 0.05
+  interval: percentile bootstrap over nodes, 4000 draws, seed 20261010
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only calibration
+results: [results/study/calibration.json, results/study/provenance.json]
+boundaries:
+  - Reference is the digital twin's ground truth, so EPA performance targets describe the algorithm, not an instrument.
+  - The twin's sensor model is nearly invertible, so absolute errors are an upper bound on what a real unit gives.
+  - Does not estimate between-seed variance (see X004) or the transfer to a node that never saw a reference.
+outcomes:
+  H1:
+    result: supported
+    evidence: results/study/calibration.json contrasts; all three significant after Holm over 3 (p_holm 0.000366, at the exact-test floor)
+  H2:
+    result: inconclusive
+    evidence: results/study/calibration.json methods.boosted.coverage; mean 0.849 (0.844 to 0.855), the interval straddles the upper edge 0.85
