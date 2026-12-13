@@ -1,0 +1,1888 @@
+[
+ {
+  "key": "alshetty2022vehicular",
+  "doi": "10.1016/j.apr.2021.101256",
+  "title": "Impact of vehicular movement on road dust resuspension and spatiotemporal distribution of particulate matter during construction activities",
+  "authors": [
+   "Alshetty, Dheeraj",
+   "Nagendra, S.M. Shiva"
+  ],
+  "year": 2022,
+  "venue": "Atmospheric Pollution Research",
+  "volume": "13",
+  "issue": "1",
+  "pages": "101256",
+  "topic": "Delhi road dust resuspension",
+  "relevance": "Studies vehicle-induced road dust resuspension and PM distribution during construction in Delhi; relevant to coarse street-level dust sources.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "angelopoulos2023_conformal_intro",
+  "doi": "10.1561/2200000101",
+  "title": "Conformal Prediction: A Gentle Introduction",
+  "authors": [
+   "Angelopoulos, Anastasios N.",
+   "Bates, Stephen"
+  ],
+  "year": 2023,
+  "venue": "Foundations and Trends® in Machine Learning",
+  "volume": "16",
+  "issue": "4",
+  "pages": "494-591",
+  "topic": "conformal prediction",
+  "relevance": "Gentle introduction to conformal prediction for distribution-free uncertainty sets.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "antismoggun2025_design",
+  "doi": "10.1109/esci63694.2025.10988127",
+  "title": "Design and Deployment of Anti-smog Gun for clean air in Urban areas",
+  "authors": [
+   "Sri, Challa Charitha",
+   "Sumalatha, A",
+   "Babu, Neela Victor",
+   "Rani, K Sudha",
+   "Aravind, Gorantla",
+   "Lokesh, Gummadi",
+   "Nikhitha, Kurapati"
+  ],
+  "year": 2025,
+  "venue": "2025 International Conference on Emerging Smart Computing and Informatics (ESCI)",
+  "volume": null,
+  "issue": null,
+  "pages": "1-7",
+  "topic": "smog towers and anti-smog guns",
+  "relevance": "Design and deployment of an anti-smog gun for urban air; the Crossref record shows no effectiveness metric.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "babusaheer2025_dt_review",
+  "doi": "10.1007/s44274-025-00412-6",
+  "title": "Systematic review of air quality modeling in digital twins for sustainable green cities",
+  "authors": [
+   "Babu Saheer, Lakshmi",
+   "Garbagna, Lorenzo",
+   "Sasidharan, Manu"
+  ],
+  "year": 2025,
+  "venue": "Discover Environment",
+  "volume": "3",
+  "issue": "1",
+  "pages": null,
+  "topic": "digital twins and synthetic-data validation",
+  "relevance": "Systematic review of air-quality modelling in digital twins for urban decision-making.",
+  "finding": "This systematic review critically evaluates 100 peer-reviewed studies and 17 real-world case applications published between 2018 and 2024 (Crossref abstract).",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "barber2023_conformal_nonexchangeable",
+  "doi": "10.1214/23-aos2276",
+  "title": "Conformal prediction beyond exchangeability",
+  "authors": [
+   "Barber, Rina Foygel",
+   "Candès, Emmanuel J.",
+   "Ramdas, Aaditya",
+   "Tibshirani, Ryan J."
+  ],
+  "year": 2023,
+  "venue": "The Annals of Statistics",
+  "volume": "51",
+  "issue": "2",
+  "pages": "816-845",
+  "topic": "conformal prediction",
+  "relevance": "Conformal prediction beyond exchangeability using weighted quantiles and randomisation, including for time-ordered data.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "barkjohn2021",
+  "doi": "10.5194/amt-14-4617-2021",
+  "title": "Development and application of a United States-wide correction for PM 2.5 data collected with the PurpleAir sensor",
+  "authors": [
+   "Barkjohn, Karoline K.",
+   "Gantt, Brett",
+   "Clements, Andrea L."
+  ],
+  "year": 2021,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "14",
+  "issue": "6",
+  "pages": "4617-4637",
+  "topic": "US-wide PurpleAir correction",
+  "relevance": "Gives a national, RH-aware correction with published RMSE, so the decision layer can set a prior bias and error for PurpleAir readings outside co-location sites.",
+  "finding": "Raw PurpleAir data overestimate PM2.5 by about 40 % in most parts of the US; the final correction reduces RMSE from 8 to 3 ug/m3 (mean FRM/FEM 9 ug/m3).",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "bohren1983",
+  "doi": null,
+  "title": "Absorption and Scattering of Light by Small Particles",
+  "authors": [
+   "Bohren, Craig F.",
+   "Huffman, Donald R."
+  ],
+  "year": 1983,
+  "venue": "Wiley",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "optical particle counter physics",
+  "relevance": "Standard reference for the Mie solution implemented by the simulation library.",
+  "finding": "",
+  "verified": {
+   "method": "manual; book, ISBN 9780471293408",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "bousiotis2024ssrn",
+  "doi": "10.2139/ssrn.4909873",
+  "title": "Pinpointing Sources of Pollution Using Citizen Science and Hyperlocal Low-Cost Mobile Source Apportionment",
+  "authors": [
+   "Bousiotis, Dimitrios",
+   "Damayanti, Seny",
+   "Baruah, Arunik",
+   "Bigi, Alessandro",
+   "beddows, d",
+   "Harrison, Roy  M.",
+   "Pope, Francis"
+  ],
+  "year": 2024,
+  "venue": "Elsevier BV (posted-content)",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "Hyperlocal low-cost mobile source apportionment (preprint)",
+  "relevance": "Mobile low-cost sensor measurements from citizen scientists to pinpoint local vs regional sources in Birmingham; relevant to sensor-based source naming but a preprint.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "cameron2008_cluster_bootstrap",
+  "doi": "10.1162/rest.90.3.414",
+  "title": "Bootstrap-Based Improvements for Inference with Clustered Errors",
+  "authors": [
+   "Cameron, A. Colin",
+   "Gelbach, Jonah B.",
+   "Miller, Douglas L."
+  ],
+  "year": 2008,
+  "venue": "Review of Economics and Statistics",
+  "volume": "90",
+  "issue": "3",
+  "pages": "414-427",
+  "topic": "cluster-robust and cluster bootstrap inference",
+  "relevance": "Bootstrap-based inference with clustered errors (pairs cluster and wild bootstraps).",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "cameron2015_cluster_robust_guide",
+  "doi": "10.3368/jhr.50.2.317",
+  "title": "A Practitioner’s Guide to Cluster-Robust Inference",
+  "authors": [
+   "Colin Cameron, A.",
+   "Miller, Douglas L."
+  ],
+  "year": 2015,
+  "venue": "Journal of Human Resources",
+  "volume": "50",
+  "issue": "2",
+  "pages": "317-372",
+  "topic": "cluster-robust and cluster bootstrap inference",
+  "relevance": "Practitioner's guide to cluster-robust inference.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "campmier2023",
+  "doi": "10.5194/amt-16-4357-2023",
+  "title": "Seasonally optimized calibrations improve low-cost sensor performance: long-term field evaluation of PurpleAir sensors in urban and rural India",
+  "authors": [
+   "Campmier, Mark Joseph",
+   "Gingrich, Jonathan",
+   "Singh, Saumya",
+   "Baig, Nisar",
+   "Gani, Shahzad",
+   "Upadhya, Adithi",
+   "Agrawal, Pratyush",
+   "Kushwaha, Meenakshi",
+   "Mishra, Harsh Raj",
+   "Pillarisetti, Ajay",
+   "Vakacherla, Sreekanth",
+   "Pathak, Ravi Kant",
+   "Apte, Joshua S."
+  ],
+  "year": 2023,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "16",
+  "issue": "19",
+  "pages": "4357-4374",
+  "topic": "India field calibration (Delhi, Hamirpur, Bangalore)",
+  "relevance": "Gives seasonally varying local calibrations in India, showing a single national model may not transfer and that seasonal terms belong in the calibration state.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "carslaw2012openair",
+  "doi": "10.1016/j.envsoft.2011.09.008",
+  "title": "openair — An R package for air quality data analysis",
+  "authors": [
+   "Carslaw, David C.",
+   "Ropkins, Karl"
+  ],
+  "year": 2012,
+  "venue": "Environmental Modelling &amp; Software",
+  "volume": "27-28",
+  "issue": null,
+  "pages": "52-61",
+  "topic": "Wind/directional analysis (openair)",
+  "relevance": "Primary citation for the openair R package used for polar and bivariate analyses of wind and pollutant data.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "carslaw2013polar",
+  "doi": "10.1016/j.envsoft.2012.09.005",
+  "title": "Characterising and understanding emission sources using bivariate polar plots and k-means clustering",
+  "authors": [
+   "Carslaw, David C.",
+   "Beevers, Sean D."
+  ],
+  "year": 2013,
+  "venue": "Environmental Modelling &amp; Software",
+  "volume": "40",
+  "issue": null,
+  "pages": "325-329",
+  "topic": "Wind/directional analysis (polar plots)",
+  "relevance": "Introduces bivariate polar plots with k-means clustering to identify emission source directions and speeds; directly applicable to naming a street-level source from wind.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "carslaw2014cleanair",
+  "doi": "10.17159/caj/2014/24/2.7071",
+  "title": "Modern tools for air quality data analysis – openair",
+  "authors": [
+   "Carslaw, D."
+  ],
+  "year": 2014,
+  "venue": "Clean Air Journal",
+  "volume": "24",
+  "issue": "2",
+  "pages": "4-5",
+  "topic": "Wind/directional analysis (openair)",
+  "relevance": "Overview of openair tools for air quality data analysis, useful for implementing polar analyses.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "caseiro2024",
+  "doi": "10.1039/d4ea00086b",
+  "title": "Particle number size distribution evaluation of Plantower PMS5003 low-cost PM sensors – a field experiment",
+  "authors": [
+   "Caseiro, Alexandre",
+   "Schmitz, Seán",
+   "von Schneidemesser, Erika"
+  ],
+  "year": 2024,
+  "venue": "Environmental Science: Atmospheres",
+  "volume": "4",
+  "issue": "10",
+  "pages": "1183-1194",
+  "topic": "PMS5003 size distribution field evaluation",
+  "relevance": "Shows PMS5003 number-size agreement with a reference varies over orders of magnitude, so size-bin outputs need separate uncertainty from mass.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "chen2024_adaptive_gcrn_aq",
+  "doi": "10.1038/s41598-024-55060-2",
+  "title": "An adaptive adjacency matrix-based graph convolutional recurrent network for air quality prediction",
+  "authors": [
+   "Chen, Quanchao",
+   "Ding, Ruyan",
+   "Mo, Xinyue",
+   "Li, Huan",
+   "Xie, Linxuan",
+   "Yang, Jiayu"
+  ],
+  "year": 2024,
+  "venue": "Scientific Reports",
+  "volume": "14",
+  "issue": "1",
+  "pages": null,
+  "topic": "spatiotemporal PM forecasting (GNN)",
+  "relevance": "Adaptive adjacency-matrix graph convolutional recurrent network for hourly PM2.5, PM10 and O3 prediction at Beijing stations.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "chou2007_sweeping_washing",
+  "doi": "10.1504/ijep.2007.016507",
+  "title": "Evaluation of street sweeping and washing to reduce ambient PM10",
+  "authors": [
+   "Chou, Chih Mei",
+   "Chang, Yu Min",
+   "Lin, Wen Yinn",
+   "Tseng, Chao Heng",
+   "Chen, Luke"
+  ],
+  "year": 2007,
+  "venue": "International Journal of Environment and Pollution",
+  "volume": "31",
+  "issue": "3/4",
+  "pages": "431",
+  "topic": "road sweeping and washing",
+  "relevance": "Measured sweeping-alone and sweeping-plus-washing effects on ambient PM10 on Taiwanese streets.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "chow1990_regenerative_sweeping",
+  "doi": "10.1080/10473289.1990.10466759",
+  "title": "Evaluation of Regenerative-air Vacuum Street Sweeping on Geological Contributions to PM10",
+  "authors": [
+   "Chow, Judith C.",
+   "Watson, John G.",
+   "Egami, Richard T.",
+   "Frazier, Clifton A.",
+   "Lu, Zhiqiang",
+   "Goodrich, Andrew",
+   "Bird, Alison"
+  ],
+  "year": 1990,
+  "venue": "Journal of the Air &amp; Waste Management Association",
+  "volume": "40",
+  "issue": "8",
+  "pages": "1134-1142",
+  "topic": "road sweeping and washing",
+  "relevance": "Field test of regenerative-air vacuum street sweeping and its effect on geological contributions to PM10.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "crilley2018",
+  "doi": "10.5194/amt-11-709-2018",
+  "title": "Evaluation of a low-cost optical particle counter (Alphasense OPC-N2) for ambient air monitoring",
+  "authors": [
+   "Crilley, Leigh R.",
+   "Shaw, Marvin",
+   "Pound, Ryan",
+   "Kramer, Louisa J.",
+   "Price, Robin",
+   "Young, Stuart",
+   "Lewis, Alastair C.",
+   "Pope, Francis D."
+  ],
+  "year": 2018,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "11",
+  "issue": "2",
+  "pages": "709-720",
+  "topic": "OPC-N2 evaluation, humidity, inter-unit precision",
+  "relevance": "Quantifies unit-to-unit precision and a high-RH artefact with a kappa-Kohler factor, both needed as inputs to a carried-uncertainty model.",
+  "finding": "Inter-unit precision for 14 OPC-N2 sensors of 22 +/- 13 % for PM10; RH correction brings measurements within 33 % of TEOM-FDMS; significant positive artefact above RH 85 %.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "crilley2020",
+  "doi": "10.5194/amt-13-1181-2020",
+  "title": "Effect of aerosol composition on the performance of low-cost optical particle counter correction factors",
+  "authors": [
+   "Crilley, Leigh R.",
+   "Singh, Ajit",
+   "Kramer, Louisa J.",
+   "Shaw, Marvin D.",
+   "Alam, Mohammed S.",
+   "Apte, Joshua S.",
+   "Bloss, William J.",
+   "Hildebrandt Ruiz, Lea",
+   "Fu, Pingqing",
+   "Fu, Weiqi",
+   "Gani, Shahzad",
+   "Gatari, Michael",
+   "Ilyinskaya, Evgenia",
+   "Lewis, Alastair C.",
+   "Ng'ang'a, David",
+   "Sun, Yele",
+   "Whitty, Rachel C. W.",
+   "Yue, Siyao",
+   "Young, Stuart",
+   "Pope, Francis D."
+  ],
+  "year": 2020,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "13",
+  "issue": "3",
+  "pages": "1181-1193",
+  "topic": "kappa-Kohler correction transferability across sites",
+  "relevance": "Shows the kappa value controls correction error across cities, so kappa should be a parameter with its own uncertainty in the decision layer.",
+  "finding": "Corrected OPC-N2 PM2.5 within 33 % of reference at all sites; literature kappa gives results within 50 %; correction needed at RH > 60 %.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "das2024_sweeping_effectiveness",
+  "doi": "10.1016/j.envint.2024.108697",
+  "title": "Examining the effectiveness of municipal street sweeping in removing road-deposited particles and metal(loid)s of respiratory health concern",
+  "authors": [
+   "Das, Sourav",
+   "Wiseman, Clare L.S."
+  ],
+  "year": 2024,
+  "venue": "Environment International",
+  "volume": "187",
+  "issue": null,
+  "pages": "108697",
+  "topic": "road sweeping and washing",
+  "relevance": "Examines the effectiveness of municipal street sweeping in removing road-deposited particles.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "delia2024",
+  "doi": "10.3390/s24092786",
+  "title": "Concept Drift Mitigation in Low-Cost Air Quality Monitoring Networks",
+  "authors": [
+   "D’Elia, Gerardo",
+   "Ferro, Matteo",
+   "Sommella, Paolo",
+   "Ferlito, Sergio",
+   "De Vito, Saverio",
+   "Di Francia, Girolamo"
+  ],
+  "year": 2024,
+  "venue": "Sensors",
+  "volume": "24",
+  "issue": "9",
+  "pages": "2786",
+  "topic": "Drift detection and calibration model update",
+  "relevance": "Triggers calibration model updates from a concept drift detector, the closest verified match to the drift-detection need; it does not confirm a CUSUM detector.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "desouza2022",
+  "doi": "10.5194/amt-15-6309-2022",
+  "title": "Calibrating networks of low-cost air quality sensors",
+  "authors": [
+   "deSouza, Priyanka",
+   "Kahn, Ralph",
+   "Stockman, Tehya",
+   "Obermann, William",
+   "Crawford, Ben",
+   "Wang, An",
+   "Crooks, James",
+   "Li, Jing",
+   "Kinney, Patrick"
+  ],
+  "year": 2022,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "15",
+  "issue": "21",
+  "pages": "6309-6328",
+  "topic": "Network calibration transfer",
+  "relevance": "Addresses whether co-location calibrations transfer to the rest of a network, the core question for a network-level calibration layer.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "diantonio2018",
+  "doi": "10.3390/s18092790",
+  "title": "Developing a Relative Humidity Correction for Low-Cost Sensors Measuring Ambient Particulate Matter",
+  "authors": [
+   "Di Antonio, Andrea",
+   "Popoola, Olalekan A. M.",
+   "Ouyang, Bin",
+   "Saffell, John",
+   "Jones, Roderic L."
+  ],
+  "year": 2018,
+  "venue": "Sensors",
+  "volume": "18",
+  "issue": "9",
+  "pages": "2790",
+  "topic": "Humidity correction, kappa-Kohler",
+  "relevance": "Shows a size-distribution kappa-Kohler correction versus a mass-based RH factor, which bears on how the humidity term's uncertainty should be propagated.",
+  "finding": "Correction reduced OPC overestimation from a factor of ~5 before correction to 1.05 after correction.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "dodge2019_show_your_work",
+  "doi": "10.18653/v1/d19-1224",
+  "title": "Show Your Work: Improved Reporting of Experimental Results",
+  "authors": [
+   "Dodge, Jesse",
+   "Gururangan, Suchin",
+   "Card, Dallas",
+   "Schwartz, Roy",
+   "Smith, Noah A."
+  ],
+  "year": 2019,
+  "venue": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+  "volume": null,
+  "issue": null,
+  "pages": "2185-2194",
+  "topic": "ML benchmark validity and reproducibility",
+  "relevance": "Argues for reporting expected validation performance across search budgets.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "efron1979_bootstrap",
+  "doi": "10.1214/aos/1176344552",
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "authors": [
+   "Efron, B."
+  ],
+  "year": 1979,
+  "venue": "The Annals of Statistics",
+  "volume": "7",
+  "issue": "1",
+  "pages": "1-26",
+  "topic": "cluster-robust and cluster bootstrap inference",
+  "relevance": "Introduces the bootstrap for estimating sampling distributions.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "epa2021pm25sensors",
+  "doi": null,
+  "title": "Performance Testing Protocols, Metrics, and Target Values for Fine Particulate Matter Air Sensors: Use in Ambient, Outdoor, Fixed Sites, Non-Regulatory Supplemental and Informational Monitoring Applications",
+  "authors": [
+   "U.S. Environmental Protection Agency"
+  ],
+  "year": 2021,
+  "venue": "EPA/600/R-20/280",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "sensor performance targets",
+  "relevance": "The R^2, slope, intercept and error targets the calibration study applies. Voluntary, and written for field evaluation against a reference monitor.",
+  "finding": "",
+  "verified": {
+   "method": "web search (EPA site), no DOI",
+   "date": "2026-12-13"
+  },
+  "url": "https://www.epa.gov/air-sensor-toolbox/air-sensor-performance-targets-and-testing-protocols"
+ },
+ {
+  "key": "espinozaguillen2025pm",
+  "doi": "10.1007/s10661-025-13696-1",
+  "title": "Identification of particulate matter (PM10 and PM2.5) sources using bivariate polar plots and k-means clustering in a South American megacity: Metropolitan Area of Lima-Callao, Peru",
+  "authors": [
+   "Espinoza-Guillen, José Abel",
+   "Alderete-Malpartida, Marleni Beatriz",
+   "Roncal-Romero, Franchesco David",
+   "Vilcanqui-Sarmiento, Joycy Claudia"
+  ],
+  "year": 2025,
+  "venue": "Environmental Monitoring and Assessment",
+  "volume": "197",
+  "issue": "3",
+  "pages": null,
+  "topic": "Bivariate polar plots and k-means for PM sources",
+  "relevance": "Applies bivariate polar plots with k-means clustering to PM10 and PM2.5 in a megacity; a template for coarse-fraction source identification with wind.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "field2007_cluster_bootstrap",
+  "doi": "10.1111/j.1467-9868.2007.00593.x",
+  "title": "Bootstrapping Clustered Data",
+  "authors": [
+   "Field, C. A.",
+   "Welsh, A. H."
+  ],
+  "year": 2007,
+  "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "69",
+  "issue": "3",
+  "pages": "369-390",
+  "topic": "cluster-robust and cluster bootstrap inference",
+  "relevance": "Bootstrap methods for one-way clustered data.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "grange2016polar",
+  "doi": "10.1016/j.atmosenv.2016.09.016",
+  "title": "Source apportionment advances using polar plots of bivariate correlation and regression statistics",
+  "authors": [
+   "Grange, Stuart K.",
+   "Lewis, Alastair C.",
+   "Carslaw, David C."
+  ],
+  "year": 2016,
+  "venue": "Atmospheric Environment",
+  "volume": "145",
+  "issue": null,
+  "pages": "128-134",
+  "topic": "Wind/directional analysis (polar statistics)",
+  "relevance": "Extends polar plots to bivariate correlation and regression statistics for source apportionment between pollutants.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "hagan2020physics",
+  "doi": "10.5194/amt-13-6343-2020",
+  "title": "Assessing the accuracy of low-cost optical particle sensors using a physics-based approach",
+  "authors": [
+   "Hagan, David H.",
+   "Kroll, Jesse H."
+  ],
+  "year": 2020,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "13",
+  "issue": "11",
+  "pages": "6343-6355",
+  "topic": "Low-cost optical sensor physics model",
+  "relevance": "Physics-based framework for error in low-cost optical particle sensors, explaining size-dependent and humidity-dependent bias.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "hodoli2023bivariate",
+  "doi": "10.1016/j.envpol.2022.120448",
+  "title": "Source identification with high-temporal resolution data from low-cost sensors using bivariate polar plots in urban areas of Ghana",
+  "authors": [
+   "Hodoli, C. Gameli",
+   "Coulon, F.",
+   "Mead, M.I."
+  ],
+  "year": 2023,
+  "venue": "Environmental Pollution",
+  "volume": "317",
+  "issue": null,
+  "pages": "120448",
+  "topic": "Low-cost sensors with bivariate polar plots",
+  "relevance": "Uses high-temporal-resolution low-cost sensor data with bivariate polar plots to identify urban sources; relevant to street-scale attribution with sensors.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "hojeily2025",
+  "doi": "10.1021/acsestair.5c00205",
+  "title": "A Network Calibration Approach Improves the Accuracy and Long-Term Stability of a Low-Cost Air Quality Mesonet in New York City",
+  "authors": [
+   "Hojeily, Ellie H.",
+   "Covert, Jason M.",
+   "Schwab, Margaret J.",
+   "Moore, Clover",
+   "Lu, Cheng-Hsuan",
+   "Bari, Md. Aynul",
+   "Miller, Scott D."
+  ],
+  "year": 2025,
+  "venue": "ACS ES&amp;T Air",
+  "volume": "3",
+  "issue": "1",
+  "pages": "58-72",
+  "topic": "Network-wide calibration and drift compensation",
+  "relevance": "Shows a network-wide calibration compensating sensor degradation and drift over long periods, a direct precedent for drift handling in a decision layer.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "holm1979",
+  "doi": null,
+  "title": "A simple sequentially rejective multiple test procedure",
+  "authors": [
+   "Holm, Sture"
+  ],
+  "year": 1979,
+  "venue": "Scandinavian Journal of Statistics",
+  "volume": "6",
+  "issue": "2",
+  "pages": "65-70",
+  "topic": "multiplicity",
+  "relevance": "The step-down correction applied to every declared family of contrasts.",
+  "finding": "",
+  "verified": {
+   "method": "manual; JSTOR 4615733, not in Crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "huang2025_global_local_graph",
+  "doi": "10.3390/rs17162750",
+  "title": "A Dynamic Global–Local Spatiotemporal Graph Framework for Multi-City PM2.5 Long-Term Forecasting",
+  "authors": [
+   "Huang, Yao",
+   "Zhu, Xianxun",
+   "Wang, Rui",
+   "Xie, Yanan",
+   "Fong, Simon"
+  ],
+  "year": 2025,
+  "venue": "Remote Sensing",
+  "volume": "17",
+  "issue": "16",
+  "pages": "2750",
+  "topic": "spatiotemporal PM forecasting (GNN)",
+  "relevance": "Dynamic global-local spatiotemporal graph framework for multi-city PM2.5 long-term forecasting.",
+  "finding": "MAE and RMSE decreased by 1.7665 and 1.8578, and FAR by 0.0312 (Crossref abstract; baseline not stated in the abstract).",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "inness2019cams",
+  "doi": "10.5194/acp-19-3515-2019",
+  "title": "The CAMS reanalysis of atmospheric composition",
+  "authors": [
+   "Inness, Antje",
+   "Ades, Melanie",
+   "Agustí-Panareda, Anna",
+   "Barré, Jérôme",
+   "Benedictow, Anna",
+   "Blechschmidt, Anne-Marlene",
+   "Dominguez, Juan Jose",
+   "Engelen, Richard",
+   "Eskes, Henk",
+   "Flemming, Johannes",
+   "Huijnen, Vincent",
+   "Jones, Luke",
+   "Kipling, Zak",
+   "Massart, Sebastien",
+   "Parrington, Mark",
+   "Peuch, Vincent-Henri",
+   "Razinger, Miha",
+   "Remy, Samuel",
+   "Schulz, Michael",
+   "Suttie, Martin"
+  ],
+  "year": 2019,
+  "venue": "Atmospheric Chemistry and Physics",
+  "volume": "19",
+  "issue": "6",
+  "pages": "3515-3556",
+  "topic": "CAMS reanalysis of atmospheric composition",
+  "relevance": "Describes the CAMS global aerosol and composition reanalysis, the basis for CAMS validation over India.",
+  "finding": "Abstract: dataset covers 2003–2016 and is extended by one year each year.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "jain2018pm10",
+  "doi": "10.1016/j.partic.2017.05.009",
+  "title": "Source apportionment of PM10 in Delhi, India using PCA/APCS, UNMIX and PMF",
+  "authors": [
+   "Jain, Srishti",
+   "Sharma, S.K.",
+   "Mandal, T.K.",
+   "Saxena, Mohit"
+  ],
+  "year": 2018,
+  "venue": "Particuology",
+  "volume": "37",
+  "issue": null,
+  "pages": "107-118",
+  "topic": "Delhi PMF and receptor modelling",
+  "relevance": "PCA/APCS, UNMIX and PMF source apportionment of PM10 in Delhi; receptor-model benchmark for Delhi-NCR.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "jain2020seasonal",
+  "doi": "10.1016/j.envpol.2020.114337",
+  "title": "Seasonal characteristics of aerosols (PM2.5 and PM10) and their source apportionment using PMF: A four year study over Delhi, India",
+  "authors": [
+   "Jain, Srishti",
+   "Sharma, S.K.",
+   "Vijayan, N.",
+   "Mandal, T.K."
+  ],
+  "year": 2020,
+  "venue": "Environmental Pollution",
+  "volume": "262",
+  "issue": null,
+  "pages": "114337",
+  "topic": "Delhi PMF and receptor modelling",
+  "relevance": "Four-year seasonal PMF source apportionment of PM2.5 and PM10 over Delhi; relevant to seasonal dust and secondary shares.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "jaiprakash2016pm1",
+  "doi": "10.1007/s11356-016-7708-8",
+  "title": "Chemical characterization of PM1.0 aerosol in Delhi and source apportionment using positive matrix factorization",
+  "authors": [
+   "Jaiprakash",
+   "Singhai, Amrita",
+   "Habib, Gazala",
+   "Raman, Ramya Sunder",
+   "Gupta, Tarun"
+  ],
+  "year": 2016,
+  "venue": "Environmental Science and Pollution Research",
+  "volume": "24",
+  "issue": "1",
+  "pages": "445-462",
+  "topic": "Delhi PMF and receptor modelling",
+  "relevance": "Chemical characterisation and PMF source apportionment of PM1.0 in Delhi; relevant to the fine fraction and secondary species.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "jayaratne2018",
+  "doi": "10.5194/amt-11-4883-2018",
+  "title": "The influence of humidity on the performance of a low-cost air particle mass sensor and the effect of atmospheric fog",
+  "authors": [
+   "Jayaratne, Rohan",
+   "Liu, Xiaoting",
+   "Thai, Phong",
+   "Dunbabin, Matthew",
+   "Morawska, Lidia"
+  ],
+  "year": 2018,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "11",
+  "issue": "8",
+  "pages": "4883-4890",
+  "topic": "Humidity and fog artefacts",
+  "relevance": "Documents RH and fog-driven positive bias in a Plantower PMS1003, identifying a regime where uncorrected readings should be flagged or inflated in uncertainty.",
+  "finding": "PNC increased 28 % during fog; PNC above 2.5 um increased by over 50 %; PM10 from PMS1003 was 46 % greater than a dried reference; significant increases above about 75 % RH.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "kapoor2023_leakage",
+  "doi": "10.1016/j.patter.2023.100804",
+  "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+  "authors": [
+   "Kapoor, Sayash",
+   "Narayanan, Arvind"
+  ],
+  "year": 2023,
+  "venue": "Patterns",
+  "volume": "4",
+  "issue": "9",
+  "pages": "100804",
+  "topic": "ML benchmark validity and reproducibility",
+  "relevance": "Data leakage as a cause of irreproducible machine-learning-based science.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "katiyar2024fugitive",
+  "doi": "10.1016/j.scitotenv.2023.169232",
+  "title": "Fugitive road dust particulate matter emission inventory for India: A field campaign in 32 Indian cities",
+  "authors": [
+   "Katiyar, Arpit",
+   "Nayak, Diljit Kumar",
+   "Nagar, Pavan Kumar",
+   "Singh, Dhirendra",
+   "Sharma, Mukesh",
+   "Kota, Sri Harsha"
+  ],
+  "year": 2024,
+  "venue": "Science of The Total Environment",
+  "volume": "912",
+  "issue": null,
+  "pages": "169232",
+  "topic": "India road dust emissions",
+  "relevance": "Fugitive road dust emission inventory from a field campaign in 32 Indian cities; relevant to road-dust source strength.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "kaur2023",
+  "doi": "10.5194/amt-16-2455-2023",
+  "title": "Performance evaluation of the Alphasense OPC-N3 and Plantower PMS5003 sensor in measuring dust events in the Salt Lake Valley, Utah",
+  "authors": [
+   "Kaur, Kamaljeet",
+   "Kelly, Kerry E."
+  ],
+  "year": 2023,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "16",
+  "issue": "10",
+  "pages": "2455-2470",
+  "topic": "Coarse mode (PM10) performance",
+  "relevance": "Shows PMS5003 is ineffective for PM10 while OPC-N3 correlates strongly with the FEM, so coarse-mode outputs need their own, larger uncertainty.",
+  "finding": "OPC-N3 vs FEM PM10 during dust events: R2 = 0.865, RMSE = 12.4 ug/m3; vs GRIMM: R2 = 0.937, RMSE = 17.7 ug/m3.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "kaur2026",
+  "doi": "10.5194/amt-19-1077-2026",
+  "title": "Correction of PM 2.5 underestimation in low-cost sensors under elevated dust loading using only sensor measurements",
+  "authors": [
+   "Kaur, Kamaljeet",
+   "Mangin, Tristalee",
+   "Kelly, Kerry E."
+  ],
+  "year": 2026,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "19",
+  "issue": "3",
+  "pages": "1077-1092",
+  "topic": "Low-cost sensor dust correction (critical item)",
+  "relevance": "Cited as a fixed coarse/ultrafine threshold flagging method; the actual paper uses two RH- and coarse-to-submicron-ratio thresholds to flag dust periods and a PM2.5 correction, so it is a dust-correction paper, not a fixed-threshold flagging method.",
+  "finding": "Abstract: 109 PMS sensors collocated or near 75 U.S. EPA sites, hourly FEM data Jan 2017 to May 2025; correction reduced PM2.5 mean bias error by about 50% for 97 sensors and RMSE by about 30% for 84 sensors; thresholds rely on the preceding 336 hourly measurements.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "keisham2026road",
+  "doi": "10.1007/s11869-026-02145-8",
+  "title": "Sensitivity of modelled roadside PM2.5 and PM10 to paved road dust resuspension under prescribed road surface silt loading in an urban traffic corridor in Imphal, India",
+  "authors": [
+   "Keisham, Rochitra",
+   "Singh, Nongthombam Premananda"
+  ],
+  "year": 2026,
+  "venue": "Air Quality, Atmosphere &amp; Health",
+  "volume": "19",
+  "issue": "11",
+  "pages": null,
+  "topic": "Road dust resuspension modelling",
+  "relevance": "Models roadside PM2.5 and PM10 sensitivity to paved-road dust resuspension under prescribed silt loading in an urban corridor; links silt load to coarse PM.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "kelly2017",
+  "doi": "10.1016/j.envpol.2016.12.039",
+  "title": "Ambient and laboratory evaluation of a low-cost particulate matter sensor",
+  "authors": [
+   "Kelly, K.E.",
+   "Whitaker, J.",
+   "Petty, A.",
+   "Widmer, C.",
+   "Dybwad, A.",
+   "Sleeth, D.",
+   "Martin, R.",
+   "Butterfield, A."
+  ],
+  "year": 2017,
+  "venue": "Environmental Pollution",
+  "volume": "221",
+  "issue": null,
+  "pages": "491-500",
+  "topic": "Plantower PMS1003/3003 wind-tunnel and ambient evaluation",
+  "relevance": "Documents particle-property dependence and nonlinearity above about 40 ug/m3, which bounds where a linear calibration can be trusted.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "kesavachandran2022_who_india_targets",
+  "doi": "10.1007/s11356-022-19591-3",
+  "title": "Proposed city-specific interim targets for India based on WHO air quality guidelines 2021",
+  "authors": [
+   "Kesavachandran, Chandrasekharan Nair",
+   "Prathish, Krishna Pillai",
+   "Sakhre, Saurabh",
+   "Ajay, Sundaresan Vasanthi",
+   "Rahul, Chirackal Muraleedharan"
+  ],
+  "year": 2022,
+  "venue": "Environmental Science and Pollution Research",
+  "volume": "29",
+  "issue": "21",
+  "pages": "30802-30807",
+  "topic": "WHO 2021 guidelines",
+  "relevance": "Proposes city-specific interim PM targets for India based on the WHO 2021 air quality guidelines.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "kuhns2003_sweepers_pm10",
+  "doi": "10.1016/s1352-2310(03)00529-6",
+  "title": "Vehicle-based road dust emission measurement—Part II: Effect of precipitation, wintertime road sanding, and street sweepers on inferred PM10 emission potentials from paved and unpaved roads",
+  "authors": [
+   "Kuhns, H"
+  ],
+  "year": 2003,
+  "venue": "Atmospheric Environment",
+  "volume": "37",
+  "issue": "32",
+  "pages": "4573-4582",
+  "topic": "road dust emission measurement",
+  "relevance": "Vehicle-based measurement of inferred PM10 emission potential, including the effect of street sweepers on paved and unpaved roads.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "kumar2026silt",
+  "doi": "10.46830/wriwp.26.00063",
+  "title": "Silt Load Measurement and Investigation of the Effectiveness of Road Dust Cleaning Mechanisms in Three Indian Cities",
+  "authors": [
+   "Kumar, Ritesh",
+   "Kumaraswamy, Sree Kumar",
+   "Vakacherla, Sreekanth",
+   "Tyagi, Vandana"
+  ],
+  "year": 2026,
+  "venue": "World Resources Institute",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "Road dust silt load in Indian cities",
+  "relevance": "Silt load measurements and road-cleaning effectiveness in Mumbai, Ahmedabad and one further city; not Delhi, so it does not verify Delhi silt-load values.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "kuula2020",
+  "doi": "10.5194/amt-13-2413-2020",
+  "title": "Laboratory evaluation of particle-size selectivity of optical low-cost particulate matter sensors",
+  "authors": [
+   "Kuula, Joel",
+   "Mäkelä, Timo",
+   "Aurela, Minna",
+   "Teinilä, Kimmo",
+   "Varjonen, Samu",
+   "González, Óscar",
+   "Timonen, Hilkka"
+  ],
+  "year": 2020,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "13",
+  "issue": "5",
+  "pages": "2413-2423",
+  "topic": "SPS30 and PMS5003 size selectivity",
+  "relevance": "Documents that several low-cost sensors, including the SPS30 and PMS5003, resolve only one or two size bins, which limits how far a mass conversion can be trusted.",
+  "finding": "None of the low-cost sensors adhered to the detection ranges declared by the manufacturers; sensors achieve independent responses for only one or two size bins.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "levyzamora2018",
+  "doi": "10.1021/acs.est.8b05174",
+  "title": "Field and Laboratory Evaluations of the Low-Cost Plantower Particulate Matter Sensor",
+  "authors": [
+   "Levy Zamora, Misti",
+   "Xiong, Fulizi",
+   "Gentner, Drew",
+   "Kerkez, Branko",
+   "Kohrman-Glaser, Joseph",
+   "Koehler, Kirsten"
+  ],
+  "year": 2018,
+  "venue": "Environmental Science &amp; Technology",
+  "volume": "53",
+  "issue": "2",
+  "pages": "838-849",
+  "topic": "Plantower sensor evaluation",
+  "relevance": "Lab and field evidence that Plantower units vary with aerosol source and conditions, supporting per-deployment uncertainty rather than a fixed factory calibration.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "lewis2018_antismog_tower",
+  "doi": "10.64628/ab.3ye7eu34w",
+  "title": "Beware China’s ‘anti-smog tower’ and other plans to pull pollution from the air",
+  "authors": [
+   "Lewis, Alastair"
+  ],
+  "year": 2018,
+  "venue": "The Conversation Media Group Ltd (posted-content)",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "smog towers and anti-smog guns",
+  "relevance": "Commentary on China's anti-smog tower and related plans to remove pollution from air (not a controlled evaluation).",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "lipton2019_troubling_trends",
+  "doi": "10.1145/3317287.3328534",
+  "title": "Troubling Trends in Machine Learning Scholarship",
+  "authors": [
+   "Lipton, Zachary C.",
+   "Steinhardt, Jacob"
+  ],
+  "year": 2019,
+  "venue": "Queue",
+  "volume": "17",
+  "issue": "1",
+  "pages": "45-77",
+  "topic": "ML benchmark validity and reproducibility",
+  "relevance": "Critique of recurring flaws in machine-learning scholarship.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "maag2018",
+  "doi": "10.1109/jiot.2018.2853660",
+  "title": "A Survey on Sensor Calibration in Air Pollution Monitoring Deployments",
+  "authors": [
+   "Maag, Balz",
+   "Zhou, Zimu",
+   "Thiele, Lothar"
+  ],
+  "year": 2018,
+  "venue": "IEEE Internet of Things Journal",
+  "volume": "5",
+  "issue": "6",
+  "pages": "4857-4870",
+  "topic": "Calibration and network recalibration survey",
+  "relevance": "Surveys calibration models and re-calibration strategies for deployed networks, giving a taxonomy for choosing a calibration transfer method.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "mackinnon2017_wild_cluster",
+  "doi": "10.1002/jae.2508",
+  "title": "Wild Bootstrap Inference for Wildly Different Cluster Sizes",
+  "authors": [
+   "MacKinnon, James G.",
+   "Webb, Matthew D."
+  ],
+  "year": 2016,
+  "venue": "Journal of Applied Econometrics",
+  "volume": "32",
+  "issue": "2",
+  "pages": "233-254",
+  "topic": "cluster-robust and cluster bootstrap inference",
+  "relevance": "Wild bootstrap inference when there are few clusters and unbalanced cluster sizes.",
+  "finding": "Rejection frequencies are higher for 50 clusters proportional to US state populations than for 50 balanced clusters (Crossref abstract).",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "malings2019",
+  "doi": "10.1080/02786826.2019.1623863",
+  "title": "Fine particle mass monitoring with low-cost sensors: Corrections and long-term performance evaluation",
+  "authors": [
+   "Malings, Carl",
+   "Tanzer, Rebecca",
+   "Hauryliuk, Aliaksei",
+   "Saha, Provat K.",
+   "Robinson, Allen L.",
+   "Presto, Albert A.",
+   "Subramanian, R"
+  ],
+  "year": 2019,
+  "venue": "Aerosol Science and Technology",
+  "volume": "54",
+  "issue": "2",
+  "pages": "160-174",
+  "topic": "Hygroscopic and below-cutpoint corrections; long-term PurpleAir and NPM performance",
+  "relevance": "Offers a composition-based hygroscopic correction and an estimate of mass below the optical cutpoint, both needing explicit uncertainty terms.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "mie1908",
+  "doi": "10.1002/andp.19083300302",
+  "title": "Beiträge zur Optik trüber Medien, speziell kolloidaler Metallösungen",
+  "authors": [
+   "Mie, Gustav"
+  ],
+  "year": 1908,
+  "venue": "Annalen der Physik",
+  "volume": "330",
+  "issue": "3",
+  "pages": "377-445",
+  "topic": "optical particle counter physics",
+  "relevance": "The exact solution for light scattering by a sphere, on which the optical counter simulation rests.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "mohan2017_oddeven_trr",
+  "doi": "10.3141/2627-02",
+  "title": "Evaluation of Odd–Even Day Traffic Restriction Experiments in Delhi, India",
+  "authors": [
+   "Mohan, Dinesh",
+   "Tiwari, Geetam",
+   "Goel, Rahul",
+   "Lahkar, Paranjyoti"
+  ],
+  "year": 2017,
+  "venue": "Transportation Research Record: Journal of the Transportation Research Board",
+  "volume": "2627",
+  "issue": "1",
+  "pages": "9-16",
+  "topic": "odd-even policy",
+  "relevance": "Evaluation of Delhi's January and April 2016 odd-even experiments using speed and air-quality data.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "molinarueda2023",
+  "doi": "10.1021/acs.estlett.3c00030",
+  "title": "Size-Resolved Field Performance of Low-Cost Sensors for Particulate Matter Air Pollution",
+  "authors": [
+   "Molina Rueda, Emilio",
+   "Carter, Ellison",
+   "L’Orange, Christian",
+   "Quinn, Casey",
+   "Volckens, John"
+  ],
+  "year": 2023,
+  "venue": "Environmental Science &amp; Technology Letters",
+  "volume": "10",
+  "issue": "3",
+  "pages": "247-253",
+  "topic": "Coarse and PM10 performance of low-cost sensors",
+  "relevance": "Concludes low-cost sensors are accurate only for the smallest size fraction, arguing against reporting coarse or PM10 mass from them without a flag.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "ncap2019_review",
+  "doi": "10.5005/hppi-11041-42301",
+  "title": "Air Pollution and National Clean Air Programme in India",
+  "authors": [
+   "Bhole, Vaishali"
+  ],
+  "year": 2019,
+  "venue": "Health and Population: Perspectives and Issues",
+  "volume": "42",
+  "issue": "3--4",
+  "pages": "72-79",
+  "topic": "NCAP assessment (India)",
+  "relevance": "Review of air pollution and the National Clean Air Programme in India.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "oddeven2017_causal_aaqr",
+  "doi": "10.4209/aaqr.2016.06.0267",
+  "title": "Study of Local and Regional Influence on PM2.5 Concentration during Odd-Even Rule in Delhi Using Causal Analysis",
+  "authors": [
+   "Chelani, Asha B."
+  ],
+  "year": 2017,
+  "venue": "Aerosol and Air Quality Research",
+  "volume": "17",
+  "issue": "5",
+  "pages": "1190-1203",
+  "topic": "odd-even policy",
+  "relevance": "Causal analysis of local and regional influence on PM2.5 during Delhi's 2016 odd-even rule.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "ouimette2026pms",
+  "doi": "10.3390/s26227353",
+  "title": "Airflow, Heat Transfer, and Relative-Humidity Conditioning in the Plantower PMS5003 Sensor and PurpleAir Monitor",
+  "authors": [
+   "Ouimette, James R."
+  ],
+  "year": 2026,
+  "venue": "Sensors",
+  "volume": "26",
+  "issue": "22",
+  "pages": "7353",
+  "topic": "Low-cost PMS5003 airflow and heating bias",
+  "relevance": "Shows internal heating in PMS5003 and PurpleAir monitors alters sample RH and thus measured PM; relevant to bias in dust and humidity-sensitive readings.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "pathways2021_ncap",
+  "doi": "10.18520/cs/v120/i8/1295-1302",
+  "title": "The Pathways to Manage Air Pollution: An Ontological Assessment of The National Clean Air Programme 2019, India",
+  "authors": [
+   "Anilkumar, Munikrishnappa",
+   "Kashyap, Shwetmala",
+   "Mitra, Susanna G.",
+   "Neogi, Devina",
+   "Ramaprasad, Arkalgud",
+   "Sanjeev, Anupama",
+   "Singai, Chetan",
+   "Sreeganga, S. D.",
+   "Thodika, Nibras K."
+  ],
+  "year": 2021,
+  "venue": "Current Science",
+  "volume": "120",
+  "issue": "8",
+  "pages": "1295",
+  "topic": "NCAP assessment (India)",
+  "relevance": "Ontological assessment of the National Clean Air Programme 2019 as a pathway to manage air pollution.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "petters2007",
+  "doi": "10.5194/acp-7-1961-2007",
+  "title": "A single parameter representation of hygroscopic growth and cloud condensation nucleus activity",
+  "authors": [
+   "Petters, M. D.",
+   "Kreidenweis, S. M."
+  ],
+  "year": 2007,
+  "venue": "Atmospheric Chemistry and Physics",
+  "volume": "7",
+  "issue": "8",
+  "pages": "1961-1971",
+  "topic": "humidity correction",
+  "relevance": "Defines the kappa-Koehler hygroscopicity parameter used for the simulated counter's humidity response.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "phipson2010_perm_pvalues",
+  "doi": "10.2202/1544-6115.1585",
+  "title": "Permutation P-values Should Never Be Zero: Calculating Exact P-values When Permutations Are Randomly Drawn",
+  "authors": [
+   "Phipson, Belinda",
+   "Smyth, Gordon K"
+  ],
+  "year": 2010,
+  "venue": "Statistical Applications in Genetics and Molecular Biology",
+  "volume": "9",
+  "issue": "1",
+  "pages": null,
+  "topic": "permutation and sign-flip tests",
+  "relevance": "Shows randomly drawn permutation p-values must not be zero and gives the exact correction.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "pope2022lowcost_egu",
+  "doi": "10.5194/egusphere-egu22-4361",
+  "title": "Low cost source apportionment of urban air pollution",
+  "authors": [
+   "Pope, Francis",
+   "Bousiotis, Dimitrios",
+   "Beddows, David",
+   "Allison, Gordon"
+  ],
+  "year": 2022,
+  "venue": "Copernicus GmbH (posted-content)",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "Low-cost source apportionment (conference abstract)",
+  "relevance": "Conference abstract on low-cost OPC-based urban source apportionment; relevant but not a peer-reviewed result.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "ravish2026_grap_stagewise",
+  "doi": "10.1007/s44292-026-00078-6",
+  "title": "Stage-wise evaluation of the Graded Response Action Plan (GRAP) under meteorological constraints in Delhi-NCR hotspot regions",
+  "authors": [
+   "Ravish, Prashant"
+  ],
+  "year": 2026,
+  "venue": "Discover Atmosphere",
+  "volume": "4",
+  "issue": "1",
+  "pages": null,
+  "topic": "GRAP evaluation (Delhi)",
+  "relevance": "Stage-wise evaluation of GRAP under meteorological constraints in Delhi-NCR hotspots.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "ropkins2012openair_rj",
+  "doi": "10.32614/rj-2012-003",
+  "title": "openair - Data Analysis Tools for the Air Quality Community",
+  "authors": [
+   "Ropkins, Karl",
+   "Carslaw, David,C."
+  ],
+  "year": 2012,
+  "venue": "The R Journal",
+  "volume": "4",
+  "issue": "1",
+  "pages": "20",
+  "topic": "Wind/directional analysis (openair)",
+  "relevance": "R Journal companion paper describing the openair tools for air-quality analysis.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "sayahi2019",
+  "doi": "10.1016/j.envpol.2018.11.065",
+  "title": "Long-term field evaluation of the Plantower PMS low-cost particulate matter sensors",
+  "authors": [
+   "Sayahi, T.",
+   "Butterfield, A.",
+   "Kelly, K.E."
+  ],
+  "year": 2019,
+  "venue": "Environmental Pollution",
+  "volume": "245",
+  "issue": null,
+  "pages": "932-940",
+  "topic": "Plantower PMS long-term field evaluation, drift",
+  "relevance": "A 320-day record documents seasonal and unit-level drift, so calibration validity should decay with time since the last reference comparison.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "sengupta2025_oddeven_causal",
+  "doi": "10.1080/21606544.2025.2548778",
+  "title": "The odd-even driving restriction in Delhi – a causal analysis",
+  "authors": [
+   "Sengupta, Debarun",
+   "Saha, Sarani"
+  ],
+  "year": 2025,
+  "venue": "Journal of Environmental Economics and Policy",
+  "volume": "14",
+  "issue": "4",
+  "pages": "378-397",
+  "topic": "odd-even policy",
+  "relevance": "Causal analysis of the Delhi odd-even driving restriction.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "shaikh2023_suppressants",
+  "doi": "10.18502/japh.v8i4.14542",
+  "title": "Effectiveness of chemical road dust suppressants on paved roads of Pimpri Chinchwad",
+  "authors": [
+   "Shaikh, Sahila",
+   "Mane, Sachin",
+   "More, Ashok"
+  ],
+  "year": 2023,
+  "venue": "Journal of Air Pollution and Health",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "dust suppressants",
+  "relevance": "Field test of CaCl2 and MgCl2 road dust suppressants on paved roads in Pimpri-Chinchwad.",
+  "finding": "Maximum reduction in silt loading 99.73% with 30 g/m2 CaCl2; emission-factor reduction 97.78% for PM2.5 and 97.59% for PM10 (Crossref abstract).",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "silt2021_resuspension",
+  "doi": "10.1007/s11869-021-01034-6",
+  "title": "Effect of silt loading on particle concentration in the atmosphere from resuspended road dust through particulate matter dispersion modeling",
+  "authors": [
+   "Jose, Jithin",
+   "Srimuruganandam, B."
+  ],
+  "year": 2021,
+  "venue": "Air Quality, Atmosphere &amp; Health",
+  "volume": "14",
+  "issue": "9",
+  "pages": "1475-1486",
+  "topic": "dust resuspension and silt loading",
+  "relevance": "Dispersion modelling of particle concentrations from resuspended road dust as a function of road silt loading.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "singh2020_grap_taskforce",
+  "doi": "10.12944/cwe.15.1.06",
+  "title": "An Analysis of GRAP Task Force Directions for Improved AQI in Delhi during 2018",
+  "authors": [
+   "Singh, Yogender",
+   "Kulshrestha, Umesh"
+  ],
+  "year": 2020,
+  "venue": "Current World Environment",
+  "volume": "15",
+  "issue": "1",
+  "pages": "29-41",
+  "topic": "GRAP evaluation (Delhi)",
+  "relevance": "Analysis of 2018 GRAP task-force directions and their link to AQI in Delhi.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "singh2026_grap_egu",
+  "doi": "10.5194/egusphere-egu26-639",
+  "title": "Synergistic Approach Towards the Implementation and Effectiveness of the Graded Response Action Plan (GRAP) on Air Quality in Delhi NCR",
+  "authors": [
+   "Singh, Mohita",
+   "Sharma, Ronak",
+   "Bali, Roman",
+   "Saxena, Pallavi"
+  ],
+  "year": 2026,
+  "venue": "Copernicus GmbH (posted-content)",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "GRAP evaluation (Delhi)",
+  "relevance": "EGU 2026 conference abstract assessing GRAP across 2022-23 to 2024-25 at residential and industrial sites in Delhi.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "teng2023_hybrid_gnn_lstm",
+  "doi": "10.1016/j.envint.2023.107971",
+  "title": "72-hour real-time forecasting of ambient PM2.5 by hybrid graph deep neural network with aggregated neighborhood spatiotemporal information",
+  "authors": [
+   "Teng, Mengfan",
+   "Li, Siwei",
+   "Xing, Jia",
+   "Fan, Chunying",
+   "Yang, Jie",
+   "Wang, Shuo",
+   "Song, Ge",
+   "Ding, Yu",
+   "Dong, Jiaxin",
+   "Wang, Shansi"
+  ],
+  "year": 2023,
+  "venue": "Environment International",
+  "volume": "176",
+  "issue": null,
+  "pages": "107971",
+  "topic": "spatiotemporal PM forecasting (GNN)",
+  "relevance": "Hybrid graph deep neural network for 72-hour PM2.5 forecasting in the Beijing-Tianjin-Hebei region.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "tryner2020",
+  "doi": "10.1016/j.jaerosci.2020.105654",
+  "title": "Effects of aerosol type and simulated aging on performance of low-cost PM sensors",
+  "authors": [
+   "Tryner, Jessica",
+   "Mehaffy, John",
+   "Miller-Lionberg, Daniel",
+   "Volckens, John"
+  ],
+  "year": 2020,
+  "venue": "Journal of Aerosol Science",
+  "volume": "150",
+  "issue": null,
+  "pages": "105654",
+  "topic": "PMS5003 and SPS30 aging and aerosol type",
+  "relevance": "Shows the SPS30 stayed precise after heavy dust exposure while PMS5003 reported erroneous values after aging, so sensor-specific aging terms are needed.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "uriatellaetxe2014cpf",
+  "doi": "10.1016/j.envsoft.2014.05.002",
+  "title": "Conditional bivariate probability function for source identification",
+  "authors": [
+   "Uria-Tellaetxe, Iratxe",
+   "Carslaw, David C."
+  ],
+  "year": 2014,
+  "venue": "Environmental Modelling &amp; Software",
+  "volume": "59",
+  "issue": null,
+  "pages": "1-9",
+  "topic": "Wind/directional analysis (CBPF)",
+  "relevance": "Conditional bivariate probability function for locating sources from concentration and wind data.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "wang2020_pm25gnn",
+  "doi": "10.1145/3397536.3422208",
+  "title": "PM2.5-GNN",
+  "authors": [
+   "Wang, Shuo",
+   "Li, Yanran",
+   "Zhang, Jiang",
+   "Meng, Qingye",
+   "Meng, Lingwei",
+   "Gao, Fei"
+  ],
+  "year": 2020,
+  "venue": "Proceedings of the 28th International Conference on Advances in Geographic Information Systems",
+  "volume": null,
+  "issue": null,
+  "pages": "163-166",
+  "topic": "spatiotemporal PM forecasting (GNN)",
+  "relevance": "Domain-knowledge-enhanced graph neural network for PM2.5 forecasting (SIGSPATIAL).",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "winkler2014_permutation_glm",
+  "doi": "10.1016/j.neuroimage.2014.01.060",
+  "title": "Permutation inference for the general linear model",
+  "authors": [
+   "Winkler, Anderson M.",
+   "Ridgway, Gerard R.",
+   "Webster, Matthew A.",
+   "Smith, Stephen M.",
+   "Nichols, Thomas E."
+  ],
+  "year": 2014,
+  "venue": "NeuroImage",
+  "volume": "92",
+  "issue": null,
+  "pages": "381-397",
+  "topic": "permutation and sign-flip tests",
+  "relevance": "Permutation inference for the general linear model, including sign-flipping.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "zhang2023_sprinkling",
+  "doi": "10.1016/j.jes.2021.12.005",
+  "title": "Effectiveness evaluation of water-sprinkling in controlling urban fugitive road dust based on TRAKER method: A case study in Baoding, China",
+  "authors": [
+   "Zhang, Yuefan",
+   "Chen, Jianhua",
+   "Li, Dong",
+   "Zhu, Shuang",
+   "Gao, Jian"
+  ],
+  "year": 2023,
+  "venue": "Journal of Environmental Sciences",
+  "volume": "124",
+  "issue": null,
+  "pages": "735-744",
+  "topic": "dust/PM intervention: water sprinkling",
+  "relevance": "Field evaluation of water sprinkling on urban fugitive road dust in Baoding (TRAKER method); the record that the project's sprinkling claim cites.",
+  "finding": "",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ },
+ {
+  "key": "zheng2018",
+  "doi": "10.5194/amt-11-4823-2018",
+  "title": "Field evaluation of low-cost particulate matter sensors in high- and low-concentration environments",
+  "authors": [
+   "Zheng, Tongshu",
+   "Bergin, Michael H.",
+   "Johnson, Karoline K.",
+   "Tripathi, Sachchida N.",
+   "Shirodkar, Shilpa",
+   "Landis, Matthew S.",
+   "Sutaria, Ronak",
+   "Carlson, David E."
+  ],
+  "year": 2018,
+  "venue": "Atmospheric Measurement Techniques",
+  "volume": "11",
+  "issue": "8",
+  "pages": "4823-4846",
+  "topic": "PMS3003 field evaluation across concentrations, Kanpur India",
+  "relevance": "Shows calibration error depends on concentration regime and on integration time, so the uncertainty model must condition on both, and includes a Kanpur, India field site.",
+  "finding": "PMS3003 tested at 1 h PM2.5 of 9 +/- 9 and 10 +/- 3 ug/m3 (Durham, RTP) and 36 +/- 17 and 116 +/- 57 ug/m3 (Kanpur), across 1 min to 24 h integration times.",
+  "verified": {
+   "method": "crossref",
+   "date": "2026-12-13"
+  }
+ }
+]
