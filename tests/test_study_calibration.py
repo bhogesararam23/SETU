@@ -86,3 +86,21 @@ def test_cross_validation_ranks_the_methods_on_the_twin(tmp_path, monkeypatch):
     assert m["humidity"]["mae"]["mean"] < m["raw"]["mae"]["mean"]
     assert out["contrasts"]["boosted_minus_raw_mae"]["boosted_better"]
     assert 0.0 < m["boosted"]["coverage"]["mean"] <= 1.0
+
+
+def test_every_contrast_names_its_unit_floor_and_corrected_p(monkeypatch):
+    from pathlib import Path
+    from setu import grid, twin
+    from setu.config import load_site
+    from setu.io import openmeteo as om
+    from setu.io.cache import HttpCache
+
+    monkeypatch.setenv("SETU_CACHE_DIR", str(Path(__file__).resolve().parents[1] / "data/fixtures/upstream"))
+    monkeypatch.setenv("SETU_OFFLINE", "1")
+    site = load_site("rajkot")
+    hourly, _ = om.load_hourly(site, HttpCache(), past_days=92, forecast_days=0)
+    nodes = grid.instrumented(grid.build_lattice(site))[:8]
+    out = cv.run(twin.DigitalTwin(hourly, nodes, site, twin.TwinConfig()), nodes, folds=4)
+    for c in out["contrasts"].values():
+        assert c["unit"] == "node" and c["holm_family"] == 3
+        assert c["p_holm"] >= c["p"] >= c["p_floor"] > 0

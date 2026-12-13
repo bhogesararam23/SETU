@@ -20,9 +20,9 @@ EPA targets (Duvall et al. 2021): R^2 >= 0.70, slope 1.0 +/- 0.35, intercept wit
 
 Paired MAE difference (boosted minus alternative; negative favours the boosted model):
 
-- boosted minus humidity mae: -2.83 (-3.87 to -1.88), boosted better
-- boosted minus linear mae: -1.75 (-2.09 to -1.46), boosted better
-- boosted minus raw mae: -8.34 (-10.33 to -6.47), boosted better
+- boosted minus raw mae: -8.34 (-10.33 to -6.47), boosted better; paired sign-flip (exact) over 14 nodes, p = 0.000122 (floor 0.00012), Holm over 3: 0.000366 (significant)
+- boosted minus humidity mae: -2.83 (-3.87 to -1.88), boosted better; paired sign-flip (exact) over 14 nodes, p = 0.000122 (floor 0.00012), Holm over 3: 0.000366 (significant)
+- boosted minus linear mae: -1.75 (-2.09 to -1.46), boosted better; paired sign-flip (exact) over 14 nodes, p = 0.000122 (floor 0.00012), Holm over 3: 0.000366 (significant)
 - 10th-90th interval coverage out of sample: 0.849 (0.844 to 0.855) against 0.80 nominal
 
 **Read the boosted row with care.** It is fitted per node against that node's own reference, and the twin's sensor model (gain, offset, humidity growth, 3% noise) is close to a deterministic function of the truth it is scored against, so a flexible model can nearly invert it. A mean error of a few tenths of a ug/m3 and a 100% EPA pass rate are what recovering a known transformation looks like; they are an upper bound, not a forecast of what a real unit will do. The result that bounds scalability is the *transfer* figure in `VALIDATION.md` (a node calibrated without ever seeing a reference), and the ordering of the four methods is the finding here, not the absolute error.
@@ -35,26 +35,26 @@ Accuracy here is the argmax over the *named sources only*, on hours the twin lab
 
 | Variant | Accuracy | Balanced acc. | Macro-F1 | Accuracy over nodes |
 | --- | --- | --- | --- | --- |
-| fixed threshold rule | 0.439 | 0.316 | 0.171 | 0.439 (0.343 to 0.514) |
 | full | 0.843 | 0.847 | 0.680 | 0.842 (0.832 to 0.854) |
-| majority class | 0.485 | 0.250 | 0.131 | 0.493 (0.450 to 0.527) |
-| size fraction only | 0.235 | 0.450 | 0.233 | 0.229 (0.175 to 0.285) |
-| without gases | 0.498 | 0.618 | 0.394 | 0.491 (0.443 to 0.541) |
 | without size fraction | 0.767 | 0.770 | 0.593 | 0.768 (0.756 to 0.780) |
-| without time of day | 0.863 | 0.866 | 0.688 | 0.862 (0.854 to 0.873) |
+| without gases | 0.498 | 0.618 | 0.394 | 0.491 (0.443 to 0.541) |
 | without weather | 0.773 | 0.779 | 0.637 | 0.774 (0.759 to 0.790) |
+| without time of day | 0.863 | 0.866 | 0.688 | 0.862 (0.854 to 0.873) |
+| size fraction only | 0.235 | 0.450 | 0.233 | 0.229 (0.175 to 0.285) |
+| majority class | 0.485 | 0.250 | 0.131 | 0.493 (0.450 to 0.527) |
+| fixed threshold rule | 0.439 | 0.316 | 0.171 | 0.439 (0.343 to 0.514) |
 
 The fixed rule flags road dust when the coarse share is at least 0.51, otherwise says `secondary`; its threshold was tuned on the training period to favour it.
 
 Per-node paired gain of the full classifier over each alternative:
 
-- full minus fixed threshold rule: +0.403 (+0.331 to +0.495), full better
-- full minus majority class: +0.349 (+0.309 to +0.397), full better
-- full minus size fraction only: +0.613 (+0.563 to +0.660), full better
-- full minus without gases: +0.351 (+0.305 to +0.395), full better
-- full minus without size fraction: +0.074 (+0.062 to +0.087), full better
-- full minus without time of day: -0.020 (-0.024 to -0.016), full worse
-- full minus without weather: +0.068 (+0.055 to +0.082), full better
+- full minus without size fraction: +0.074 (+0.062 to +0.087), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus without gases: +0.351 (+0.305 to +0.395), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus without weather: +0.068 (+0.055 to +0.082), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus without time of day: -0.020 (-0.024 to -0.016), full worse; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus size fraction only: +0.613 (+0.563 to +0.660), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus majority class: +0.349 (+0.309 to +0.397), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
+- full minus fixed threshold rule: +0.403 (+0.331 to +0.495), full better; paired sign-flip (exact) over 16 nodes, p = 3.05e-05 (floor 3.1e-05), Holm over 7: 0.000214 (significant)
 
 Where the full model is *worse* than a reduced one, the extra input hurts out of sample (it fits the training period's timing and the test period does not repeat it). That is reported, not tuned away: without_time_of_day.
 
