@@ -1,0 +1,35 @@
+id: X005
+title: Does the classifier and response layer stay quiet when there is nothing to find?
+status: preregistered
+registration: prospective
+question: >-
+  The classifier is reported at about 0.84 accuracy on named sources. What does
+  it do (a) when its labels carry no information, (b) when the twin injects no
+  source events at all, and (c) when its inputs are shuffled in time?
+hypotheses:
+  - id: H1
+    statement: A classifier trained on permuted labels scores near chance on the named sources.
+    falsified_if: Its held-out accuracy exceeds chance (1/5) by more than 0.05, which would mean the evaluation leaks structure unrelated to the labels.
+  - id: H2
+    statement: On a twin with no injected events the classifier names a source on fewer than 20% of node-hours (the abstention gate holds).
+    falsified_if: It names a source on 20% or more of node-hours.
+  - id: H3
+    statement: On that null twin the response engine dispatches nothing on a coarse-source trigger.
+    falsified_if: Any dispatch is attributed to construction, road dust or open burning.
+  - id: H4
+    statement: A classifier evaluated on inputs shuffled across hours within each node loses most of its accuracy.
+    falsified_if: The shuffled-input accuracy is within 0.05 of the unshuffled accuracy, which would show the model is not using the features it is said to use.
+unit_of_inference: node
+analysis:
+  design: 16 nodes, chronological 60/40 split as in X002; label permutation seeded per node set; null twin with every event rate set to zero; within-node hour shuffle of the test features
+  test: per-node accuracy against 1/5 and against the unshuffled model, paired sign-flip over nodes
+  family: [H1, H4]
+  correction: Holm, alpha 0.05, over the tests that have a p-value; H2 and H3 are counts against a stated bound
+  interval: percentile bootstrap over nodes
+inputs:
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only controls
+boundaries:
+  - A passing control shows the evaluation is not leaking; it does not show the classifier works on real aerosol.
+  - The null twin removes injected events only; sensor error, weather and the regional background remain.
+  - Does not estimate between-seed variance (see X004).
