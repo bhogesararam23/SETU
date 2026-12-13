@@ -319,6 +319,28 @@
   }
  },
  {
+  "key": "casari2023airmlp",
+  "doi": "10.5281/zenodo.10037781",
+  "title": "AirMLP - SPS30 low-cost sensors and Tecora reference station PM 2.5 data",
+  "authors": [
+   "Casari, Martina",
+   "Po, Laura"
+  ],
+  "year": 2023,
+  "venue": "Zenodo (dataset)",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "real co-location data",
+  "relevance": "Five real Sensirion SPS30 units alongside a regional agency reference monitor in Turin, Italy (2022), CC-BY 4.0: the only real-sensor evidence in this repository.",
+  "finding": "",
+  "verified": {
+   "method": "zenodo api (title, creators, publication date 2023-10-24, license cc-by-4.0)",
+   "date": "2026-12-13"
+  },
+  "url": "https://zenodo.org/records/10037781"
+ },
+ {
   "key": "caseiro2024",
   "doi": "10.1039/d4ea00086b",
   "title": "Particle number size distribution evaluation of Plantower PMS5003 low-cost PM sensors – a field experiment",

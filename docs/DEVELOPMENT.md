@@ -69,6 +69,8 @@ line. The engine refuses a policy that names a lever that does not exist.
 then the host test will tell you if the two ends disagree. Bump `SCHEMA` in
 `field/schema.py` if old nodes would be misread.
 
+**An experiment.** Write `experiments/X###-*.yaml`, commit it alone, then run the study it names and commit the results, then flip the record to `measured` with outcomes. `python -m setu figures` regenerates `results/EVIDENCE.md` and the tables and figures; a test fails if they are stale. See `experiments/README.md`.
+
 **A study.** Add a module under `src/setu/study/` that returns a JSON-able dict,
 register it in `study/runner.py`, and give it a test on a small slice.
 

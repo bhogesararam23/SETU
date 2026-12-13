@@ -186,3 +186,10 @@ def test_shared_provenance_supplies_the_fingerprint_but_is_exempt_from_ordering(
     c = checks(repo)
     assert c["fingerprint_matches"].status == "ok"
     assert c["registered_before_results"].status == "ok"
+
+
+def test_a_boundary_that_yaml_parsed_as_a_mapping_is_rejected(repo):
+    rec = record()
+    rec["boundaries"] = [{"Only PM2.5 is available": "no size bins"}]
+    write(repo, rec)
+    assert checks(repo)["boundaries_stated"].status == "fail"

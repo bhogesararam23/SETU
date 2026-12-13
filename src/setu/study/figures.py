@@ -148,7 +148,30 @@ def _misspec(results: Mapping[str, Any], directory: Path) -> Path | None:
     return _save(fig, directory, "misspecification")
 
 
+def _realdata(results: Mapping[str, Any], directory: Path) -> Path | None:
+    r = results.get("realdata")
+    if not r:
+        return None
+    sensors = sorted(r["sensors"])
+    fig, ax = plt.subplots(figsize=(6.4, 2.8))
+    width = 0.2
+    for j, (method, col, mk) in enumerate((("raw", VERMILLION, "s"), ("humidity", INK, "^"),
+                                           ("linear", BLUE, "o"), ("boosted", "#7a8ca3", "D"))):
+        ys = [r["sensors"][s]["mae"][method] for s in sensors]
+        ax.plot([i + (j - 1.5) * width for i in range(len(sensors))], ys, mk, color=col, ms=5,
+                mec="white", mew=0.8, label=method)
+    ax.set_xticks(range(len(sensors)))
+    ax.set_xticklabels(sensors)
+    ax.set_xlabel("SPS30 unit")
+    ax.set_ylabel("MAE vs reference (ug/m3)")
+    ax.set_yscale("log")
+    ax.legend(frameon=False, ncol=4, fontsize=8, loc="upper center",
+              bbox_to_anchor=(0.5, 1.18))
+    ax.grid(axis="x", visible=False)
+    return _save(fig, directory, "real_sps30_mae")
+
+
 def build(results: Mapping[str, Any], directory: Path) -> list[Path]:
     directory.mkdir(parents=True, exist_ok=True)
-    made = [f(results, directory) for f in (_forest, _sensitivity, _robustness, _misspec)]
+    made = [f(results, directory) for f in (_forest, _sensitivity, _robustness, _misspec, _realdata)]
     return [p for p in made if p is not None]

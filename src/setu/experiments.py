@@ -129,8 +129,11 @@ def verify_record(rec: dict[str, Any], root: Path = ROOT) -> list[Check]:
         for h in hyps)
     add("hypotheses_falsifiable", bool(shaped),
         "every hypothesis needs an id, a statement and a falsified_if")
-    add("boundaries_stated", bool(rec["boundaries"]) and isinstance(rec["boundaries"], list),
-        "say what the result will not estimate")
+    add("boundaries_stated",
+        bool(rec["boundaries"]) and isinstance(rec["boundaries"], list)
+        and all(isinstance(b, str) for b in rec["boundaries"]),
+        "a list of strings saying what the result will not estimate (quote any item "
+        "containing a colon, which YAML reads as a mapping)")
 
     results = rec.get("results") or []
     if rec["status"] == "unrun":

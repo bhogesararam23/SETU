@@ -211,3 +211,23 @@ Ablation on the Mie twin (trained and scored on it):
 - full minus without time of day: -0.031 (-0.039 to -0.022), full worse; paired sign-flip (exact) over 16 nodes, p = 0.000122 (floor 3.1e-05), Holm over 7: 0.000244 (significant)
 - full minus without weather: +0.015 (+0.008 to +0.024), full better; paired sign-flip (exact) over 16 nodes, p = 0.000122 (floor 3.1e-05), Holm over 7: 0.000244 (significant)
 
+## 8. Real SPS30 sensors against a reference monitor
+
+Registered as X008. Dataset: five Sensirion SPS30 units and a regional agency's reference monitor in Turin, Italy, 2022 (doi:10.5281/zenodo.10037781, CC-BY-4.0); files pinned by SHA-256. PM2.5 mass, relative humidity and temperature only, so this tests the calibration layer and nothing about attribution or response. Whether the units were physically co-located with the reference is not stated in the data; poor agreement may partly reflect separation.
+
+| Sensor | Hours | Ref. mean | Lag (h) | MAE raw | MAE humidity | MAE linear | MAE boosted | Linear meets EPA |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1727 | 1319 | 21.7 | +0 | 19.7 | 15.9 | 12.2 | 14.4 | no |
+| 1885 | 1359 | 25.5 | +1 | 91.6 | 57.4 | 11.4 | 11.7 | no |
+| 1952 | 780 | 21.8 | +0 | 9.2 | 7.5 | 8.3 | 12.3 | no |
+| 1953 | 877 | 22.1 | -1 | 10.8 | 8.3 | 9.0 | 12.3 | no |
+| 2049 | 1481 | 25.4 | +1 | 90.0 | 49.6 | 11.8 | 12.7 | no |
+
+Paired MAE contrasts over sensors (negative favours the first term):
+
+- boosted minus linear: +2.16 ug/m3; paired sign-flip (exact) over 5 sensors, p = 0.0625 (floor 0.062), Holm over 3: 0.188 (not significant)
+- linear minus humidity: -17.22 ug/m3; paired sign-flip (exact) over 5 sensors, p = 0.25 (floor 0.062), Holm over 3: 0.25 (not significant)
+- linear minus raw: -33.75 ug/m3; paired sign-flip (exact) over 5 sensors, p = 0.0625 (floor 0.062), Holm over 3: 0.188 (not significant)
+
+The humidity-only correction lowered MAE on 5 of 5 sensors. Its MAE as a share of raw MAE is 0.71 here, against 0.59 on the Mie twin and 0.36 on the base twin. The linear model met the EPA targets on 0 of 5 sensors; the boosted model's MAE was 1.21 times the linear model's. With five sensors the exact sign-flip test cannot return a p-value below 1/16, so no contrast here can survive a Holm family of three.
+

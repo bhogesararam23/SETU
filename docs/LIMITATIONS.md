@@ -5,9 +5,19 @@ most useful thing in it.
 
 ## 1. No hardware has been built
 
-The most important limitation. Nothing in this repository has measured real air
-with a real low-cost sensor. There is no SPS30 on a bench, no flashed ESP32, no
-co-location campaign.
+The most important limitation. No one working on this repository has measured
+real air with a real low-cost sensor. There is no SPS30 on a bench, no flashed
+ESP32, no co-location campaign of ours.
+
+The one exception is a public dataset analysed here, not collected here: five
+real SPS30 units next to a reference monitor in Turin, Italy (X008). It supplies
+PM2.5 mass, humidity and temperature only, so it tests the calibration layer and
+nothing about attribution or response, and it says the sensors in the twin are
+too good. Raw SPS30 error there is 9 to 92 ug/m3 MAE, the best calibration
+reaches a pooled R^2 of 0.04 to 0.25, and none of the five meets the EPA targets;
+the dataset does not state that the units were physically co-located with the
+monitor, so part of that may be spatial separation. Treat every twin accuracy in
+this repository as an upper bound.
 
 What exists instead is a **digital twin**: real hourly CAMS air quality and
 meteorology for Rajkot, distributed over a 40-node lattice, given point sources

@@ -123,18 +123,32 @@ over 1,772 hours of real Rajkot background:| | Raw sensor | Calibrated |
   than smoothed over. The figure used to read 739/3,299, which was wrong: a
   display cap was silently stopping the engine after about three nodes.
 
-**Studies.** `python -m setu study` (output in [`results/STUDY.md`](results/STUDY.md))
-tests the claims above against alternatives, over nodes and over twin seeds rather
-than hours. In short, on the twin: forward-in-time calibration beats a humidity-only
-or linear correction (the boosted row is an upper bound, since the twin's sensor
-model is nearly invertible); removing the size-fraction channels costs the classifier
-about seven accuracy points and removing the gases about thirty-five, and it beats the
-fixed coarse/fine rule and the majority class by a wide margin; time-of-day inputs
-*hurt* out of sample by two points; the response result is a property of the action
-level (silent from 25 ug/m3 up) and, to a lesser degree, of the dwell and posterior
-floor; and across five twin seeds forecast skill is positive at 1 h and 6 h in every
-seed but not at 3 h. Same caveat as everything here: a result about the algorithm, not
-about Rajkot.
+**Studies.** `python -m setu study` (output in [`results/STUDY.md`](results/STUDY.md);
+each study is a registered experiment in [`experiments/`](experiments/), with its
+hypotheses, what would falsify them, and the outcome, including the failures, in
+[`results/EVIDENCE.md`](results/EVIDENCE.md)) tests the claims above against
+alternatives, over nodes, seeds and settings rather than hours. In short:
+
+- On the twin, forward-in-time calibration beats a humidity-only or linear
+  correction, removing the size-fraction channels costs the classifier about seven
+  accuracy points and the gases about thirty-five, and it beats the fixed
+  coarse/fine rule and the majority class by a wide margin. Time-of-day inputs
+  *hurt* out of sample.
+- **Those numbers are optimistic.** On a Mie-scattering optical counter (open-source
+  physics, assumptions stated) calibration errors are 2 to 4 times larger and a
+  classifier trained on the base twin falls from 0.91 to 0.59 accuracy. On five real
+  SPS30 units from a public dataset the raw error is 9 to 92 ug/m3 and no calibrated
+  unit meets the EPA targets (calibration layer only; whether the units were
+  co-located with the reference is not stated).
+- **A negative control fails.** On a twin with nothing injected the classifier names
+  a source on 51% of hours and the engine issues 172 coarse-source dispatches, so its
+  abstention is not detection of absence (issue #13).
+- The response result is a property of the action level (silent from 25 ug/m3 up)
+  and, less so, of dwell and posterior floor; across five twin seeds forecast skill
+  is positive at 1 h and 6 h but not at 3 h in every seed.
+
+Same caveat as everything here: results about the algorithm on simulated and
+borrowed data, not about Rajkot.
 
 **Read [docs/LIMITATIONS.md](docs/LIMITATIONS.md) before quoting any of them.**
 In short: no hardware exists, so the sensors are a digital twin over real
@@ -264,7 +278,8 @@ will bind a routable address.
 | Temperature, RH, 10 m wind vector, PBL height | ✅ IFS via Open-Meteo | — |
 | India NAAQS, WHO 2021 guidelines, CPCB AQI breakpoints | ✅ notified values | — |
 | Lever effect sizes and half-lives | ✅ published, cited inline in `configs/action_table.yaml` | — |
-| Sensor readings, size channels, drift, dead benches | — | ✅ digital twin, `src/setu/twin.py` |
+| Sensor readings, size channels, drift, dead benches | — | ✅ digital twin, `src/setu/twin.py`, and a Mie-scattering optical counter, `src/setu/hardware/` |
+| SPS30 mass, RH and temperature against a reference monitor | ✅ five real units, Turin 2022 (public dataset, calibration layer only; `results/STUDY.md` §8) | — |
 | The 40-node lattice | — | ✅ synthetic, centred on the city |
 | CPCB reference observations | adapter written | ❌ endpoint unreachable from the dev network |
 | Hardware | BOM priced; firmware logic compiled and tested on a host | ❌ never built or flashed |
