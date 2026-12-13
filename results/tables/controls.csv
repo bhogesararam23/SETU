@@ -1,0 +1,5 @@
+control,value,bound,within_bound
+H1_permuted_label_accuracy,0.236,0.25,true
+H2_null_twin_named_share,0.5099,0.2,false
+H3_null_twin_coarse_dispatches,172,0,false
+H4_accuracy_loss_when_shuffled,0.5504,0.05,true

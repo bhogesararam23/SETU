@@ -1,0 +1,10 @@
+parameter,value,mae_raw,mae_humidity,mae_linear,mae_boosted,attribution_accuracy,dispatches
+base,,7.166,4.623,2.63,0.317,0.812,1552.33
+hygroscopic_b,0.1,5.494,5.325,2.034,0.323,0.81,1570.33
+hygroscopic_b,0.3,10.168,5.378,3.402,0.312,0.812,1523.67
+gain_spread,0.05,6.972,4.402,2.629,0.317,0.812,1559.67
+gain_spread,0.2,7.706,5.361,2.633,0.317,0.812,1550
+offset_spread,0.75,6.888,4.546,2.612,0.317,0.812,1542.67
+offset_spread,3,7.771,4.855,2.667,0.317,0.813,1553.33
+drift_fraction,0,6.41,4.379,2.491,0.312,0.812,1548
+drift_fraction,0.5,7.977,5.097,2.846,0.321,0.812,1552
