@@ -233,6 +233,25 @@ section is a comparison and not a remembered figure.
 
 ---
 
+### 5.1 The studies
+
+`python -m setu study` answers four questions the single committed run cannot,
+and writes `results/study/*.json` with a readable `results/STUDY.md`:
+
+| Study | Question | Unit of replication |
+| --- | --- | --- |
+| Calibration cross-validation | Does it generalise forward in time, and does it beat a humidity-only or linear correction? | node |
+| Attribution ablation | Which input groups carry the answer, and does the classifier beat the majority class and the fixed coarse/fine rule? | node |
+| Sensitivity | How much of the response result is the action level, a gate or a half-life rather than the data? | setting |
+| Robustness | Do the headline numbers survive a different draw of the twin? | seed |
+
+Intervals are 95% bootstrap intervals over the unit in the last column, never
+over hours: hours inside a node are autocorrelated and an interval over them is
+too narrow to mean anything. Folds are expanding-window (fit on the past, score
+the next block), for the reason rule 3 gives for the main split. The studies run
+on the twin and every output says so; their value is that they test the
+pipeline's logic against alternatives, not that they describe Rajkot.
+
 ## 6. What would change the verdict
 
 Stated as the observations that would break each claim, so that a reviewer can
