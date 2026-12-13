@@ -1,0 +1,27 @@
+# systemd unit for a host install (no containers):
+#   python -m venv /opt/setu/venv && /opt/setu/venv/bin/pip install /opt/setu/src
+#   install -m 640 setu.env /etc/setu/setu.env ; systemctl enable --now setu
+[Unit]
+Description=SETU field service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=setu
+Group=setu
+EnvironmentFile=/etc/setu/setu.env
+Environment=SETU_STATE_DIR=/var/lib/setu SETU_CACHE_DIR=/var/lib/setu/cache
+ExecStart=/opt/setu/venv/bin/python -m setu serve --live --host 127.0.0.1 --port 8090
+Restart=on-failure
+RestartSec=5
+StateDirectory=setu
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/setu
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target
