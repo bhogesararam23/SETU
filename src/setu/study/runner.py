@@ -22,6 +22,16 @@ def _f(v, d=2) -> str:
     return "n/a" if v is None else f"{v:.{d}f}"
 
 
+def _test(v: dict) -> str:
+    """The test behind a contrast, with its unit, floor and family correction."""
+    if v.get("p") is None:
+        return "no test (too few clusters)"
+    return (f"{v['test']} over {v['clusters']} {v['unit']}s, p = {v['p']:.3g} "
+            f"(floor {v['p_floor']:.2g}), Holm over {v['holm_family']}: "
+            f"{v['p_holm']:.3g} "
+            f"({'significant' if v['significant_after_holm'] else 'not significant'})")
+
+
 def _ci(s: dict, d=2) -> str:
     return f"{_f(s['mean'], d)} ({_f(s['ci_low'], d)} to {_f(s['ci_high'], d)})"
 
@@ -75,7 +85,10 @@ def write(results: dict[str, object], directory: Path = RESULTS_DIR) -> list[Pat
                         encoding="utf-8")
         written.append(path)
     md = directory / "STUDY.md"
-    md.write_text(render(results), encoding="utf-8")
+    # Rendered from what was just written, not from the in-memory dict: JSON is
+    # stored with sorted keys, and the report must be a pure function of the
+    # committed files or it cannot be regenerated from them.
+    md.write_text(render(load(directory)), encoding="utf-8")
     written.append(md)
     return written
 
@@ -137,7 +150,7 @@ def render(r: dict[str, object]) -> str:
             verdict = ("boosted better" if v["ci_high"] < 0 else
                        "boosted worse" if v["ci_low"] > 0 else "not distinguishable")
             add(f"- {k.replace('_', ' ')}: {v['mean']:+.2f} ({v['ci_low']:+.2f} to "
-                f"{v['ci_high']:+.2f}), {verdict}")
+                f"{v['ci_high']:+.2f}), {verdict}; {_test(v)}")
         cov = c["methods"].get("boosted", {}).get("coverage")
         if cov:
             add(f"- 10th-90th interval coverage out of sample: {_ci(cov, 3)} "
@@ -187,7 +200,7 @@ def render(r: dict[str, object]) -> str:
             verdict = ("full better" if v["ci_low"] > 0 else
                        "full worse" if v["ci_high"] < 0 else "not distinguishable")
             add(f"- {k.replace('_', ' ')}: {v['accuracy_gain']:+.3f} "
-                f"({v['ci_low']:+.3f} to {v['ci_high']:+.3f}), {verdict}")
+                f"({v['ci_low']:+.3f} to {v['ci_high']:+.3f}), {verdict}; {_test(v)}")
         worse = [k for k, v in a["contrasts"].items() if v["ci_high"] < 0]
         if worse:
             add("")

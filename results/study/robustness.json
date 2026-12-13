@@ -136,21 +136,21 @@
   "nodes": 12,
   "note": "Replicates differ only in the twin's randomness; the background weather is the same committed snapshot.",
   "per_seed": {
-    "7": {
-      "attribution_abstained": 0.5817,
-      "attribution_accuracy": 0.5784,
-      "attribution_accuracy_above_060": 0.9074,
-      "calibration_mae_after": 6.989091666666667,
-      "calibration_mae_before": 11.21325,
-      "calibration_r2_after": 0.05125833333333333,
-      "dispatches": 2969.0,
-      "forecast_skill_1h": 0.1596,
-      "forecast_skill_3h": 0.1771,
-      "forecast_skill_6h": 0.247,
-      "interval_coverage": 0.6014333333333334,
+    "101": {
+      "attribution_abstained": 0.5224,
+      "attribution_accuracy": 0.5156,
+      "attribution_accuracy_above_060": 0.8185,
+      "calibration_mae_after": 4.91315,
+      "calibration_mae_before": 10.115025000000001,
+      "calibration_r2_after": 0.3190083333333333,
+      "dispatches": 2550.0,
+      "forecast_skill_1h": 0.0605,
+      "forecast_skill_3h": 0.1166,
+      "forecast_skill_6h": 0.2006,
+      "interval_coverage": 0.556175,
       "nodes_quarantined": 12.0,
-      "suppressed": 18295.0,
-      "transfer_mae_after": 7.6014
+      "suppressed": 18714.0,
+      "transfer_mae_after": 5.106
     },
     "19": {
       "attribution_abstained": 0.5941,
@@ -168,21 +168,21 @@
       "suppressed": 18950.0,
       "transfer_mae_after": 4.2234
     },
-    "101": {
-      "attribution_abstained": 0.5224,
-      "attribution_accuracy": 0.5156,
-      "attribution_accuracy_above_060": 0.8185,
-      "calibration_mae_after": 4.91315,
-      "calibration_mae_before": 10.115025000000001,
-      "calibration_r2_after": 0.3190083333333333,
-      "dispatches": 2550.0,
-      "forecast_skill_1h": 0.0605,
-      "forecast_skill_3h": 0.1166,
-      "forecast_skill_6h": 0.2006,
-      "interval_coverage": 0.556175,
+    "20261010": {
+      "attribution_abstained": 0.6673,
+      "attribution_accuracy": 0.6029,
+      "attribution_accuracy_above_060": 0.9482,
+      "calibration_mae_after": 4.22295,
+      "calibration_mae_before": 9.466558333333333,
+      "calibration_r2_after": 0.43664166666666676,
+      "dispatches": 2153.0,
+      "forecast_skill_1h": 0.0399,
+      "forecast_skill_3h": 0.0701,
+      "forecast_skill_6h": 0.153,
+      "interval_coverage": 0.5883916666666665,
       "nodes_quarantined": 12.0,
-      "suppressed": 18714.0,
-      "transfer_mae_after": 5.106
+      "suppressed": 19111.0,
+      "transfer_mae_after": 4.2783
     },
     "2027": {
       "attribution_abstained": 0.5113,
@@ -200,21 +200,21 @@
       "suppressed": 19067.0,
       "transfer_mae_after": 6.2572
     },
-    "20261010": {
-      "attribution_abstained": 0.6673,
-      "attribution_accuracy": 0.6029,
-      "attribution_accuracy_above_060": 0.9482,
-      "calibration_mae_after": 4.22295,
-      "calibration_mae_before": 9.466558333333333,
-      "calibration_r2_after": 0.43664166666666676,
-      "dispatches": 2153.0,
-      "forecast_skill_1h": 0.0399,
-      "forecast_skill_3h": 0.0701,
-      "forecast_skill_6h": 0.153,
-      "interval_coverage": 0.5883916666666665,
+    "7": {
+      "attribution_abstained": 0.5817,
+      "attribution_accuracy": 0.5784,
+      "attribution_accuracy_above_060": 0.9074,
+      "calibration_mae_after": 6.989091666666667,
+      "calibration_mae_before": 11.21325,
+      "calibration_r2_after": 0.05125833333333333,
+      "dispatches": 2969.0,
+      "forecast_skill_1h": 0.1596,
+      "forecast_skill_3h": 0.1771,
+      "forecast_skill_6h": 0.247,
+      "interval_coverage": 0.6014333333333334,
       "nodes_quarantined": 12.0,
-      "suppressed": 19111.0,
-      "transfer_mae_after": 4.2783
+      "suppressed": 18295.0,
+      "transfer_mae_after": 7.6014
     }
   },
   "seeds": [

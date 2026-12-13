@@ -31,6 +31,7 @@ from sklearn.metrics import balanced_accuracy_score, f1_score
 from ..attribute import SourceClassifier, build_features
 from ..attribute.classifier import ATTR_FEATURES
 from ..config import load_signatures
+from .inference import contrast_family
 from .stats import paired_diff_ci, summarise
 
 GROUPS: dict[str, tuple[str, ...]] = {
@@ -99,6 +100,10 @@ def tune_threshold_rule(coarse_ratio: pd.Series, truth: pd.Series,
             "train_accuracy": round(best[0], 4)}
 
 
+def _r(x):
+    return None if x is None else float(f"{x:.6g}")
+
+
 def run(twin_obj, nodes: Sequence, *, train_frac: float = 0.6
         ) -> dict[str, object]:
     sigs, _ = load_signatures()
@@ -147,6 +152,7 @@ def run(twin_obj, nodes: Sequence, *, train_frac: float = 0.6
 
     full = results["full"]["per_node_accuracy"]
     contrasts = {}
+    paired: dict[str, list[float]] = {}
     for name, res in results.items():
         if name == "full":
             continue
@@ -156,6 +162,13 @@ def run(twin_obj, nodes: Sequence, *, train_frac: float = 0.6
         contrasts[f"full_minus_{name}"] = {
             "accuracy_gain": round(mean, 3), "ci_low": round(lo, 3),
             "ci_high": round(hi, 3), "full_better": bool(lo > 0)}
+        paired[f"full_minus_{name}"] = [a - b for a, b in zip(full[:k], pn[:k])]
+    # Every variant is compared with the full model: one declared family.
+    for name, res in contrast_family(paired).items():
+        contrasts[name].update(
+            unit="node", clusters=res["n"], test=f"paired sign-flip ({res['method']})",
+            p=_r(res["p"]), p_floor=_r(res["floor"]), p_holm=_r(res["p_holm"]),
+            holm_family=res["family_size"], significant_after_holm=res["reject_holm"])
     for res in results.values():
         res.pop("per_node_accuracy", None)
     return {"classes": classes, "reject_classes": reject,
