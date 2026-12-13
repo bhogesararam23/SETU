@@ -367,6 +367,34 @@ def _cmd_experiments(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def _cmd_references(args: argparse.Namespace) -> int:
+    from . import references as ref
+
+    entries = ref.load()
+    faults = ref.problems(entries)
+    for f in faults:
+        print(f"  [FAIL] {f}")
+    if args.action == "build":
+        out = ref.REFERENCES.parent
+        (out / "references.bib").write_text(ref.bibtex(entries), encoding="utf-8")
+        (out / "REFERENCES.md").write_text(ref.markdown(entries), encoding="utf-8")
+        print(f"wrote {out / 'references.bib'} and {out / 'REFERENCES.md'} ({len(entries)} entries)")
+    elif args.action == "check":
+        docs = [p for p in [ref.ROOT / "README.md", *sorted((ref.ROOT / "docs").glob("*.md"))]]
+        res = ref.check_citations(docs, entries)
+        for line in res["unresolved"]:
+            print(f"  [FAIL] unresolved citation {line}")
+            faults.append(line)
+        print(f"{len(entries)} entries, {len(res['uncited'])} not cited in the docs")
+    else:
+        bad = ref.verify_online(entries)
+        for b in bad:
+            print(f"  [FAIL] {b}")
+        faults += bad
+        print(f"{len(entries)} entries re-checked against Crossref")
+    return 1 if faults else 0
+
+
 def _cmd_doctor(args: argparse.Namespace) -> int:
     from .field.doctor import run_checks, worst
 
@@ -609,6 +637,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("figures", help="build tables, figures and the evidence map "
                                        "from the committed study results")
     p.set_defaults(func=_cmd_figures)
+
+    p = sub.add_parser("references", help="build, check or re-verify the bibliography")
+    p.add_argument("action", choices=["build", "check", "verify"])
+    p.set_defaults(func=_cmd_references)
 
     p = sub.add_parser("doctor", help="check whether this deployment is fit to run")
     p.set_defaults(func=_cmd_doctor)
