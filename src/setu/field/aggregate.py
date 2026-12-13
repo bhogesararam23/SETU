@@ -32,8 +32,13 @@ def usable(frames: pd.DataFrame) -> pd.Series:
     return flags.apply(lambda fs: EXCLUDING.isdisjoint(f for f in fs if f))
 
 
-def to_hourly(frames: pd.DataFrame, min_frames: int = 3) -> pd.DataFrame:
-    """Hourly means of a node's frames, indexed by UTC hour start.
+def to_hourly(frames: pd.DataFrame, min_frames: int = 3,
+              tz: str = "UTC") -> pd.DataFrame:
+    """Hourly means of a node's frames, indexed by hour start in `tz`.
+
+    Hours are cut on the *site's* clock, not UTC: India is UTC+5:30, so a UTC
+    hour straddles two local ones and would never line up with the background
+    series the models are joined to.
 
     Adds `n_frames` (good frames in the hour), `n_flagged` (frames excluded),
     and `has_counts` (whether the number bins were reported at all, since a
@@ -42,13 +47,14 @@ def to_hourly(frames: pd.DataFrame, min_frames: int = 3) -> pd.DataFrame:
     cols = [*MEAN_COLS, "wind_dir_deg", "n_frames", "n_flagged", "has_counts"]
     if frames.empty:
         return pd.DataFrame(columns=cols,
-                            index=pd.DatetimeIndex([], tz="UTC", name="hour"))
+                            index=pd.DatetimeIndex([], tz=tz, name="hour"))
+    frames = frames.set_axis(frames.index.tz_convert(tz))
     ok = usable(frames)
     good = frames[ok]
     hour_all = frames.index.floor("h")
     n_flagged = (~ok).groupby(hour_all).sum()
     if good.empty:
-        return to_hourly(frames.iloc[0:0])
+        return to_hourly(frames.iloc[0:0], min_frames, tz)
     hour = good.index.floor("h")
     g = good.groupby(hour)
     out = g[list(MEAN_COLS)].mean()

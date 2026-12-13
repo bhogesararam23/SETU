@@ -50,3 +50,13 @@ def test_empty_and_all_bad_inputs_give_an_empty_frame():
     bad = frames([{"ts": f"2026-10-10T10:{m:02d}:00Z", "flags": "sps_down"}
                   for m in (0, 10, 20)])
     assert to_hourly(bad).empty
+
+
+def test_hours_are_cut_on_the_site_clock_not_utc():
+    # 10:00-10:20 UTC is 15:30-15:50 in Asia/Kolkata: one local hour (15:00).
+    rows = [{"ts": f"2026-10-10T10:{m:02d}:00Z"} for m in (0, 10, 20)]
+    h = to_hourly(frames(rows), tz="Asia/Kolkata")
+    assert [str(t) for t in h.index] == ["2026-10-10 15:00:00+05:30"]
+    # Frames that straddle the local hour boundary land in two bins.
+    rows = [{"ts": f"2026-10-10T10:{m:02d}:00Z"} for m in (20, 25, 30, 35, 40, 50)]
+    assert len(to_hourly(frames(rows), min_frames=2, tz="Asia/Kolkata")) == 2
