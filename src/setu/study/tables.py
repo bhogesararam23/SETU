@@ -1,0 +1,126 @@
+"""Machine-readable tables from the committed study results.
+
+CSV, one file per table, written with fixed column order, fixed float
+formatting and sorted rows, so regenerating them from unchanged JSON is a
+byte-identical no-op and a diff means a number moved.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Sequence
+
+
+def _fmt(v: Any) -> str:
+    if v is None:
+        return ""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, float):
+        return f"{v:.6g}"
+    return str(v)
+
+
+def _csv(header: Sequence[str], rows: Iterable[Sequence[Any]]) -> str:
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(header)
+    for row in rows:
+        w.writerow([_fmt(c) for c in row])
+    return buf.getvalue()
+
+
+def _ci(s: Mapping[str, Any]) -> list[Any]:
+    return [s.get("mean"), s.get("ci_low"), s.get("ci_high"), s.get("n")]
+
+
+def build(results: Mapping[str, Any]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    cal = results.get("calibration")
+    if cal:
+        rows = []
+        for method, m in cal["methods"].items():
+            for metric in ("mae", "r2", "bias", "epa_all"):
+                if metric in m:
+                    rows.append([method, metric, *_ci(m[metric])])
+        out["calibration_methods.csv"] = _csv(
+            ["method", "metric", "mean", "ci_low", "ci_high", "nodes"], rows)
+    contrasts: list[list[Any]] = []
+    for study, key in (("calibration", "contrasts"), ("attribution", "contrasts")):
+        block = results.get(study)
+        if not block:
+            continue
+        for name, c in sorted(block[key].items()):
+            est = c.get("mean", c.get("accuracy_gain"))
+            contrasts.append([study, name, est, c["ci_low"], c["ci_high"],
+                              c.get("unit"), c.get("clusters"), c.get("test"),
+                              c.get("p"), c.get("p_floor"), c.get("p_holm"),
+                              c.get("holm_family"), c.get("significant_after_holm")])
+    if contrasts:
+        out["contrasts.csv"] = _csv(
+            ["study", "contrast", "estimate", "ci_low", "ci_high", "unit", "clusters",
+             "test", "p", "p_floor", "p_holm", "holm_family", "significant_after_holm"],
+            contrasts)
+    att = results.get("attribution")
+    if att:
+        out["attribution_variants.csv"] = _csv(
+            ["variant", "accuracy", "balanced_accuracy", "macro_f1", "scored_hours"],
+            [[k, v["accuracy"], v["balanced_accuracy"], v["macro_f1"], v["scored_hours"]]
+             for k, v in att["variants"].items()])
+    sens = results.get("sensitivity")
+    if sens:
+        rows = []
+        for axis, items in sens["axes"].items():
+            if axis == "half_life_scale":
+                for row in items:
+                    for lever, v in sorted(row["levers"].items()):
+                        rows.append([axis, row["scale"], row["shipped"], lever,
+                                     v["gain"], "", ""])
+            else:
+                for row in items:
+                    rows.append([axis, row["value"], row["shipped"], "",
+                                 row["dispatches"], row["dispatches_per_node_day"],
+                                 row["suppressed"]])
+        out["sensitivity.csv"] = _csv(
+            ["axis", "value", "shipped", "lever", "dispatches_or_gain",
+             "per_node_day", "suppressed"], rows)
+    rob = results.get("robustness")
+    if rob:
+        out["robustness.csv"] = _csv(
+            ["metric", "mean", "ci_low", "ci_high", "min", "max", "seeds"],
+            [[k, v["mean"], v["ci_low"], v["ci_high"], v["min"], v["max"], v["n"]]
+             for k, v in sorted(rob["metrics"].items())])
+    ctl = results.get("controls")
+    if ctl:
+        h1, h2 = ctl["H1_permuted_labels"], ctl["H2_null_twin_named_share"]
+        h3, h4 = ctl["H3_null_twin_dispatches"], ctl["H4_shuffled_inputs"]
+        out["controls.csv"] = _csv(
+            ["control", "value", "bound", "within_bound"],
+            [["H1_permuted_label_accuracy", h1["accuracy"]["mean"], h1["bound"], h1["mean_within_bound"]],
+             ["H2_null_twin_named_share", h2["share"], h2["bound"], h2["within_bound"]],
+             ["H3_null_twin_coarse_dispatches", h3["coarse_source_dispatches"], 0, h3["within_bound"]],
+             ["H4_accuracy_loss_when_shuffled", h4["loss"], 0.05, h4["within_bound"]]])
+    mis = results.get("misspecification")
+    if mis:
+        rows = []
+        for s in mis["settings"]:
+            m = s["metrics"]
+            rows.append([s["parameter"], s["value"]] + [
+                m[k]["mean"] for k in ("mae_raw", "mae_humidity", "mae_linear",
+                                       "mae_boosted", "attribution_accuracy", "dispatches")])
+        out["misspecification.csv"] = _csv(
+            ["parameter", "value", "mae_raw", "mae_humidity", "mae_linear",
+             "mae_boosted", "attribution_accuracy", "dispatches"], rows)
+    return out
+
+
+def write(results: Mapping[str, Any], directory: Path) -> list[Path]:
+    directory.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, text in sorted(build(results).items()):
+        path = directory / name
+        path.write_text(text, encoding="utf-8")
+        paths.append(path)
+    return paths
