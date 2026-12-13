@@ -148,19 +148,24 @@ def verify_record(rec: dict[str, Any], root: Path = ROOT) -> list[Check]:
         if files else "a measured record names its result files")
     want = (rec.get("inputs") or {}).get("fingerprint")
     if want and files and all(f.exists() for f in files):
+        # The fingerprint lives in the results, or in a shared provenance file
+        # that every study of one input window points at. The provenance file
+        # is shared context and is deliberately exempt from the ordering rule
+        # below: it is older than any one experiment.
         found = set()
-        for f in files:
+        sources = list(files)
+        if rec.get("provenance"):
+            sources.append(root / rec["provenance"])
+        for f in sources:
             try:
                 doc = json.loads(f.read_text(encoding="utf-8"))
-            except ValueError:
+            except (OSError, ValueError):
                 continue
             fp = _dig(doc, "fingerprint") or _dig(doc, "provenance.fingerprint")
             if fp:
                 found.add(fp)
-        prov = root / "results/study/provenance.json"
-        if not found and prov.exists():
-            found.add(json.loads(prov.read_text()).get("fingerprint"))
-        add("fingerprint_matches", want in found, f"declared {want}, results carry {sorted(map(str, found))}")
+        add("fingerprint_matches", want in found,
+            f"declared {want}, results carry {sorted(map(str, found))}")
     outcomes = rec.get("outcomes") or {}
     ids = {h["id"] for h in hyps if isinstance(h, dict) and "id" in h}
     add("every_hypothesis_has_an_outcome",
