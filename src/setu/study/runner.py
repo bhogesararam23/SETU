@@ -12,11 +12,11 @@ from ..config import load_action_table, load_site
 from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
-from . import (attribution_ablation, calibration_cv, controls, hardware,
+from . import (attribution_ablation, calibration_cv, controls, hardware, inlet,
                misspecification, realdata, robustness, sensitivity)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
-           "controls", "misspecification", "hardware", "realdata")
+           "controls", "misspecification", "hardware", "realdata", "inlet")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -100,6 +100,9 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         except KeyError:
             pass
         out["realdata"] = realdata.run(twin_ratios=ratios)
+    if "inlet" in which:
+        stage("coarse inlet loss")
+        out["inlet"] = inlet.run(hourly, site, lattice, threshold=threshold)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -433,6 +436,34 @@ def render(r: dict[str, object]) -> str:
             f"model's MAE was {d['boosted_over_linear_mae']:.2f} times the linear model's. With five "
             "sensors the exact sign-flip test cannot return a p-value below 1/16, so no contrast "
             "here can survive a Holm family of three.")
+        add("")
+
+    if "inlet" in r:
+        d = r["inlet"]
+        add("## 9. What if the sensor loses coarse particles?")
+        add("")
+        add(f"Registered as X009. An inlet transmission {d['inlet_form']} (k = {d['k']:g}) at d50 of "
+            f"{', '.join(f'{x:g}' for x in d['d50_um'])} um, against no loss, on the same Mie-counter twin. "
+            "The curve and the grid are assumptions, not measurements of any instrument.")
+        add("")
+        add("| d50 (um) | Coarse reading kept (R) | Boosted MAE change | Classifier loss (vs trained on it) | Coarse-source recall fall | Size-fraction gain shrinkage |")
+        add("| --- | --- | --- | --- | --- | --- |")
+        for key, s_ in d["settings"].items():
+            add(f"| {key} | {s_['coarse_retention']['R']:.2f} | {100 * s_['boosted_mae_change']:+.1f}% | "
+                f"{s_['classifier']['accuracy_loss']:+.3f} | {s_['coarse_recall']['fall']:+.3f} | "
+                f"{s_['ablation']['gain_shrinkage']:+.3f} |")
+        add("")
+        lo = d["lossless"]
+        add(f"Without loss: boosted MAE {lo['boosted_mae']:.2f} ug/m3, classifier accuracy "
+            f"{_ci(lo['classifier_accuracy'], 3)}, coarse-source recall {lo['coarse_recall']:.3f}, "
+            f"size-fraction gain {lo['ablation_gain_mean']:+.3f}.")
+        add("")
+        for key, s_ in d["settings"].items():
+            t, a = s_["classifier"]["test"], s_["ablation"]["test"]
+            def fmt(x):
+                return "no test" if x["p"] is None else (
+                    f"paired sign-flip ({x['method']}) over {x['n']} nodes, p = {x['p']:.3g} (floor {x['floor']:.2g})")
+            add(f"- d50 {key}: classifier loss {fmt(t)}; gain shrinkage {fmt(a)}")
         add("")
 
     return "\n".join(L) + "\n"
