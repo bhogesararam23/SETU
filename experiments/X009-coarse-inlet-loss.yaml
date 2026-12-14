@@ -1,6 +1,6 @@
 id: X009
 title: Do the conclusions survive coarse-particle losses in the sensor inlet?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   Published evaluations report that low-cost optical counters underestimate the
@@ -36,6 +36,7 @@ analysis:
   family: none; H3 and H4 are single registered tests, H1, H2 and H5 are bounds on point estimates
   interval: percentile bootstrap over nodes
 inputs:
+  fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only inlet
 boundaries:
@@ -43,3 +44,21 @@ boundaries:
   - Spheres only, one fixed curve for every mode and humidity; no dependence of loss on wind speed, flow or particle density.
   - Loss is applied to the sensor reading; the twin's truth is unchanged, so the study cannot say what true coarse mass the loss hides.
   - Sources, weather and node failures are shared across settings, so it does not test misspecification of the source model, and it does not estimate between-seed variance.
+results: [results/study/inlet.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/inlet.json settings[*].coarse_retention.R = 0.504 (d50 6), 0.289 (4), 0.115 (2.5): strictly decreasing, and below the registered 0.5 at 2.5 um"
+  H2:
+    result: supported
+    evidence: "results/study/inlet.json settings[*].boosted_mae_change = -2.4%, -7.0%, -8.5% against a lossless 1.29 ug/m3; all within the registered 25%. The error fell slightly rather than rose"
+  H3:
+    result: falsified
+    evidence: "results/study/inlet.json settings.4.classifier.accuracy_loss = 0.048, below the registered 0.05, so the registered criterion is met although the paired sign-flip is significant (p 0.000275). The loss is 0.036 at d50 6 and 0.053 at d50 2.5: it grows with the loss but never exceeds about five points. The bound was missed by 0.002; it is reported as falsified, not rounded"
+  H4:
+    result: supported
+    evidence: "results/study/inlet.json settings.2.5.ablation; the size-fraction gain is smaller by 0.005 accuracy (sign-flip p 0.043, no multiplicity family), so the registered criterion is met. The effect is half a percentage point, and at the milder settings the gain is larger, not smaller (shrinkage -0.010 at d50 4, p 0.003; -0.013 at d50 6, p 0.0009), so the registered monotone story does not hold beyond d50 2.5"
+  H5:
+    result: falsified
+    evidence: "results/study/inlet.json settings.2.5.coarse_recall.fall = -0.017: recall on construction and road dust against a classifier trained without loss did not fall; it rose slightly (lossless 0.895)"
