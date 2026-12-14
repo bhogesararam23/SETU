@@ -3,6 +3,15 @@
 Notable changes, newest first. The version in `pyproject.toml` is the one the
 container image and the service report.
 
+## 0.5.1 - coarse inlet loss
+
+- **Inlet loss.** The Mie counter takes an optional size-dependent transmission.
+  X009, registered before any code existed: with d50 at 6, 4 and 2.5 um the sensor
+  keeps 0.50, 0.29 and 0.12 of its coarse reading, PM2.5 calibration moves by under
+  10%, and a classifier trained without loss gives up 0.036 to 0.053 accuracy.
+  Two of five hypotheses falsified (H3 by 0.002; H5, recall did not fall). The
+  transmission curve is an assumption. Closes #18.
+
 ## 0.5.0 - hardware simulation, real data, verified literature
 
 - **Optical hardware simulation.** `setu.hardware`: an optical particle counter
