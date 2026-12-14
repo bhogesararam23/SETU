@@ -104,8 +104,8 @@ def _r(x):
     return None if x is None else float(f"{x:.6g}")
 
 
-def run(twin_obj, nodes: Sequence, *, train_frac: float = 0.6
-        ) -> dict[str, object]:
+def run(twin_obj, nodes: Sequence, *, train_frac: float = 0.6,
+        keep_per_node: bool = False) -> dict[str, object]:
     sigs, _ = load_signatures()
     feats = pd.concat({n.id: build_features(twin_obj.raw(n)) for n in nodes})
     labels = pd.concat({n.id: twin_obj.truth(n)["dominant_source"] for n in nodes})
@@ -170,7 +170,8 @@ def run(twin_obj, nodes: Sequence, *, train_frac: float = 0.6
             p=_r(res["p"]), p_floor=_r(res["floor"]), p_holm=_r(res["p_holm"]),
             holm_family=res["family_size"], significant_after_holm=res["reject_holm"])
     for res in results.values():
-        res.pop("per_node_accuracy", None)
+        if not keep_per_node:
+            res.pop("per_node_accuracy", None)
     return {"classes": classes, "reject_classes": reject,
             "train_hours": int(train.sum()), "test_hours": int(test.sum()),
             "nodes": len(nodes), "variants": results, "contrasts": contrasts,
