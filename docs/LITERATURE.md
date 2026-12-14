@@ -177,5 +177,7 @@ author list for the EPA report.
 - No instrument is characterised here; the optical simulation's wavelength,
   detector window, refractive indices and hygroscopicities are assumptions.
 - No measured intervention effect in Rajkot; effect sizes are other cities'.
-- Coarse-particle inlet losses, which [@kuula2020] and [@kaur2026] indicate are
-  consequential for low-cost counters, are not modelled.
+- Coarse-particle losses, which [@kuula2020] and [@kaur2026] indicate are
+  consequential for low-cost counters, are modelled only as an assumed smooth
+  inlet transmission (X009); no instrument's curve was measured, and the finding
+  that the pipeline is robust to it holds for that assumption alone.

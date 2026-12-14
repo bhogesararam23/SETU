@@ -231,3 +231,19 @@ Paired MAE contrasts over sensors (negative favours the first term):
 
 The humidity-only correction lowered MAE on 5 of 5 sensors. Its MAE as a share of raw MAE is 0.71 here, against 0.59 on the Mie twin and 0.36 on the base twin. The linear model met the EPA targets on 0 of 5 sensors; the boosted model's MAE was 1.21 times the linear model's. With five sensors the exact sign-flip test cannot return a p-value below 1/16, so no contrast here can survive a Holm family of three.
 
+## 9. What if the sensor loses coarse particles?
+
+Registered as X009. An inlet transmission eta(d) = 1/(1+(d/d50)^k) on the wet diameter (k = 3) at d50 of 6, 4, 2.5 um, against no loss, on the same Mie-counter twin. The curve and the grid are assumptions, not measurements of any instrument.
+
+| d50 (um) | Coarse reading kept (R) | Boosted MAE change | Classifier loss (vs trained on it) | Coarse-source recall fall | Size-fraction gain shrinkage |
+| --- | --- | --- | --- | --- | --- |
+| 2.5 | 0.12 | -8.5% | +0.053 | -0.017 | +0.005 |
+| 4 | 0.29 | -7.0% | +0.048 | -0.023 | -0.010 |
+| 6 | 0.50 | -2.4% | +0.036 | -0.015 | -0.013 |
+
+Without loss: boosted MAE 1.29 ug/m3, classifier accuracy 0.912 (0.893 to 0.927), coarse-source recall 0.895, size-fraction gain +0.144.
+
+- d50 2.5: classifier loss paired sign-flip (exact) over 16 nodes, p = 0.000244 (floor 3.1e-05); gain shrinkage paired sign-flip (exact) over 16 nodes, p = 0.0431 (floor 3.1e-05)
+- d50 4: classifier loss paired sign-flip (exact) over 16 nodes, p = 0.000275 (floor 3.1e-05); gain shrinkage paired sign-flip (exact) over 16 nodes, p = 0.00299 (floor 3.1e-05)
+- d50 6: classifier loss paired sign-flip (exact) over 16 nodes, p = 0.000275 (floor 3.1e-05); gain shrinkage paired sign-flip (exact) over 16 nodes, p = 0.000854 (floor 3.1e-05)
+

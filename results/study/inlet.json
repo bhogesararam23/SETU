@@ -1,0 +1,280 @@
+{
+  "d50_um": [
+    6.0,
+    4.0,
+    2.5
+  ],
+  "inlet_form": "eta(d) = 1/(1+(d/d50)^k) on the wet diameter",
+  "k": 3.0,
+  "lossless": {
+    "ablation_gain_mean": 0.14449095976454973,
+    "boosted_mae": 1.293,
+    "classifier_accuracy": {
+      "ci_high": 0.927,
+      "ci_low": 0.893,
+      "mean": 0.912,
+      "n": 16,
+      "sd": 0.036
+    },
+    "coarse_recall": 0.8950437317784257
+  },
+  "nodes": 16,
+  "note": "The transmission curve, its steepness and the d50 grid are assumptions; results are conditional on them and describe no particular instrument.",
+  "settings": {
+    "2.5": {
+      "ablation": {
+        "full": {
+          "ci_high": 0.924,
+          "ci_low": 0.886,
+          "mean": 0.907,
+          "n": 16,
+          "sd": 0.04
+        },
+        "gain_mean": 0.13961781328240233,
+        "gain_shrinkage": 0.004873146482147414,
+        "lossless_gain_mean": 0.14449095976454973,
+        "test": {
+          "floor": 3.0517578125e-05,
+          "method": "exact",
+          "n": 16,
+          "observed": 0.004873146482147414,
+          "p": 0.0430908203125
+        },
+        "without_size_fraction": {
+          "ci_high": 0.78,
+          "ci_low": 0.756,
+          "mean": 0.768,
+          "n": 16,
+          "sd": 0.025
+        }
+      },
+      "boosted_mae": 1.183,
+      "boosted_mae_change": -0.08507347254447017,
+      "classifier": {
+        "accuracy_loss": 0.05267272734930467,
+        "test": {
+          "floor": 3.0517578125e-05,
+          "method": "exact",
+          "n": 16,
+          "observed": 0.05267272734930467,
+          "p": 0.000244140625
+        },
+        "trained_on_this_sensor": {
+          "ci_high": 0.924,
+          "ci_low": 0.886,
+          "mean": 0.907,
+          "n": 16,
+          "sd": 0.04
+        },
+        "trained_without_loss": {
+          "ci_high": 0.868,
+          "ci_low": 0.841,
+          "mean": 0.855,
+          "n": 16,
+          "sd": 0.028
+        }
+      },
+      "coarse_recall": {
+        "fall": -0.017492711370262426,
+        "lossless": 0.8950437317784257,
+        "trained_without_loss_scored_here": 0.9125364431486881
+      },
+      "coarse_retention": {
+        "R": 0.11511179441987726,
+        "per_node": {
+          "rajkot-00": 0.15184999867868515,
+          "rajkot-01": 0.11474538694594295,
+          "rajkot-02": 0.1107433119636084,
+          "rajkot-05": 0.0970469873852423,
+          "rajkot-07": 0.11507897687845102,
+          "rajkot-08": 0.10816840471463533,
+          "rajkot-10": 0.10726823048448321,
+          "rajkot-11": 0.11450673130295673,
+          "rajkot-12": 0.13337754552308898,
+          "rajkot-13": 0.11849020049965686,
+          "rajkot-15": 0.11335494888134207,
+          "rajkot-16": 0.1073664422506168,
+          "rajkot-17": 0.10259035289989205,
+          "rajkot-18": 0.11697760346967968
+        },
+        "summary": {
+          "ci_high": 0.122,
+          "ci_low": 0.109,
+          "mean": 0.115,
+          "n": 14,
+          "sd": 0.014
+        }
+      }
+    },
+    "4": {
+      "ablation": {
+        "full": {
+          "ci_high": 0.94,
+          "ci_low": 0.9,
+          "mean": 0.923,
+          "n": 16,
+          "sd": 0.043
+        },
+        "gain_mean": 0.15488163615923814,
+        "gain_shrinkage": -0.010390676394688388,
+        "lossless_gain_mean": 0.14449095976454973,
+        "test": {
+          "floor": 3.0517578125e-05,
+          "method": "exact",
+          "n": 16,
+          "observed": -0.010390676394688388,
+          "p": 0.00299072265625
+        },
+        "without_size_fraction": {
+          "ci_high": 0.78,
+          "ci_low": 0.756,
+          "mean": 0.768,
+          "n": 16,
+          "sd": 0.025
+        }
+      },
+      "boosted_mae": 1.203,
+      "boosted_mae_change": -0.0696055684454755,
+      "classifier": {
+        "accuracy_loss": 0.047802545993651746,
+        "test": {
+          "floor": 3.0517578125e-05,
+          "method": "exact",
+          "n": 16,
+          "observed": 0.047802545993651746,
+          "p": 0.000274658203125
+        },
+        "trained_on_this_sensor": {
+          "ci_high": 0.94,
+          "ci_low": 0.9,
+          "mean": 0.923,
+          "n": 16,
+          "sd": 0.043
+        },
+        "trained_without_loss": {
+          "ci_high": 0.889,
+          "ci_low": 0.86,
+          "mean": 0.875,
+          "n": 16,
+          "sd": 0.03
+        }
+      },
+      "coarse_recall": {
+        "fall": -0.023323615160349864,
+        "lossless": 0.8950437317784257,
+        "trained_without_loss_scored_here": 0.9183673469387755
+      },
+      "coarse_retention": {
+        "R": 0.2886405506356202,
+        "per_node": {
+          "rajkot-00": 0.34744386693456863,
+          "rajkot-01": 0.28618225296025185,
+          "rajkot-02": 0.2841051603223388,
+          "rajkot-05": 0.25788770064492406,
+          "rajkot-07": 0.291556047479003,
+          "rajkot-08": 0.28597692747195774,
+          "rajkot-10": 0.28498760264490003,
+          "rajkot-11": 0.28555207300122804,
+          "rajkot-12": 0.3114339364395978,
+          "rajkot-13": 0.2863312729710071,
+          "rajkot-15": 0.28036620777250454,
+          "rajkot-16": 0.28260870881715555,
+          "rajkot-17": 0.2702048396293275,
+          "rajkot-18": 0.2863311118099187
+        },
+        "summary": {
+          "ci_high": 0.3,
+          "ci_low": 0.28,
+          "mean": 0.289,
+          "n": 14,
+          "sd": 0.02
+        }
+      }
+    },
+    "6": {
+      "ablation": {
+        "full": {
+          "ci_high": 0.944,
+          "ci_low": 0.902,
+          "mean": 0.926,
+          "n": 16,
+          "sd": 0.045
+        },
+        "gain_mean": 0.15792502293680416,
+        "gain_shrinkage": -0.013434063172254401,
+        "lossless_gain_mean": 0.14449095976454973,
+        "test": {
+          "floor": 3.0517578125e-05,
+          "method": "exact",
+          "n": 16,
+          "observed": -0.013434063172254401,
+          "p": 0.0008544921875
+        },
+        "without_size_fraction": {
+          "ci_high": 0.78,
+          "ci_low": 0.756,
+          "mean": 0.768,
+          "n": 16,
+          "sd": 0.025
+        }
+      },
+      "boosted_mae": 1.262,
+      "boosted_mae_change": -0.023975251353441585,
+      "classifier": {
+        "accuracy_loss": 0.03629909369233686,
+        "test": {
+          "floor": 3.0517578125e-05,
+          "method": "exact",
+          "n": 16,
+          "observed": 0.03629909369233686,
+          "p": 0.000274658203125
+        },
+        "trained_on_this_sensor": {
+          "ci_high": 0.944,
+          "ci_low": 0.902,
+          "mean": 0.926,
+          "n": 16,
+          "sd": 0.045
+        },
+        "trained_without_loss": {
+          "ci_high": 0.902,
+          "ci_low": 0.874,
+          "mean": 0.889,
+          "n": 16,
+          "sd": 0.029
+        }
+      },
+      "coarse_recall": {
+        "fall": -0.014577259475218596,
+        "lossless": 0.8950437317784257,
+        "trained_without_loss_scored_here": 0.9096209912536443
+      },
+      "coarse_retention": {
+        "R": 0.5042111550283502,
+        "per_node": {
+          "rajkot-00": 0.5422486488508192,
+          "rajkot-01": 0.5044242470221728,
+          "rajkot-02": 0.497382843102132,
+          "rajkot-05": 0.4740328712975849,
+          "rajkot-07": 0.5090627885501365,
+          "rajkot-08": 0.5040812276718262,
+          "rajkot-10": 0.4999657097376042,
+          "rajkot-11": 0.5030638233369296,
+          "rajkot-12": 0.5289194565901935,
+          "rajkot-13": 0.5058197943575348,
+          "rajkot-15": 0.4998737871431555,
+          "rajkot-16": 0.5004073078644502,
+          "rajkot-17": 0.4864315376024072,
+          "rajkot-18": 0.503242127269956
+        },
+        "summary": {
+          "ci_high": 0.513,
+          "ci_low": 0.497,
+          "mean": 0.504,
+          "n": 14,
+          "sd": 0.016
+        }
+      }
+    }
+  }
+}

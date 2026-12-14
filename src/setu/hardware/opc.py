@@ -102,6 +102,22 @@ def scattering_signal(d_um: Sequence[float], m: complex,
 
 
 @dataclasses.dataclass(frozen=True)
+class Inlet:
+    """Size-dependent transmission of the sensor inlet: 1 / (1 + (d/d50)^k).
+
+    A smooth stand-in for the inlet and flow-path losses that published
+    evaluations report for low-cost counters at the coarse end. The form, the
+    steepness `k` and the cut-off `d50` are assumptions (see experiments/X009),
+    not measurements of any instrument. Applied to the wet particle diameter.
+    """
+    d50_um: float
+    k: float = 3.0
+
+    def transmission(self, d_um: np.ndarray) -> np.ndarray:
+        return 1.0 / (1.0 + (np.asarray(d_um, float) / self.d50_um) ** self.k)
+
+
+@dataclasses.dataclass(frozen=True)
 class Mode:
     """One lognormal aerosol mode: dry mass, count median diameter, material."""
     mass_ugm3: float
@@ -115,8 +131,9 @@ class OpticalCounter:
 
     def __init__(self, detector: Detector = Detector(), cuts_um: Sequence[float] = CUTS_UM,
                  d_min: float = 0.05, d_max: float = 25.0, n_grid: int = 360,
-                 assumed_density: float = 1.65):
+                 assumed_density: float = 1.65, inlet: Inlet | None = None):
         self.det, self.cuts = detector, tuple(cuts_um)
+        self.inlet = inlet
         self.d = np.logspace(math.log10(d_min), math.log10(d_max), n_grid)
         self.assumed_density = assumed_density
         # PSL calibration: the signal a PSL sphere of each nominal cut produces.
@@ -164,6 +181,8 @@ class OpticalCounter:
         m_wet = wet_refractive_index(complex(mat["m"]), gf)
         d_dry, dn = self._number_per_m3(Mode(1.0, cmd_um, gsigma, material))
         sig = scattering_signal(d_dry * gf, m_wet, self.det)
+        if self.inlet is not None:
+            dn = dn * self.inlet.transmission(d_dry * gf)
         gt = np.array([dn[sig >= thr].sum() for thr in self.thresholds])
         # Mass the way a counter builds it: spheres of a fixed density at the
         # nominal diameter of each differential bin, summed up to the cut.

@@ -116,3 +116,26 @@ def test_humidity_response_depends_on_the_material_in_the_twin(pair):
     wet = t["rh"] > 90
     ratio = (r["pm25"] / t["pm25"])
     assert ratio[wet].median() > 1.5 * ratio[t["rh"] < 50].median()
+
+
+def test_an_inlet_removes_coarse_particles_and_leaves_fine_ones(counter):
+    lossy = opc.OpticalCounter(inlet=opc.Inlet(d50_um=2.5))
+    dust = [opc.Mode(20, 2.0, 1.9, "mineral_dust")]
+    fine = [opc.Mode(20, 0.2, 1.6, "organic")]
+    c_clean, c_lossy = counter.measure(dust, 40), lossy.measure(dust, 40)
+    assert c_lossy["pm10"] < 0.5 * c_clean["pm10"]
+    f_clean, f_lossy = counter.measure(fine, 40), lossy.measure(fine, 40)
+    assert f_lossy["pm25"] == pytest.approx(f_clean["pm25"], rel=0.02)
+
+
+def test_transmission_is_one_half_at_the_cutoff_and_monotone():
+    inlet = opc.Inlet(d50_um=4.0, k=3.0)
+    t = inlet.transmission(np.array([0.1, 1.0, 4.0, 8.0, 20.0]))
+    assert t[2] == pytest.approx(0.5) and (np.diff(t) < 0).all() and t[0] > 0.99
+
+
+def test_a_tighter_cutoff_never_reports_more_coarse_mass():
+    modes = [opc.Mode(20, 2.0, 1.9, "road_dust")]
+    reported = [opc.OpticalCounter(inlet=opc.Inlet(d)).measure(modes, 50)["pm10"]
+                for d in (10.0, 6.0, 4.0, 2.5)]
+    assert reported == sorted(reported, reverse=True)

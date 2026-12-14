@@ -1,0 +1,64 @@
+id: X009
+title: Do the conclusions survive coarse-particle losses in the sensor inlet?
+status: measured
+registration: prospective
+question: >-
+  Published evaluations report that low-cost optical counters underestimate the
+  coarse mode (size-selectivity of the inlet and optics; PM2.5 and PM10
+  underestimation under dust loading). The Mie counter in X007 transmits every
+  size equally, so the attribution layer's key channel (the coarse fraction) has
+  never been tested against a sensor that loses coarse particles. With a
+  size-dependent inlet transmission added, how much do the coarse reading, the
+  calibration, the classifier and the value of the size-fraction channels change?
+hypotheses:
+  - id: H1
+    statement: The reported coarse mass (PM10 minus PM2.5 from the sensor) falls monotonically as the inlet cut-off d50 decreases through 6, 4 and 2.5 um, and at d50 = 2.5 um it is below half its value with no loss.
+    falsified_if: R(d50) (defined in analysis) is not strictly decreasing across 6, 4 and 2.5 um, or R(2.5) is 0.5 or more.
+  - id: H2
+    statement: The reference-fitted boosted calibration of PM2.5 is robust to coarse loss, because the calibration target lies mostly below the loss region.
+    falsified_if: Boosted mean MAE at any of the three d50 values differs from its no-loss value by 25% or more.
+  - id: H3
+    statement: A classifier trained on the no-loss Mie twin loses at least 0.05 accuracy when scored on the d50 = 4 um twin, relative to a classifier trained on that twin.
+    falsified_if: The accuracy loss is below 0.05, or the paired sign-flip over nodes is not significant (alpha 0.05, no multiplicity family).
+  - id: H4
+    statement: The accuracy gain from the size-fraction channels (full model minus the model without them, each trained and scored on the same twin) is smaller at d50 = 2.5 um than with no loss.
+    falsified_if: The per-node gain at d50 = 2.5 um is not smaller on average, or the paired sign-flip over nodes of the gain difference is not significant (alpha 0.05, no multiplicity family).
+  - id: H5
+    statement: The share of true construction and road-dust hours that a classifier trained on the no-loss twin names correctly falls by at least 0.10 when scored on the d50 = 2.5 um twin.
+    falsified_if: The fall in that recall is below 0.10.
+unit_of_inference: node
+analysis:
+  inlet: transmission eta(d) = 1 / (1 + (d / d50)^k) with k = 3, applied to the wet particle diameter and to every mode, multiplying number concentration before binning; d50 in {6, 4, 2.5} um against no loss. The functional form, k and the d50 grid are assumptions chosen to span mild to severe loss; they are not measurements of any instrument.
+  design: 16 nodes as X002 and X007; the Mie twin with the base twin's seed, sources and failures; calibration folds and the classifier split as X007
+  R_definition: for each non-dead node, the median over hours with true coarse mass above 2 ug/m3 of the sensor's raw coarse reading, divided by the same median with no loss; R(d50) is the mean of that ratio over nodes
+  recall_definition: over held-out hours whose twin label is construction or road_dust, the share the classifier names as the true source
+  test: paired sign-flip over nodes (exact enumeration)
+  family: none; H3 and H4 are single registered tests, H1, H2 and H5 are bounds on point estimates
+  interval: percentile bootstrap over nodes
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only inlet
+boundaries:
+  - "The transmission curve, its steepness and the d50 grid are assumptions. The result is conditional on them and says nothing about any particular instrument, whose inlet and optics were not characterised here."
+  - Spheres only, one fixed curve for every mode and humidity; no dependence of loss on wind speed, flow or particle density.
+  - Loss is applied to the sensor reading; the twin's truth is unchanged, so the study cannot say what true coarse mass the loss hides.
+  - Sources, weather and node failures are shared across settings, so it does not test misspecification of the source model, and it does not estimate between-seed variance.
+results: [results/study/inlet.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/inlet.json settings[*].coarse_retention.R = 0.504 (d50 6), 0.289 (4), 0.115 (2.5): strictly decreasing, and below the registered 0.5 at 2.5 um"
+  H2:
+    result: supported
+    evidence: "results/study/inlet.json settings[*].boosted_mae_change = -2.4%, -7.0%, -8.5% against a lossless 1.29 ug/m3; all within the registered 25%. The error fell slightly rather than rose"
+  H3:
+    result: falsified
+    evidence: "results/study/inlet.json settings.4.classifier.accuracy_loss = 0.048, below the registered 0.05, so the registered criterion is met although the paired sign-flip is significant (p 0.000275). The loss is 0.036 at d50 6 and 0.053 at d50 2.5: it grows with the loss but never exceeds about five points. The bound was missed by 0.002; it is reported as falsified, not rounded"
+  H4:
+    result: supported
+    evidence: "results/study/inlet.json settings.2.5.ablation; the size-fraction gain is smaller by 0.005 accuracy (sign-flip p 0.043, no multiplicity family), so the registered criterion is met. The effect is half a percentage point, and at the milder settings the gain is larger, not smaller (shrinkage -0.010 at d50 4, p 0.003; -0.013 at d50 6, p 0.0009), so the registered monotone story does not hold beyond d50 2.5"
+  H5:
+    result: falsified
+    evidence: "results/study/inlet.json settings.2.5.coarse_recall.fall = -0.017: recall on construction and road dust against a classifier trained without loss did not fall; it rose slightly (lossless 0.895)"
