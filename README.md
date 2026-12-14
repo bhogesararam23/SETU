@@ -140,6 +140,9 @@ alternatives, over nodes, seeds and settings rather than hours. In short:
   SPS30 units from a public dataset the raw error is 9 to 92 ug/m3 and no calibrated
   unit meets the EPA targets (calibration layer only; whether the units were
   co-located with the reference is not stated).
+- Losing most of the coarse reading to an assumed inlet cut-off barely moves the
+  pipeline (calibration within 10%, classifier loss at most about five points); the
+  curve is an assumption, not a measurement.
 - **A negative control fails.** On a twin with nothing injected the classifier names
   a source on 51% of hours and the engine issues 172 coarse-source dispatches, so its
   abstention is not detection of absence (issue #13).

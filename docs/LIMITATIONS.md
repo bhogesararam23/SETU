@@ -208,6 +208,19 @@ left for a reader to discover.
   and marks it stale past seven days; live state is in the Field tab, and the two
   are different things.
 
+## 9a. The coarse channel under inlet loss is an assumption
+
+Published evaluations report that low-cost counters lose coarse particles, and
+the coarse fraction is the channel the attribution layer relies on. X009 adds an
+assumed transmission 1/(1+(d/d50)^3) to the Mie counter. With d50 down to 2.5 um
+the sensor keeps about 12% of its coarse reading, and the pipeline still holds:
+PM2.5 calibration changes by under 10%, a classifier trained without loss gives up
+at most about five points, and recall on construction and road dust does not
+fall. That is robustness to *this* curve. The curve, its steepness and the grid
+are assumptions with no instrument behind them, a real inlet also depends on flow
+and wind, and the twin's coarse mode is a log-normal chosen for its mass below
+10 um. Two of five hypotheses (H3, H5) came out falsified; H3 by 0.002.
+
 ## 10. Small things a reviewer will notice
 
 - `client.setInsecure()` in the firmware. Cert pinning is a real TODO.
