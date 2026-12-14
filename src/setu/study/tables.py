@@ -127,6 +127,20 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
             ["training_twin", "scoring_twin", "accuracy_mean", "ci_low", "ci_high", "nodes"],
             [["base", "mie", *_ci(ct["trained_on_ideal_scored_on_mie"])],
              ["mie", "mie", *_ci(ct["trained_on_mie_scored_on_mie"])]])
+    inl = results.get("inlet")
+    if inl:
+        rows = [["none", None, inl["lossless"]["boosted_mae"], None,
+                 inl["lossless"]["classifier_accuracy"]["mean"], inl["lossless"]["coarse_recall"],
+                 inl["lossless"]["ablation_gain_mean"]]]
+        for key, s_ in inl["settings"].items():
+            rows.append([key, s_["coarse_retention"]["R"], s_["boosted_mae"], s_["boosted_mae_change"],
+                         s_["classifier"]["trained_on_this_sensor"]["mean"],
+                         s_["coarse_recall"]["trained_without_loss_scored_here"],
+                         s_["ablation"]["lossless_gain_mean"] - s_["ablation"]["gain_shrinkage"]])
+        out["inlet_loss.csv"] = _csv(
+            ["d50_um", "coarse_reading_kept", "boosted_mae", "boosted_mae_change",
+             "classifier_accuracy_trained_here", "coarse_recall_trained_without_loss",
+             "size_fraction_gain"], rows)
     rd = results.get("realdata")
     if rd:
         out["realdata_sensors.csv"] = _csv(

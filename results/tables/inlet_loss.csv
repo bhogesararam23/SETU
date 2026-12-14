@@ -1,0 +1,5 @@
+d50_um,coarse_reading_kept,boosted_mae,boosted_mae_change,classifier_accuracy_trained_here,coarse_recall_trained_without_loss,size_fraction_gain
+none,,1.293,,0.912,0.895044,0.144491
+2.5,0.115112,1.183,-0.0850735,0.907,0.912536,0.139618
+4,0.288641,1.203,-0.0696056,0.923,0.918367,0.154882
+6,0.504211,1.262,-0.0239753,0.926,0.909621,0.157925
