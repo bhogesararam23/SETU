@@ -138,6 +138,10 @@ def register(app: FastAPI, svc: FieldServices) -> None:
     @app.get("/api/v1/fleet", tags=["field"], summary="Every node and its state")
     def fleet(_: Principal = Depends(need("viewer"))):
         nodes = svc.store.node_status()
+        from ..field.faults import by_node, detect
+        faults = by_node(detect(svc.store))
+        for node in nodes:
+            node["faults"] = faults.get(node["node"], [])
         return {"nodes": nodes,
                 "online": sum(1 for n in nodes if n["online"]),
                 "total": len(nodes)}

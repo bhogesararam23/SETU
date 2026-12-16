@@ -110,6 +110,12 @@ def run_checks(settings: Settings, *, now: datetime | None = None
             "fleet", "warn" if offline and len(offline) == len(status) else "ok",
             f"{len(status) - len(offline)}/{len(status)} nodes online"
             if status else "no node has reported"))
+        from .faults import detect
+        findings = detect(store, now=now)
+        out.append(_check(
+            "fleet_faults", "warn" if findings else "ok",
+            "; ".join(f"{f.node}: {f.fault}" for f in findings) if findings
+            else "no node fault detected"))
         store.close()
     return out
 

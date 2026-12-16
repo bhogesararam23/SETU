@@ -108,16 +108,20 @@
     if (!fleet.nodes.length) {
       const tr = document.createElement("tr");
       const td = cell("No node has reported yet.");
-      td.colSpan = 8; tr.append(td); body.append(tr);
+      td.colSpan = 9; tr.append(td); body.append(tr);
       return;
     }
     for (const n of fleet.nodes) {
       const tr = document.createElement("tr");
+      const faults = n.faults || [];
+      const faultCell = cell(faults.map((f) => f.fault).join(", ") || "none",
+        faults.length ? "bad" : "");
+      if (faults.length) faultCell.title = faults.map((f) => f.detail).join("; ");
       tr.append(cell(n.node), cell(n.online ? "online" : "offline", n.online ? "ok" : "bad"),
         cell(age(n.age_seconds)),
         cell(n.battery_mv == null ? null : `${(n.battery_mv / 1000).toFixed(2)} V`),
         cell(n.frames_24h), cell(n.missing_24h), cell(n.flagged_24h),
-        cell((n.last_flags || []).join(", ") || "none"));
+        cell((n.last_flags || []).join(", ") || "none"), faultCell);
       body.append(tr);
     }
   }
