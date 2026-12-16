@@ -269,6 +269,8 @@ def _cmd_cycle(args: argparse.Namespace) -> int:
 
 def _cmd_seed(args: argparse.Namespace) -> int:
     """Fill a store with simulated frames, for a demonstration or a smoke test."""
+    import pandas as pd
+
     from .field import simulate
     from .field.schema import parse_frame
     from .field.store import Store
@@ -282,12 +284,30 @@ def _cmd_seed(args: argparse.Namespace) -> int:
     # The simulation ends at the last background hour; stamp "now" just after.
     end = hourly.index[-1].tz_localize(site.timezone).tz_convert("UTC")
     now = end.to_pydatetime() + timedelta(minutes=55)
+    plan = simulate.fault_plan(args.nodes) if args.faults else None
+    # Replay the arrival time too, not just the reading time: a buffered frame
+    # from before an outage arrives when the node recovers, not at its stamp.
+    arrivals: dict[str, tuple[pd.Timestamp, pd.Timestamp]] = {}
     n = 0
     for doc in simulate.frames_for(hourly, site, node_count=args.nodes,
-                                   hours=args.hours, end=hourly.index[-1]):
-        n += int(store.add_frame(parse_frame(doc, now)))
+                                   hours=args.hours, end=hourly.index[-1],
+                                   faults=plan):
+        ts = pd.Timestamp(doc["ts"])
+        node = doc["node"]
+        max_ts, flush_at = arrivals.get(node, (None, None))
+        if max_ts is not None and ts < max_ts:
+            received = flush_at
+        else:
+            received = ts + pd.Timedelta(seconds=30)
+            if max_ts is None or ts > max_ts:
+                max_ts, flush_at = ts, received
+            arrivals[node] = (max_ts, flush_at)
+        n += int(store.add_frame(parse_frame(doc, now), received_at=received))
     print(f"stored {n} simulated frames from {args.nodes} nodes in "
           f"{settings.database}")
+    if plan:
+        print("injected faults: " + ", ".join(
+            f"node {i:02d}={kind}" for i, kind in sorted(plan.items())))
     print(f"(simulation clock ends {now:%Y-%m-%d %H:%M}Z; run `setu cycle --at "
           f"{now:%Y-%m-%dT%H:%M}:00Z --background-days {args.days}`)")
     return 0
@@ -612,6 +632,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--nodes", type=int, default=8)
     p.add_argument("--hours", type=int, default=96)
     p.add_argument("--days", type=int, default=92)
+    p.add_argument("--faults", action="store_true",
+                   help="inject one fault per node for the first four nodes: "
+                        "reboot loop, outage then batch flood, clock skew, "
+                        "stuck vane")
     p.set_defaults(func=_cmd_seed)
 
     p = sub.add_parser(

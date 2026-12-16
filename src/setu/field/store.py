@@ -173,11 +173,17 @@ class Store:
         return [{**dict(r), "detail": json.loads(r["detail"])} for r in rows]
 
     # -------------------------------------------------------------- readings
-    def add_frame(self, frame: Frame, actor: str | None = None) -> bool:
+    def add_frame(self, frame: Frame, actor: str | None = None,
+                  received_at: datetime | pd.Timestamp | str | None = None
+                  ) -> bool:
         """Store a frame. False when this (node, seq, ts) was already held.
 
         A node retries until it sees a 2xx, so a duplicate is the normal result
         of a lost acknowledgement and must be idempotent, not an error.
+
+        `received_at` is the server time the frame arrived. Ingest leaves it
+        unset (so it is now); a simulated replay can set it to the moment the
+        node really sent the frame.
         """
         row = frame.as_row()
         cols = ["node", "seq", "ts", *MASS, *COUNT_BINS, "rh", "temp_c",
@@ -186,7 +192,7 @@ class Store:
         sql = (f"INSERT OR IGNORE INTO readings ({','.join(chr(34)+c+chr(34) for c in cols)}, "
                f"received_at) VALUES ({','.join('?' * (len(cols) + 1))})")
         with self._tx() as db:
-            cur = db.execute(sql, [row[c] for c in cols] + [_iso()])
+            cur = db.execute(sql, [row[c] for c in cols] + [_iso(received_at)])
             return cur.rowcount == 1
 
     def readings(self, node: str, since: datetime | str,

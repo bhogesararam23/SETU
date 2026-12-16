@@ -11,17 +11,32 @@ real node will take.
 
 from __future__ import annotations
 
-from typing import Iterator
+from typing import Iterator, Mapping
 
 import numpy as np
 import pandas as pd
 
 from .. import grid, twin
 from ..config import Site
+from ..errors import ConfigError
 
 #: Twin number concentrations are per m^3; the PMS5003 reports per 0.1 L.
 COUNT_SCALE = 1.0e4
 BINS = ("0.3", "0.5", "1.0", "2.5", "5.0", "10.0")
+
+#: Realistic faults a node can have. Each one changes frames the way the real
+#: failure would on the wire, and nothing on the server is told about it.
+FAULT_NAMES = ("reboot_loop", "outage_flood", "clock_skew", "stuck_vane")
+
+#: Default clock offset for `clock_skew`: 8 minutes behind the server.
+DEFAULT_SKEW_MINUTES = -8.0
+#: Default direction for `stuck_vane`: one direction, never moving.
+STUCK_VANE_DEG = 250.0
+
+
+def fault_plan(node_count: int) -> dict[int, str]:
+    """One fault per node for the first four nodes; the remaining nodes stay clean."""
+    return {i: FAULT_NAMES[i] for i in range(min(node_count, len(FAULT_NAMES)))}
 
 
 def cumulative(row: pd.Series, jitter: float = 1.0) -> dict[str, float]:
@@ -44,14 +59,34 @@ def cumulative(row: pd.Series, jitter: float = 1.0) -> dict[str, float]:
 
 def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                step_min: int = 5, seed: int = 20261010,
-               end: pd.Timestamp | None = None, hours: int | None = None
+               end: pd.Timestamp | None = None, hours: int | None = None,
+               faults: Mapping[int, str] | None = None,
+               skew_minutes: float = DEFAULT_SKEW_MINUTES,
+               outage_hours: float = 24.0, reboot_every: int = 12
                ) -> Iterator[dict]:
     """Yield node frames, oldest first, for `node_count` instrumented nodes.
 
     `hourly` is local-naive Open-Meteo background. Each hour of twin output is
     expanded to `60/step_min` frames with small independent jitter, which is
     what a real instrument's counting noise looks like at that cadence.
+
+    `faults` maps a node index (0-based, in reporting order) to one of
+    `FAULT_NAMES`. A clean node is unchanged. A faulty node emits the same wire
+    format, with the failure in the frames themselves:
+
+    * `reboot_loop` - the node restarts every `reboot_every` frames: `seq` and
+      `uptime_s` start again from the beginning, without any reset flag.
+    * `outage_flood` - frames from the last outage window are held and sent at
+      the end in one burst, with their original timestamps, after the node
+      comes back.
+    * `clock_skew` - every timestamp is shifted by `skew_minutes`.
+    * `stuck_vane` - the wind vane reports one direction while wind continues.
     """
+    unknown = set((faults or {}).values()) - set(FAULT_NAMES)
+    if unknown:
+        raise ConfigError(f"unknown fault(s): {', '.join(sorted(unknown))}; "
+                          f"choose from {', '.join(FAULT_NAMES)}")
+    faults = dict(faults or {})
     lattice = grid.instrumented(grid.build_lattice(site))
     t = twin.DigitalTwin(hourly, lattice, site, twin.TwinConfig())
     dead = set(t.health().query("dead").index) if "dead" in t.health() else set()
@@ -64,14 +99,16 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
             raw = raw[raw.index <= end]
         if hours is not None:
             raw = raw.iloc[-hours:]
+        kind = faults.get(idx)
         seq = 0
+        held: list[dict] = []
         for ts, row in raw.iterrows():
             base = ts.tz_localize(site.timezone).tz_convert("UTC")
             for k in range(per):
                 seq += 1
                 jit = 1.0 + 0.02 * rng.standard_normal()
                 at = base + pd.Timedelta(minutes=k * step_min)
-                yield {
+                doc = {
                     "schema": "setu.node.v1", "node": f"{site.id}-{idx:02d}",
                     "seq": seq, "ts": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "uptime_s": seq * step_min * 60, "battery_mv": 3900,
@@ -85,3 +122,44 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                             "wind_speed_ms": round(float(row["wind_speed_ms"]), 2),
                             "wind_dir_deg": round(float(row["wind_dir_deg"]), 0)},
                 }
+                if kind is None:
+                    yield doc
+                else:
+                    held.append(doc)
+        if kind == "reboot_loop":
+            for i, doc in enumerate(held):
+                boot = i % reboot_every + 1
+                doc["seq"] = boot
+                doc["uptime_s"] = boot * step_min * 60
+        elif kind == "clock_skew":
+            shift = pd.Timedelta(minutes=skew_minutes)
+            for doc in held:
+                at = pd.Timestamp(doc["ts"]) + shift
+                doc["ts"] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
+        elif kind == "stuck_vane":
+            for doc in held:
+                doc["met"]["wind_dir_deg"] = STUCK_VANE_DEG
+        elif kind == "outage_flood":
+            held = _outage_then_flood(held, outage_hours)
+        if held:
+            yield from held
+
+
+def _outage_then_flood(docs: list[dict], outage_hours: float,
+                       tail_hours: float = 6.0) -> list[dict]:
+    """Hold one outage window of frames, then send them at the end in a burst."""
+    if not docs:
+        return docs
+    times = pd.DatetimeIndex([pd.Timestamp(d["ts"]) for d in docs])
+    span_h = (times[-1] - times[0]).total_seconds() / 3600.0
+    if span_h <= 2.0:
+        return docs
+    tail = min(tail_hours, span_h * 0.15)
+    outage = min(outage_hours, max(0.0, span_h - tail - 1.0))
+    if outage <= 0:
+        return docs
+    end_cut = times[-1] - pd.Timedelta(hours=tail)
+    start_cut = end_cut - pd.Timedelta(hours=outage)
+    normal = [d for d, t in zip(docs, times) if not (start_cut <= t < end_cut)]
+    buffered = [d for d, t in zip(docs, times) if start_cut <= t < end_cut]
+    return normal + buffered
