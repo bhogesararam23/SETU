@@ -198,10 +198,10 @@ def residual_series(calibrated: pd.Series, reference: pd.Series) -> pd.Series:
 #: the X011 selection rule's pick on the registered grid (updated when the
 #: study is measured).
 PEER_MONITOR = {
-    "allowance": 0.75,
-    "interval": 5.0,
-    "warm_up": 168,
-    "cooldown": 336,
+    "allowance": 0.5,
+    "interval": 20.0,
+    "warm_up": 336,
+    "cooldown": 168,
 }
 PEER_MIN_ALARMS = 2
 
