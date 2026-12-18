@@ -23,8 +23,7 @@ from pydantic import BaseModel, Field
 from ..field.auth import DeviceAuth, OperatorAuth, Principal, bearer
 from ..field.cycle import FieldRunner
 from ..field.schema import FrameRejected, parse_frame
-from ..field.store import (DECISIONS, IllegalTransition, Store, StoreError,
-                           UnknownDispatch)
+from ..field.store import DECISIONS, IllegalTransition, Store, StoreError, UnknownDispatch
 
 #: A node flushes its store-and-forward cache in one POST; the firmware keeps
 #: 48 batches, so a hundred leaves headroom and bounds the work per request.

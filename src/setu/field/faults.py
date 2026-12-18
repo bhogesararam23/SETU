@@ -21,7 +21,7 @@ Four faults are recognised:
 from __future__ import annotations
 
 import dataclasses
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pandas as pd
@@ -73,7 +73,7 @@ def _circular_diff(a: float, b: float, period: float) -> float:
 def detect(store: Store, *, now: datetime | None = None,
            window_days: int = WINDOW_DAYS) -> list[FaultFinding]:
     """Find the faults visible in each node's stored frames."""
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     # Anchor the window at the newest stored frame, not at the wall clock: a
     # replayed or offline deployment may hold a window from weeks ago, and the
     # same faults are in it. A live deployment's newest frame is today.

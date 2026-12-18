@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import pytest
 
 from setu import report
-from setu.reproduce import Field, _dig, compare, format_value, summarise
+from setu.reproduce import _dig, compare, format_value, summarise
 
 
 def base_payload() -> dict:

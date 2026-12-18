@@ -1,11 +1,11 @@
 import json
 import subprocess
-from pathlib import Path
 
 import pytest
 import yaml
 
-from setu import cli, experiments as ex
+from setu import cli
+from setu import experiments as ex
 
 
 def record(**over):

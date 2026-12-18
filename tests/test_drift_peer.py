@@ -3,8 +3,13 @@
 import numpy as np
 import pandas as pd
 
-from setu.calibrate.drift import (PEER_MIN_ALARMS, PEER_MONITOR, CusumMonitor,
-                                  monitor_series, peer_relative, quarantine_nodes)
+from setu.calibrate.drift import (
+    PEER_MIN_ALARMS,
+    PEER_MONITOR,
+    monitor_series,
+    peer_relative,
+    quarantine_nodes,
+)
 
 
 def _index(n):
@@ -48,6 +53,7 @@ def test_a_peer_relative_ramp_still_trips_the_monitor():
 
 def test_pipeline_no_longer_quarantines_every_live_node(monkeypatch):
     from pathlib import Path
+
     from setu import pipeline
     snap = Path(__file__).resolve().parents[1] / "data/fixtures/upstream"
     monkeypatch.setenv("SETU_CACHE_DIR", str(snap))

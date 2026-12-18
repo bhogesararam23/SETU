@@ -11,8 +11,9 @@ labelled by position and text, so colour is never the only channel.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 import matplotlib
 

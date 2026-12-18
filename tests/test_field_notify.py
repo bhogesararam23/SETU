@@ -1,14 +1,13 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
 
 from setu.errors import ConfigError
-from setu.field.notify import (SIGNATURE_HEADER, deliver_due, sign,
-                               validate_url, verify_signature)
+from setu.field.notify import SIGNATURE_HEADER, deliver_due, sign, validate_url, verify_signature
 from setu.field.store import Store
 
-NOW = datetime(2026, 10, 10, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 10, 10, 12, 0, tzinfo=UTC)
 ACTION = {"id": "a-1", "node": "rajkot-03", "source": "road_dust",
           "lever": "sweep", "owner": "roads", "priority": 2.5,
           "dispatched_at": "2026-10-10T11:00:00Z", "recheck_at": None,

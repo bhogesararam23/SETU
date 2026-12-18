@@ -18,8 +18,9 @@ import json
 import re
 import time
 import urllib.request
+from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
-from typing import Any, Callable, Iterable, Sequence
+from typing import Any
 
 from .errors import SetuError
 

@@ -1,11 +1,9 @@
 import hashlib
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from setu.errors import SetuError
 from setu.io import zenodo
 from setu.study import realdata
 

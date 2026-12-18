@@ -19,9 +19,9 @@ report says so on its face.
 from __future__ import annotations
 
 import io
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import Iterable
 
 import pandas as pd
 
@@ -128,7 +128,7 @@ def fetch_day(ref: StationRef, day: date, cache: HttpCache,
     for url in _candidate_urls(ref, day):
         try:
             resp = cache.session.get(url, timeout=timeout)
-        except Exception as exc:  # noqa: BLE001 - requests raises many types
+        except (OSError, TimeoutError, ConnectionError, ValueError) as exc:
             attempts.append(f"{url.split('?')[0]} -> {type(exc).__name__}")
             continue
         if resp.status_code != 200 or not resp.text.strip():
@@ -164,7 +164,7 @@ def fetch_window(site: Site, cache: HttpCache, days: int = 7,
         day = end - timedelta(days=offset)
         try:
             frames.append(fetch_day(ref, day, cache))
-        except UpstreamError as exc:
+        except UpstreamError:
             # A single missing day is normal - stations go down. Keep going and
             # let the caller see the gap rather than losing the whole window.
             continue

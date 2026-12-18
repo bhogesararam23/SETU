@@ -8,7 +8,7 @@ measured; it is not tuned.
 
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 from .. import grid, twin
 from ..pipeline import calibrate_all, forecast_all

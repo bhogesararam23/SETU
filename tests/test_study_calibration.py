@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 import pytest
 
 from setu.study import calibration_cv as cv
@@ -64,7 +63,6 @@ def test_summarise_reports_the_unit_count():
 
 
 def test_cross_validation_ranks_the_methods_on_the_twin(tmp_path, monkeypatch):
-    import os
     from pathlib import Path
 
     from setu import grid, twin
@@ -90,6 +88,7 @@ def test_cross_validation_ranks_the_methods_on_the_twin(tmp_path, monkeypatch):
 
 def test_every_contrast_names_its_unit_floor_and_corrected_p(monkeypatch):
     from pathlib import Path
+
     from setu import grid, twin
     from setu.config import load_site
     from setu.io import openmeteo as om

@@ -20,7 +20,7 @@ clusters it is given *are* seeds or installations. It says which it was given.
 from __future__ import annotations
 
 import itertools
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 

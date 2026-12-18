@@ -11,10 +11,11 @@ from __future__ import annotations
 import json
 import sqlite3
 import threading
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, Iterator, Mapping
+from typing import Any
 
 import pandas as pd
 
@@ -109,7 +110,7 @@ def _outbox_body(action: Mapping[str, Any]) -> str:
 
 def _iso(at: datetime | pd.Timestamp | str | None = None) -> str:
     if at is None:
-        at = datetime.now(timezone.utc)
+        at = datetime.now(UTC)
     if isinstance(at, str):
         return at
     ts = pd.Timestamp(at)
@@ -218,7 +219,7 @@ class Store:
     def node_status(self, now: datetime | None = None,
                     stale_after: timedelta = timedelta(minutes=30)
                     ) -> list[dict[str, Any]]:
-        now = now or datetime.now(timezone.utc)
+        now = now or datetime.now(UTC)
         day = _iso(now - timedelta(hours=24))
         out = []
         with self._lock:
@@ -382,7 +383,7 @@ class Store:
 
     # ---------------------------------------------------------------- upkeep
     def prune_readings(self, older_than_days: float) -> int:
-        cutoff = _iso(datetime.now(timezone.utc) - timedelta(days=older_than_days))
+        cutoff = _iso(datetime.now(UTC) - timedelta(days=older_than_days))
         with self._tx() as db:
             n = db.execute("DELETE FROM readings WHERE ts<?", (cutoff,)).rowcount
             self._audit(db, "system", "readings_pruned",

@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -14,7 +14,7 @@ DEVICES = DeviceAuth(SECRET)
 
 
 def doc(node="rajkot-03", seq=1, minutes_ago=3, **over):
-    ts = (datetime.now(timezone.utc) - timedelta(minutes=minutes_ago)
+    ts = (datetime.now(UTC) - timedelta(minutes=minutes_ago)
           ).strftime("%Y-%m-%dT%H:%M:%SZ")
     d = {"schema": "setu.node.v1", "node": node, "seq": seq, "ts": ts,
          "health": 15, "raw": {"pm1": 8, "pm25": 14, "pm4": 20, "pm10": 31},

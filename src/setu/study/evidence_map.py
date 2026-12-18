@@ -9,8 +9,9 @@ and inconclusive outcomes sit in the same table as supported ones.
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from .. import experiments as ex
 

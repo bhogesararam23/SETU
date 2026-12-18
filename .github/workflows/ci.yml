@@ -50,7 +50,7 @@ jobs:
           SETU_OFFLINE: "1"
         run: |
           pip install pytest-cov
-          python -m pytest -v --tb=short --cov=setu --cov-report=term --cov-report=xml
+          python -m pytest -v --tb=short --cov=setu --cov-report=term --cov-report=xml --cov-fail-under=90
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
@@ -58,6 +58,32 @@ jobs:
           name: coverage-xml
           path: coverage.xml
           if-no-files-found: ignore
+
+  lint:
+    name: Lint (ruff + mypy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            pyproject.toml
+      - name: Install lint tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install "ruff>=0.6" "mypy>=1.11" types-PyYAML types-requests
+      - name: Ruff
+        run: ruff check src tests
+      - name: Mypy
+        env:
+          PYTHONPATH: src
+        # Gradual: files listed in pyproject [tool.mypy] files=
+        run: mypy
 
   regression-gates:
     name: Regression gates

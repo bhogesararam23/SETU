@@ -15,9 +15,10 @@ import os
 import platform
 import subprocess
 import sys
-from datetime import datetime, timezone
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 PACKAGES = ("numpy", "pandas", "scikit-learn", "scipy", "matplotlib", "PyYAML")
@@ -35,9 +36,9 @@ def _git(*args: str) -> str | None:
 
 def _version(name: str) -> str | None:
     try:
-        from importlib.metadata import version
+        from importlib.metadata import PackageNotFoundError, version
         return version(name)
-    except Exception:  # noqa: BLE001 - an absent optional package is just None
+    except (ImportError, PackageNotFoundError):
         return None
 
 
@@ -46,7 +47,7 @@ def build(*, command: Sequence[str] | str, fingerprint: str | None,
           ) -> dict[str, Any]:
     status = _git("status", "--porcelain")
     return {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "command": command if isinstance(command, str) else " ".join(command),
         "git": {"commit": _git("rev-parse", "HEAD"),
                 "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),

@@ -46,7 +46,7 @@ class Settings:
         return self.db_path or self.state_dir / "setu.db"
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         def num(name: str, default: float, lo: float, hi: float) -> float:
             raw = os.environ.get(name, "").strip()
             if not raw:

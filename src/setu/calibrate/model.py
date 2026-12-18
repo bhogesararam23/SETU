@@ -17,7 +17,7 @@ is about to act on.
 from __future__ import annotations
 
 import dataclasses
-from typing import Sequence
+from collections.abc import Sequence
 
 import numpy as np
 import pandas as pd
@@ -98,7 +98,7 @@ class CalibrationModel:
         self.n_train = 0
 
     # -- fitting -----------------------------------------------------------
-    def fit(self, raw: pd.DataFrame, reference: pd.Series) -> "CalibrationModel":
+    def fit(self, raw: pd.DataFrame, reference: pd.Series) -> CalibrationModel:
         X = _design(raw, self.features)
         y = pd.Series(reference, index=raw.index).reindex(raw.index).astype(float)
         keep = y.notna() & np.isfinite(X.to_numpy()).all(axis=1)

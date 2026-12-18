@@ -47,6 +47,7 @@ def test_one_seed_is_refused_because_it_has_no_spread():
 
 def test_the_twin_seed_actually_changes_the_pipeline(monkeypatch):
     from pathlib import Path
+
     from setu import pipeline
     snap = Path(__file__).resolve().parents[1] / "data/fixtures/upstream"
     monkeypatch.setenv("SETU_CACHE_DIR", str(snap))

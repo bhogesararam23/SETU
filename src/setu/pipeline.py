@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -24,9 +24,15 @@ from .attribute import (
     expected_calibration_error,
     seasonal_shares,
 )
-from .calibrate import (CalibrationModel, PEER_MIN_ALARMS, monitor_series,
-                        peer_relative, transfer_calibrate)
-from .config import Site, load_action_table, load_signatures, load_site
+from .calibrate import (
+    PEER_MIN_ALARMS,
+    CalibrationModel,
+    monitor_series,
+    peer_relative,
+    transfer_calibrate,
+)
+from .config import load_action_table, load_signatures, load_site
+from .errors import CalibrationError
 from .forecast import (
     HORIZONS,
     LAGS,
@@ -38,9 +44,7 @@ from .forecast import (
 from .io import openmeteo as om
 from .io.cache import HttpCache
 from .io.sources import probe as probe_sources
-from .metrics import score
-from .respond import (Observation, ResponseEngine, dispatch_plan,
-                     rank_actions, roster_vs_triggered)
+from .respond import Observation, ResponseEngine, dispatch_plan, rank_actions, roster_vs_triggered
 
 
 @dataclasses.dataclass
@@ -106,11 +110,11 @@ def calibrate_all(t: twin.DigitalTwin, nodes: Sequence[grid.Node],
         truth, raw = t.truth(node), t.raw(node)
         cut = _split(len(truth), train_frac)
         donor_node = donors[len(transfer_diag["nodes"]) % len(donors)]
-        donor_truth, donor_raw = t.truth(donor_node), t.raw(donor_node)
+        _donor_truth, donor_raw = t.truth(donor_node), t.raw(donor_node)
         try:
             model, diag = transfer_calibrate(raw.iloc[:cut], donor_raw.iloc[:cut],
                                              donor_models[donor_node.id])
-        except Exception as exc:  # noqa: BLE001 - a bad donor must not kill the run
+        except (CalibrationError, ValueError, KeyError) as exc:
             transfer_diag.setdefault("failures", []).append(
                 {"node": node.id, "error": str(exc)})
             continue
@@ -384,7 +388,7 @@ def forecast_all(products: Mapping[str, NodeProduct],
         targets = {h: base["pm25"].shift(-h) for h in HORIZONS}
         try:
             folds = walk_forward_slices(len(X), folds=GraphForecaster.FOLDS)
-        except Exception:  # noqa: BLE001 - one thin node must not kill the run
+        except CalibrationError:
             diagnostics["nodes_skipped"] += 1
             continue
         node_scored = False
@@ -397,7 +401,7 @@ def forecast_all(products: Mapping[str, NodeProduct],
                                           {h: s.iloc[calib]
                                            for h, s in targets.items()})
                 model.fit_diurnal_baseline(base["pm25"].iloc[train])
-            except Exception:  # noqa: BLE001 - a bad fold is a counted fold
+            except CalibrationError:
                 diagnostics["folds_skipped"] += 1
                 continue
             diagnostics["folds_scored"] += 1

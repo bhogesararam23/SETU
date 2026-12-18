@@ -7,15 +7,15 @@ and reports the registered H1–H3 bounds. Does not invent an Indian series.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 import numpy as np
 import pandas as pd
 
 from ..io import zenodo
 from ..metrics import mae
-from ..twin import growth_factor
+from ..twin import humidity_corrected
 from . import realdata as rd
 
 MIE_RATIO = 0.59
@@ -31,7 +31,7 @@ def _casari_units(directory: Path | None) -> list[dict[str, object]]:
         raw = frame["pm25"].to_numpy()
         ref = frame["ref"].to_numpy()
         rh = frame["rh"].to_numpy()
-        humid = raw / np.asarray(growth_factor(pd.Series(rh), HUMIDITY_B), dtype=float)
+        humid = humidity_corrected(raw, rh, HUMIDITY_B)
         out.append({
             "dataset": "casari_sps30_turin",
             "unit": f"sps30-{sid}",
@@ -51,7 +51,7 @@ def _si_pms_units(directory: Path | None) -> list[dict[str, object]]:
     raw = df["PM_Sesnor"].to_numpy(dtype=float)
     ref = df["PM_AirShed"].to_numpy(dtype=float)
     rh = df["RH_Sensor"].to_numpy(dtype=float)
-    humid = raw / np.asarray(growth_factor(pd.Series(rh), HUMIDITY_B), dtype=float)
+    humid = humidity_corrected(raw, rh, HUMIDITY_B)
     return [{
         "dataset": "si_pms5003_calgary",
         "unit": "pms5003-calgary",
@@ -74,7 +74,7 @@ def _madrid_units(directory: Path | None) -> list[dict[str, object]]:
         rh = df[rh_col].to_numpy(dtype=float)
         # RH may be fraction or percent; Madrid ambient is percent (0–100).
         rh_pct = np.where(rh <= 1.5, rh * 100.0, rh)
-        humid = raw / np.asarray(growth_factor(pd.Series(rh_pct), HUMIDITY_B), dtype=float)
+        humid = humidity_corrected(raw, rh_pct, HUMIDITY_B)
         site = name.replace(".csv", "")
         out.append({
             "dataset": "madrid_hyperlocal",
@@ -131,7 +131,7 @@ def run(*, directory: Path | None = None) -> dict[str, object]:
     for name, loader in LOADERS.items():
         try:
             units.extend(loader(directory))
-        except Exception as exc:  # noqa: BLE001 - one missing dataset must not kill the pool
+        except (OSError, ValueError, KeyError, zenodo.DatasetError) as exc:
             errors[name] = f"{type(exc).__name__}: {exc}"
 
     with_rh = [u for u in units if u.get("has_rh") and u.get("mae_humidity") is not None]

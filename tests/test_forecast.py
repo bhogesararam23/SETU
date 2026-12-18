@@ -409,7 +409,6 @@ def test_forecast_all_scores_walk_forward_and_carries_the_decay_curve(node_serie
     under it, and diagnostics that count what was skipped. The report reads
     exactly these keys, and a regression here shows up as a silently missing
     section rather than an error."""
-    from setu.pipeline import NodeProduct, forecast_all
 
     site, nodes, series = node_series
     products = {

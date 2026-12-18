@@ -49,7 +49,7 @@ def _probe(name: str, url: str, cache: HttpCache, timeout: float) -> SourceProbe
     try:
         resp = cache.session.get(url, timeout=timeout)
         latency = (time.monotonic() - started) * 1000.0
-    except Exception as exc:  # noqa: BLE001 - requests raises many types
+    except (OSError, TimeoutError, ConnectionError, ValueError) as exc:
         return SourceProbe(name, url.split("?")[0], False, None, None,
                            f"{type(exc).__name__}: {str(exc)[:120]}")
     body = (resp.text or "").lstrip()

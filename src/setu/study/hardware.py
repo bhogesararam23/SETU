@@ -17,12 +17,11 @@ assumptions.
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 import numpy as np
 import pandas as pd
 
-from .. import twin as twin_mod
 from ..attribute import SourceClassifier, build_features
 from ..config import load_signatures
 from ..hardware.mie_twin import MieTwin

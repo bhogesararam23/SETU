@@ -23,7 +23,7 @@ import dataclasses
 import itertools
 import math
 from collections import deque
-from typing import Deque, Iterable, Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -220,7 +220,7 @@ class DosingController:
 
 @dataclasses.dataclass
 class _ZoneState:
-    windows: Deque[bool] = dataclasses.field(default_factory=deque)
+    windows: deque[bool] = dataclasses.field(default_factory=deque)
     armed: bool = False
     last_dispatch: dict[str, pd.Timestamp] = dataclasses.field(default_factory=dict)
     last_value: float | None = None

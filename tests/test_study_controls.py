@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from setu.study import controls, misspecification as ms
+from setu.study import controls
+from setu.study import misspecification as ms
 
 SNAP = Path(__file__).resolve().parents[1] / "data/fixtures/upstream"
 
@@ -77,7 +78,6 @@ def test_study_run_orders_methods_and_computes_relative_change(monkeypatch):
 
     monkeypatch.setattr(ms, "one_run", fake)
     from setu.config import load_site
-    from setu import grid
     out = ms.run(load_site("rajkot"), None, nodes=4, seeds=(1, 2), log=lambda m: None)
     assert out["ordering_holds_everywhere"] is True
     assert len(calls) == len(ms.settings()) * 2

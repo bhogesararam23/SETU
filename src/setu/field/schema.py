@@ -16,8 +16,9 @@ from __future__ import annotations
 
 import dataclasses
 import math
-from datetime import datetime, timedelta, timezone
-from typing import Any, Mapping
+from collections.abc import Mapping
+from datetime import UTC, datetime, timedelta
+from typing import Any
 
 from ..errors import SetuError
 
@@ -108,7 +109,7 @@ def _parse_ts(value: Any, now: datetime) -> datetime:
         raise FrameRejected("bad_timestamp", f"unparseable ts {value!r}") from exc
     if ts.tzinfo is None:
         raise FrameRejected("bad_timestamp", "ts must carry a UTC offset")
-    ts = ts.astimezone(timezone.utc)
+    ts = ts.astimezone(UTC)
     if ts > now + MAX_FUTURE:
         raise FrameRejected("future_timestamp",
                             f"ts {value} is ahead of the server clock")
@@ -121,7 +122,7 @@ def _parse_ts(value: Any, now: datetime) -> datetime:
 
 def parse_frame(doc: Mapping[str, Any], now: datetime | None = None) -> Frame:
     """Validate one node frame. Raises FrameRejected with a stable `code`."""
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     if not isinstance(doc, Mapping):
         raise FrameRejected("bad_type", "frame must be a JSON object")
     if doc.get("schema") != SCHEMA:
