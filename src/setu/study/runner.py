@@ -13,12 +13,12 @@ from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
 from . import (attribution_ablation, calibration_cv, controls, drift_monitor,
-               hardware, inlet, misspecification, ood_gate, realdata,
+               hardware, inlet, misspecification, multi_seed, ood_gate, realdata,
                robustness, sensitivity)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",
-           "ood_gate", "drift_monitor")
+           "ood_gate", "drift_monitor", "multi_seed")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -114,6 +114,11 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         stage("drift monitor quarantine grid")
         out["drift_monitor"] = drift_monitor.run(
             hourly, site, lattice, threshold=threshold, log=log)
+    if "multi_seed" in which:
+        stage("multi-seed and untuned twin")
+        out["multi_seed"] = multi_seed.run(
+            list(seeds) if len(seeds) >= 10 else list(multi_seed.SEEDS),
+            nodes=robustness_nodes, days=days, threshold=threshold, log=log)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -521,6 +526,29 @@ def render(r: dict[str, object]) -> str:
         add(f"H1 within bound: {d['H1_setting_exists']['within_bound']}; "
             f"H2 TTD within bound: {d['H2_ttd']['within_bound']}; "
             f"H3 synthetic clean within bound: {d['H3_synthetic_clean']['within_bound']}.")
+        add("")
+
+    if "multi_seed" in r:
+        d = r["multi_seed"]
+        add("## 12. Ten twin seeds, and the untuned twin")
+        add("")
+        add(f"Registered as X012. {len(d['seeds'])} seeds, {d['nodes']} nodes each. "
+            "Tuned = TwinConfig defaults; untuned = pre-apportionment injection rates.")
+        add("")
+        add("| Metric | Tuned mean (CI) | Untuned mean (CI) |")
+        add("| --- | --- | --- |")
+        for key in ("attribution_accuracy", "calibration_mae_after",
+                    "calibration_mae_before", "dispatches", "nodes_quarantined"):
+            t_, u_ = d["tuned"]["metrics"][key], d["untuned"]["metrics"][key]
+            add(f"| {key.replace('_', ' ')} | {_ci(t_, 3)} | {_ci(u_, 3)} |")
+        add("")
+        h1, h4 = d["H1_attribution_above_chance"], d["H4_attribution_close_tuned_vs_untuned"]
+        add(f"Attribution accuracy tuned {_ci(d['tuned']['metrics']['attribution_accuracy'], 3)} "
+            f"(chance excluded: {h1['within_bound']}); untuned mean {h4['untuned_mean']:.3f} "
+            f"(abs diff {h4['abs_diff']:.3f}, bound {h4['bound']}, within: {h4['within_bound']}).")
+        outside = d["H3_untuned_shares_outside_band"]["outside"]
+        add(f"Untuned label shares outside published bands: "
+            f"{', '.join(outside) if outside else 'none'}.")
         add("")
 
     return "\n".join(L) + "\n"

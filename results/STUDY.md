@@ -264,3 +264,18 @@ Registered as X011. Grid of 144 settings over modes absolute, peer, 5 twin seeds
 Selected: mode peer, allowance 0.5, interval 20.0, warm_up 336, min_alarms 2; mean sens 0.467, mean spec 0.542, mean TTD 395.875 h.
 H1 within bound: False; H2 TTD within bound: False; H3 synthetic clean within bound: True.
 
+## 12. Ten twin seeds, and the untuned twin
+
+Registered as X012. 10 seeds, 12 nodes each. Tuned = TwinConfig defaults; untuned = pre-apportionment injection rates.
+
+| Metric | Tuned mean (CI) | Untuned mean (CI) |
+| --- | --- | --- |
+| attribution accuracy | 0.595 (0.564 to 0.631) | 0.509 (0.464 to 0.560) |
+| calibration mae after | 5.299 (4.678 to 5.895) | 3.749 (3.387 to 4.142) |
+| calibration mae before | 10.518 (9.979 to 11.085) | 9.874 (9.464 to 10.285) |
+| dispatches | 2555.700 (2327.293 to 2822.725) | 2308.900 (2079.890 to 2529.712) |
+| nodes quarantined | 7.000 (5.000 to 9.100) | 6.000 (4.500 to 7.603) |
+
+Attribution accuracy tuned 0.595 (0.564 to 0.631) (chance excluded: True); untuned mean 0.509 (abs diff 0.086, bound 0.05, within: False).
+Untuned label shares outside published bands: road_dust, traffic_combustion.
+

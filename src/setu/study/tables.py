@@ -170,6 +170,23 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
               s_["mae"]["raw"], s_["mae"]["humidity"], s_["mae"]["linear"], s_["mae"]["boosted"],
               s_["pooled_epa"].get("linear", {}).get("meets", {}).get("all", False)]
              for sid, s_ in sorted(rd["sensors"].items())])
+    ms = results.get("multi_seed")
+    if ms:
+        rows = []
+        for key in sorted(ms["tuned"]["metrics"]):
+            t_, u_ = ms["tuned"]["metrics"][key], ms["untuned"]["metrics"][key]
+            rows.append([key, t_["mean"], t_["ci_low"], t_["ci_high"],
+                         u_["mean"], u_["ci_low"], u_["ci_high"]])
+        out["multi_seed.csv"] = _csv(
+            ["metric", "tuned_mean", "tuned_ci_low", "tuned_ci_high",
+             "untuned_mean", "untuned_ci_low", "untuned_ci_high"], rows)
+        share_rows = []
+        for src, row in sorted(ms["untuned"]["label_shares_vs_bands"]["by_source"].items()):
+            share_rows.append([src, row["share"], row["published_low"],
+                               row["published_high"], row["within"]])
+        out["multi_seed_untuned_shares.csv"] = _csv(
+            ["source", "mean_share", "published_low", "published_high", "within"],
+            share_rows)
     return out
 
 

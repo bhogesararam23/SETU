@@ -148,7 +148,9 @@ alternatives, over nodes, seeds and settings rather than hours. In short:
   abstention is not detection of absence (issue #13).
 - The response result is a property of the action level (silent from 25 ug/m3 up)
   and, less so, of dwell and posterior floor; across five twin seeds forecast skill
-  is positive at 1 h and 6 h but not at 3 h in every seed.
+  is positive at 1 h and 6 h but not at 3 h in every seed. Ten-seed bootstrap
+  intervals and held-out untuned-twin rates are in `results/STUDY.md` §12 and
+  `results/tables/multi_seed.csv` (X012).
 
 Same caveat as everything here: results about the algorithm on simulated and
 borrowed data, not about Rajkot.

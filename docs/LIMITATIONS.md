@@ -86,6 +86,11 @@ What this does and does not prove:
   size fractions, gases and wind. That is a real test of discrimination, and
   the coefficient signs and permutation importances above are what stop it
   being circular.
+- X012 held out the pre-tune injection rates over ten seeds: untuned label
+  shares leave road dust and traffic outside the published bands, and mean
+  attribution accuracy falls from 0.595 to 0.509 (difference 0.086, above the
+  registered 0.05). The tuning is load-bearing for both the share check and
+  part of the accuracy.
 - It does **not** make the shares a measurement of Rajkot. The bands are
   seasonal Delhi-NCR ranges applied to a monsoon window in Gujarat; the tuning
   matches the bands, not the city.

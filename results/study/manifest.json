@@ -102,6 +102,45 @@
         2027
       ]
     },
+    "multi_seed": {
+      "command": "python -m setu study --only multi_seed",
+      "environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "SETU_OFFLINE": "1"
+      },
+      "generated_at": "2026-12-18T06:32:09Z",
+      "git": {
+        "branch": "cursor/x012-multi-seed-untuned-twin-a4d5",
+        "commit": "bfffdf0beb2a7c69f4e78774f17d47e2f0257516",
+        "dirty": false
+      },
+      "input_fingerprint": "3b267a55eb6ab2bc",
+      "packages": {
+        "PyYAML": "6.0.1",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1"
+      },
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "seeds": [
+        20261010,
+        7,
+        19,
+        101,
+        2027,
+        42,
+        99,
+        256,
+        512,
+        1024
+      ]
+    },
     "ood_gate": {
       "command": "python -m setu study --only ood_gate",
       "environment": {

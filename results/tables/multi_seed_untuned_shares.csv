@@ -1,0 +1,6 @@
+source,mean_share,published_low,published_high,within
+construction,0.0104,0,0.2,true
+open_burning,0.0151,0,0.3,true
+road_dust,0.6442,0.02,0.45,false
+secondary,0.3181,0.1,0.4,true
+traffic_combustion,0.0122,0.05,0.25,false
