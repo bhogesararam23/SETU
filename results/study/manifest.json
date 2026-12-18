@@ -34,6 +34,40 @@
         2027
       ]
     },
+    "fleet_faults": {
+      "command": "python -m setu study --only fleet_faults",
+      "environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "SETU_OFFLINE": "1"
+      },
+      "generated_at": "2026-12-18T17:37:34Z",
+      "git": {
+        "branch": "feature/fleet-fault-injection",
+        "commit": "22690cfc2d729498d3012e92d5206bf52aa15972",
+        "dirty": false
+      },
+      "input_fingerprint": "3b267a55eb6ab2bc",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1"
+      },
+      "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "seeds": [
+        20261010,
+        7,
+        19,
+        101,
+        2027
+      ]
+    },
     "forecast_honesty": {
       "command": "python -m setu study --only forecast_honesty",
       "environment": {

@@ -311,3 +311,32 @@ Registered as X014. 11 units across 4 SHA-256-pinned Zenodo datasets; 9 report R
 
 H1 humidity helps majority: 6/9 (True); H2 SPS and PMS each helped: True; H3 mean humidity/raw 0.804 nearer Mie 0.59: True.
 
+## 15. What fleet faults do to the live cycle
+
+Registered as X015. 8 simulated nodes, 72 h, a clean run (11 dispatches) against single-fault scenarios on victim nodes [0, 1, 2]. The three placements per fault are replicates of the scenario, not a sample; every count is deterministic, so no statistic is reported.
+
+| Fault | Victim | Victim dispatches (clean) | D | Other nodes disturbed | Frames stored / distinct sent | Detector named |
+| --- | --- | --- | --- | --- | --- | --- |
+| reboot_loop | rajkot-00 | 2 (2) | 0.00 | none | 6912 / 6912 | reboot_loop |
+| reboot_loop | rajkot-01 | 3 (3) | 0.00 | none | 6912 / 6912 | reboot_loop |
+| reboot_loop | rajkot-02 | 2 (2) | 0.00 | none | 6912 / 6912 | reboot_loop |
+| outage_flood | rajkot-00 | 2 (2) | 1.00 | rajkot-01 | 6912 / 6912 | outage_flood |
+| outage_flood | rajkot-01 | 3 (3) | 0.00 | rajkot-02, rajkot-06 | 6912 / 6912 | outage_flood |
+| outage_flood | rajkot-02 | 2 (2) | 0.00 | rajkot-06 | 6912 / 6912 | outage_flood |
+| clock_skew | rajkot-00 | 2 (2) | 1.00 | none | 6912 / 6912 | clock_skew |
+| clock_skew | rajkot-01 | 3 (3) | 0.67 | none | 6912 / 6912 | clock_skew |
+| clock_skew | rajkot-02 | 2 (2) | 0.00 | none | 6912 / 6912 | clock_skew |
+| stuck_vane | rajkot-00 | 2 (2) | 0.00 | none | 6912 / 6912 | stuck_vane |
+| stuck_vane | rajkot-01 | 3 (3) | 0.00 | none | 6912 / 6912 | stuck_vane |
+| stuck_vane | rajkot-02 | 2 (2) | 0.00 | none | 6912 / 6912 | stuck_vane |
+| duplicate_reorder | rajkot-00 | 2 (2) | 0.00 | none | 6912 / 6912 | clock_skew |
+| duplicate_reorder | rajkot-01 | 3 (3) | 0.00 | none | 6912 / 6912 | clock_skew |
+| duplicate_reorder | rajkot-02 | 2 (2) | 0.00 | none | 6912 / 6912 | clock_skew |
+
+- Isolation (H1): FAILS [['outage_flood', 'rajkot-00', ['rajkot-01']], ['outage_flood', 'rajkot-01', ['rajkot-02', 'rajkot-06']], ['outage_flood', 'rajkot-02', ['rajkot-06']]]
+- Readings-intact faults within 10% (H2): FAILS; largest D 1.00
+- Frozen vane changes nothing (H3): holds
+- Late burst backfills unmarked dispatches (H4): yes (1 applicable placements; backfilled [3]; marked late [False])
+- No frame lost (H5): holds
+- Detector (H6): recall 1.00 over 12 placements, 0 false positive(s) . The detector was written beside the generator, so this is a regression guard.
+
