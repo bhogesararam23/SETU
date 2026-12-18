@@ -146,15 +146,22 @@ classifier names a source on 51% of node-hours, against 20.5% on held-out hours
 the real twin labelled regional background, and the response engine issues 172
 coarse-source dispatches (143 road dust, 29 construction). The pre-registered
 bounds were 20% and zero; both are falsified. Two readings are consistent with
-this and neither has been tested: the null twin is out of distribution for a
-classifier trained where events and humidity co-occur (it names `secondary` 6,886
-times on hours with no secondary increment, which looks like leaning on relative
-humidity as a proxy), or the abstention gate reflects ambiguity rather than
-absence. Either way, the headline statement that the model declines to name a
-source on most background hours is true only for the twin's own background
-distribution; it is not evidence that the model detects the absence of a source.
-Permuted labels (0.236, bound 0.25, interval to 0.301) and shuffled inputs
-(0.842 to 0.291) behaved as a leak-free evaluation should.
+this: the null twin is out of distribution for a classifier trained where events
+and humidity co-occur (it names `secondary` 6,886 times on hours with no
+secondary increment, which looks like leaning on relative humidity as a proxy),
+or the abstention gate reflects ambiguity rather than absence. Either way, the
+headline statement that the model declines to name a source on most background
+hours is true only for the twin's own background distribution; it is not
+evidence that the model detects the absence of a source. Permuted labels
+(0.236, bound 0.25, interval to 0.301) and shuffled inputs (0.842 to 0.291)
+behaved as a leak-free evaluation should.
+
+**What the OOD gate did (X010).** A class-and-reject Mahalanobis gate (default
+off) cut null-twin named share from 0.510 to 0.029, meeting the 0.20 bound, but
+left 29 construction dispatches (bound 0) and cost 0.611 of attribute()
+accuracy on named-source hours (bound 0.03). Humidity-decorrelated training did
+not reduce secondary naming on the null twin. The gate is available and stays
+off by default; issue #13 stays open because the joint bounds were not met.
 
 ## 8. Adaptation to another city is a config change in code, not in practice
 

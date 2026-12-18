@@ -1,6 +1,6 @@
 id: X010
 title: Does an out-of-distribution Mahalanobis gate keep the classifier quiet on a null twin?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   X005 found the deployed classifier names a source on 51% of null-twin
@@ -65,5 +65,18 @@ boundaries:
   - The Mahalanobis threshold is a registered percentile of the training cloud, not a calibrated false-alarm rate on field data.
   - Humidity decorrelation breaks one correlation inside the twin; it does not isolate humidity as a causal driver in the atmosphere.
   - Does not estimate between-seed variance (see X004).
-results: []
+results: [results/study/ood_gate.json]
 provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/ood_gate.json H1_gated_named_share; gated named share 0.0294 of 28,352 node-hours (bound 0.20); ungated baseline was 0.5099"
+  H2:
+    result: falsified
+    evidence: "results/study/ood_gate.json H2_gated_coarse_dispatches; 29 construction dispatches remain (road_dust fell from 143 to 0); bound was 0"
+  H3:
+    result: falsified
+    evidence: "results/study/ood_gate.json H3_id_accuracy_loss; attribute() accuracy falls from 0.752 to 0.396 (loss 0.611 over 16 nodes), far above the registered 0.03. Posterior argmax is unchanged; the cost is the gate itself"
+  H4:
+    result: falsified
+    evidence: "results/study/ood_gate.json H4_humidity_decorrelation; secondary null-twin named share rises from 0.243 to 0.267 (drop -0.024), so humidity decorrelation at train time does not support the humidity-proxy explanation under the registered criterion"

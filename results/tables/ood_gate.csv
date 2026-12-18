@@ -1,0 +1,6 @@
+hypothesis,value,bound,within_bound
+ungated_named_share,0.5099,0.2,false
+H1_gated_named_share,0.0294,0.2,true
+H2_gated_coarse_dispatches,29,0,false
+H3_id_accuracy_loss,0.6108,0.03,false
+H4_secondary_share_drop,-0.0238,0.1,false
