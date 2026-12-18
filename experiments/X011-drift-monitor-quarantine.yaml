@@ -1,6 +1,6 @@
 id: X011
 title: Can the drift monitor separate twin gain-drift from clean nodes?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   The committed 92-day run quarantines all 40 live nodes. The twin marks only a
@@ -58,5 +58,15 @@ boundaries:
   - Labels are the twin's injected gain ramp, not field instrument drift.
   - Specificity on post-fit residuals is limited by seasonal and transfer error that looks like drift even on clean nodes.
   - Does not estimate a field false-alarm rate or a recalibration schedule for a real fleet.
-results: []
+results: [results/study/drift_monitor.json]
 provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: falsified
+    evidence: "results/study/drift_monitor.json H1_setting_exists; 0 of 120 grid settings reached mean sens≥0.75 and mean spec≥0.90 over five seeds. Selected peer-relative setting: sens 0.467, spec 0.542"
+  H2:
+    result: falsified
+    evidence: "results/study/drift_monitor.json H2_ttd; mean TTD 395.9 h against bound 354.5 h (half of 709 h residual window)"
+  H3:
+    result: supported
+    evidence: "results/study/drift_monitor.json H3_synthetic_clean; 0 of 5 synthetic Gaussian residual seeds quarantined under the selected setting"

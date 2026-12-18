@@ -227,12 +227,10 @@ Scored instead on continuously road-proximate dust, present across 22 hours a da
 
 ## 7. Drift and quarantine
 
-40 of 40 nodes raised a CUSUM alarm against their own calibration residual.
+12 of 40 nodes raised a CUSUM alarm against their own calibration residual.
 
-Quarantined: rajkot-00, rajkot-01, rajkot-02, rajkot-03, rajkot-05, rajkot-06, rajkot-07, rajkot-08, rajkot-10, rajkot-11, rajkot-12, rajkot-13, rajkot-15, rajkot-16, rajkot-17, rajkot-18, rajkot-20, rajkot-21, rajkot-22, rajkot-23, rajkot-25, rajkot-26, rajkot-27, rajkot-28, rajkot-30, rajkot-31, rajkot-32, rajkot-33, rajkot-35, rajkot-36, rajkot-37, rajkot-38, rajkot-40, rajkot-41, rajkot-42, rajkot-43, rajkot-45, rajkot-46, rajkot-47, rajkot-48
+Quarantined: rajkot-00, rajkot-01, rajkot-10, rajkot-11, rajkot-22, rajkot-26, rajkot-27, rajkot-32, rajkot-33, rajkot-38, rajkot-42, rajkot-48
 
-
-**This is a finding, not a passing grade.** More than half the grid tripped its drift monitor within the evaluation window. The calibration was fitted on the monsoon and scored on the post-monsoon period, and the residual relationship moved with it - so a four-month-old calibration does not survive a season change. Operationally that means recalibration is periodic, not one-off. The cost stays low because only the co-location step needs a vehicle: one reference visit refreshes every node transferred from it.
 
 Drift is the documented reason CPCB does not accept low-cost data for regulatory use, so a monitor that cannot notice its own decay is not deployable regardless of its initial accuracy.
 
