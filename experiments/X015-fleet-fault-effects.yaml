@@ -1,6 +1,6 @@
 id: X015
 title: What do fleet faults do to the live cycle's dispatches, and does the fault detector find them?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   The live path (ingest, store, hourly aggregation, cycle, dispatches) has been
@@ -41,6 +41,7 @@ analysis:
   test: none; every count is deterministic given the fleet, the seed and the victim, so no interval or p-value is reported
   correction: not applicable
 inputs:
+  fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only fleet_faults
 boundaries:
@@ -49,3 +50,24 @@ boundaries:
   - One fleet of eight nodes, one 72-hour window and one seed; the three victim placements are replicates of the scenario, so no inferential statistic is reported and none should be inferred.
   - Dispatch sets are compared at one provisional-calibration setting with no reference series; a node with a reference series would be calibrated differently and could react differently.
   - Does not estimate the operational cost of a late or missing dispatch, only whether one is created.
+results: [results/study/fleet_faults.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: falsified
+    evidence: "results/study/fleet_faults.json hypotheses.H1_isolation. An outage followed by a late burst changes the dispatch set of a healthy node in all three victim placements (victim 00 disturbs 01; victim 01 disturbs 02 and 06; victim 02 disturbs 06). No other fault disturbs any healthy node. Post-hoc diagnostic, not part of the registered analysis, on victim 00 and healthy node 01: its dispatch set is identical after the first cycle (during the outage) and after the burst, and differs from the clean run by one dispatch whose id sits one hour later; the corrected dispatch was not created after the burst. Consistent with an early cycle, run while the victim's data were missing, shifting peer harmonisation, issuing a dispatch that is never retracted, and the later cycle declining to issue the corrected one"
+  H2:
+    result: falsified
+    evidence: "results/study/fleet_faults.json hypotheses.H2_intact_readings_within_10pct; max D = 1.0. Reboot loop and duplicated, reordered frames change no dispatch (D = 0 on all six placements). Clock skew of -8 minutes gives D = 1.0 on victim 00, 0.67 on victim 01 and 0 on victim 02. Post-hoc: in both cases the change is the same lever dispatched exactly one hour earlier (id ...0330Z to ...0230Z), so D, which counts ids, reads a one-hour timing shift as a wholly different dispatch. The registered criterion is met; the shift is the finding"
+  H3:
+    result: supported
+    evidence: "results/study/fleet_faults.json hypotheses.H3_stuck_vane_changes_nothing; no dispatch id differs from the clean run on any of the three victims"
+  H4:
+    result: supported
+    evidence: "results/study/fleet_faults.json hypotheses.H4_late_burst_backfills_unmarked. Applicable on 1 of 3 placements (victim 00 is the only one whose clean run has dispatches in the outage window): the burst creates 3 backfilled dispatches, older than 6 h, with no late, stale or backfill marker in the dispatch or its evidence. The other two placements are not informative"
+  H5:
+    result: supported
+    evidence: "results/study/fleet_faults.json hypotheses.H5_no_frame_lost; stored frames equal distinct frames sent in all 16 scenarios (6912 each); the 20% duplicated frames are stored once"
+  H6:
+    result: supported
+    evidence: "results/study/fleet_faults.json hypotheses.H6_detector; recall 12 of 12 placements, no finding on a healthy node or on the clean run. Not a registered criterion but observed: in all three duplicate_reorder scenarios the detector names the victim as clock_skew, so duplicated and reordered frames are misnamed. The detector was written beside the generator, so this is a regression guard, not evidence for real nodes"
