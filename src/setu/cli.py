@@ -528,6 +528,14 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     return 0 if all(check.ok for check in checks) else 1
 
 
+def _cmd_reproduce(args: argparse.Namespace) -> int:
+    """Offline one-shot: verify + experiments + references + figures."""
+    from .reproduce import full_reproduce
+
+    return full_reproduce(site=args.site, days=args.days,
+                          against=Path(args.against) if args.against else None)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="setu",
@@ -580,6 +588,13 @@ def build_parser() -> argparse.ArgumentParser:
                         "monsoon window Rajkot never approaches the latter, so "
                         "the response layer would legitimately do nothing")
     p.set_defaults(func=_cmd_check)
+
+    p = sub.add_parser(
+        "reproduce",
+        help="offline one-shot: verify + experiments + references + figures")
+    p.add_argument("--days", type=int, default=92)
+    p.add_argument("--against", default=str(RESULTS_DIR / "validation.json"))
+    p.set_defaults(func=_cmd_reproduce)
 
     p = sub.add_parser(
         "verify", help="replay the committed run and check the numbers match")
