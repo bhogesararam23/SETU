@@ -1,0 +1,16 @@
+fault,victim,victim_dispatches,clean_dispatches,D,other_nodes_disturbed,frames_stored,frames_distinct_sent,detector_named
+reboot_loop,rajkot-00,2,2,0,0,6912,6912,reboot_loop
+reboot_loop,rajkot-01,3,3,0,0,6912,6912,reboot_loop
+reboot_loop,rajkot-02,2,2,0,0,6912,6912,reboot_loop
+outage_flood,rajkot-00,2,2,1,1,6912,6912,outage_flood
+outage_flood,rajkot-01,3,3,0,2,6912,6912,outage_flood
+outage_flood,rajkot-02,2,2,0,1,6912,6912,outage_flood
+clock_skew,rajkot-00,2,2,1,0,6912,6912,clock_skew
+clock_skew,rajkot-01,3,3,0.6667,0,6912,6912,clock_skew
+clock_skew,rajkot-02,2,2,0,0,6912,6912,clock_skew
+stuck_vane,rajkot-00,2,2,0,0,6912,6912,stuck_vane
+stuck_vane,rajkot-01,3,3,0,0,6912,6912,stuck_vane
+stuck_vane,rajkot-02,2,2,0,0,6912,6912,stuck_vane
+duplicate_reorder,rajkot-00,2,2,0,0,6912,6912,clock_skew
+duplicate_reorder,rajkot-01,3,3,0,0,6912,6912,clock_skew
+duplicate_reorder,rajkot-02,2,2,0,0,6912,6912,clock_skew
