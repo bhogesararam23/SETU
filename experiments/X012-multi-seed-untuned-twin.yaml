@@ -1,0 +1,55 @@
+id: X012
+title: Do headline metrics hold over ten twin seeds, and what does the untuned twin do?
+status: preregistered
+registration: prospective
+question: >-
+  X004 used five seeds. With at least ten twin seeds, do the bootstrap intervals
+  over seeds still keep attribution above chance and calibration helpful? And on
+  the held-out untuned twin (pre-apportionment injection rates from before the
+  share cross-check was made to pass), how do label shares and headline rates
+  compare to the tuned default?
+hypotheses:
+  - id: H1
+    statement: >-
+      Over the registered ≥10 twin seeds on the tuned twin, the 95% percentile
+      bootstrap interval for attribution accuracy excludes chance (0.20).
+    falsified_if: The bootstrap interval over seeds includes 0.20.
+  - id: H2
+    statement: >-
+      On every registered seed of the tuned twin, post-calibration MAE is below
+      raw MAE.
+    falsified_if: Any seed has calibration_mae_after ≥ calibration_mae_before.
+  - id: H3
+    statement: >-
+      On the untuned twin (held-out injection rates), at least one source's own
+      label share falls outside its published receptor band on the mean over
+      seeds.
+    falsified_if: Every named source's mean untuned label share sits inside its published band.
+  - id: H4
+    statement: >-
+      Mean attribution accuracy on the untuned twin is within 0.05 of the tuned
+      twin's mean over the same seeds (the classifier is not only good because
+      the twin was tuned).
+    falsified_if: Absolute difference of means exceeds 0.05.
+unit_of_inference: twin seed
+analysis:
+  design: >-
+    10 seeds (20261010, 7, 19, 101, 2027, 42, 99, 256, 512, 1024), 12 nodes each,
+    same background snapshot. Tuned = TwinConfig defaults. Untuned = pre-tune
+    injection rates: burning_night_probability 0.18, construction_node_fraction
+    0.25, burning_node_fraction 0.20, construction_campaign_days 12,
+    road_factor_low 0.85, road_factor_spread 0.75, traffic_fine_fraction 0.10,
+    secondary_rh_slope 0.12. Headline metrics as in X004 robustness; untuned
+    also reports generator label shares against published bands.
+  interval: percentile bootstrap over seeds, 4000 draws
+  family: none; four single registered tests
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only multi_seed
+boundaries:
+  - Replicates differ only in the twin's randomness; the weather is the same snapshot every time.
+  - The untuned rates are the pre-apportionment defaults from repository history, not a field estimate of Rajkot.
+  - Does not estimate how a real fleet would differ from either twin.
+results: []
+provenance: results/study/provenance.json
