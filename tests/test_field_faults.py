@@ -221,7 +221,6 @@ def test_the_default_fault_plan_is_unchanged_and_excludes_it():
 def test_a_duplicated_frame_is_stored_once(background):
     from setu.field.store import Store
     docs = _docs(background, hours=3, nodes=1, faults={0: "duplicate_reorder"})
-    now = datetime.now(UTC)
     store = Store(":memory:")
     accepted = sum(store.add_frame(parse_frame(d, pd.Timestamp(d["ts"]).to_pydatetime()
                                                + timedelta(minutes=1)))

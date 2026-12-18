@@ -22,9 +22,10 @@ generator's own faults is an optimistic test.
 from __future__ import annotations
 
 import tempfile
+from collections.abc import Sequence
 from datetime import timedelta
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 import pandas as pd
 
@@ -177,14 +178,10 @@ def run(hourly: pd.DataFrame, site, *, nodes: int = 8, hours: int = 72,
     h4_hits = [s for s in applicable if s["outage"]["backfilled"] and not s["outage"]["marked_late"]]
     h5_viol = [(s["fault"], s["victim"], s["ingest"]) for s in scenarios
                if s["ingest"]["stored"] != s["ingest"]["distinct_sent"]]
-    expected = {(s["victim"], s["fault"]) for s in scenarios if s["fault"] in DETECTABLE}
-    found: set[tuple[str, str]] = set()
     false_pos: list[tuple[str, str, str]] = []
     for s in scenarios:
         for f in s["findings"]:
-            if (f["node"], f["fault"]) == (s["victim"], s["fault"]):
-                found.add((f["node"], f["fault"]))
-            elif f["node"] != s["victim"]:
+            if f["node"] != s["victim"]:
                 false_pos.append((s["fault"], s["victim"], f"{f['node']}:{f['fault']}"))
     false_pos += [("clean", "-", f"{f.node}:{f.fault}") for f in clean_findings]
     detectable_scen = [s for s in scenarios if s["fault"] in DETECTABLE]

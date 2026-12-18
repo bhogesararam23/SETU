@@ -12,7 +12,6 @@ real node will take.
 from __future__ import annotations
 
 import copy
-
 from collections.abc import Iterator, Mapping
 
 import numpy as np
