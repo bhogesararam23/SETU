@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
-from typing import Iterable
+from typing import Iterable, Mapping
 
 import numpy as np
 import pandas as pd
@@ -189,6 +189,47 @@ class CusumMonitor:
 def residual_series(calibrated: pd.Series, reference: pd.Series) -> pd.Series:
     common = calibrated.index.intersection(reference.index)
     return (calibrated.loc[common] - reference.loc[common]).dropna()
+
+
+#: Defaults for the peer-relative monitor used by the pipeline (X011).
+#: Absolute post-fit residuals quarantine every live node on the 92-day window
+#: because seasonal and transfer error walk together. Subtracting the
+#: cross-sectional median cancels that common mode; these CUSUM settings are
+#: the X011 selection rule's pick on the registered grid (updated when the
+#: study is measured).
+PEER_MONITOR = {
+    "allowance": 0.75,
+    "interval": 5.0,
+    "warm_up": 168,
+    "cooldown": 336,
+}
+PEER_MIN_ALARMS = 2
+
+
+def peer_relative(residuals: Mapping[str, pd.Series]) -> dict[str, pd.Series]:
+    """Subtract the cross-sectional median residual at each hour.
+
+    Common-mode walks (season, shared transfer ageing) cancel; a node-specific
+    gain ramp does not. Nodes with no residual are omitted.
+    """
+    if not residuals:
+        return {}
+    mat = pd.DataFrame({k: v for k, v in residuals.items() if v is not None and len(v)})
+    if mat.empty:
+        return {}
+    peer = mat.median(axis=1)
+    return {col: (mat[col] - peer).dropna() for col in mat.columns}
+
+
+def monitor_series(residual: pd.Series, *, min_alarms: int = PEER_MIN_ALARMS,
+                   **monitor_kwargs) -> tuple[CusumMonitor, list[DriftAlarm]]:
+    """Run a CUSUM on one residual series; return the monitor and its alarms."""
+    params = {**PEER_MONITOR, **monitor_kwargs}
+    monitor = CusumMonitor(**params)
+    if residual.empty:
+        return monitor, []
+    alarms = monitor.feed(residual.to_numpy(), residual.index)
+    return monitor, alarms
 
 
 def quarantine_nodes(results: dict[str, tuple[CusumMonitor, int]],

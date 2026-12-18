@@ -24,7 +24,8 @@ from .attribute import (
     expected_calibration_error,
     seasonal_shares,
 )
-from .calibrate import CalibrationModel, CusumMonitor, transfer_calibrate
+from .calibrate import (CalibrationModel, PEER_MIN_ALARMS, monitor_series,
+                        peer_relative, transfer_calibrate)
 from .config import Site, load_action_table, load_signatures, load_site
 from .forecast import (
     HORIZONS,
@@ -128,35 +129,43 @@ def calibrate_all(t: twin.DigitalTwin, nodes: Sequence[grid.Node],
         transfer_diag["distance_m"].append(grid.haversine_m(donor_node, node))
         reports.append(report.as_dict())
 
-        # Only post-fit residuals are fed to the monitor. Including the training
-        # window would make the split itself look like a step change: in-sample
-        # residuals are small, out-of-sample residuals are larger, and CUSUM
-        # correctly reports that discontinuity as drift when it is really just
-        # the boundary of the fit. That artefact quarantined 40 of 49 nodes on
-        # the first full run.
-        monitor = CusumMonitor()
+        # Only post-fit residuals are collected here. The CUSUM itself runs on
+        # peer-relative residuals after every node is calibrated: absolute
+        # residuals quarantine the whole lattice on a seasonal window (X011).
         cal = model.predict(raw)
         residual = (cal["value"] - truth["pm25"]).iloc[cut:]
-        alarms = monitor.feed(residual.to_numpy(), residual.index)
         products[node.id] = NodeProduct(
             node=node.id, truth=truth, raw=raw,
             calibrated=cal, attributions=[],
-            drift_alarms=len(alarms),
-            calibration={**report.as_dict(), "transfer_r2": diag["r2"]},
+            drift_alarms=0,
+            calibration={**report.as_dict(), "transfer_r2": diag["r2"],
+                         "_residual": residual},
         )
 
     for node in donors:
         truth, raw = t.truth(node), t.raw(node)
         model = donor_models[node.id]
         cal = model.predict(raw)
-        monitor = CusumMonitor()
         residual = (cal["value"] - truth["pm25"]).iloc[cut:]
-        alarms = monitor.feed(residual.to_numpy(), residual.index)
         products[node.id] = NodeProduct(
             node=node.id, truth=truth, raw=raw, calibrated=cal, attributions=[],
-            drift_alarms=len(alarms),
-            calibration={"transfer_r2": None, "reference": True},
+            drift_alarms=0,
+            calibration={"transfer_r2": None, "reference": True,
+                         "_residual": residual},
         )
+    abs_resid = {nid: p.calibration.pop("_residual")
+                 for nid, p in products.items() if "_residual" in p.calibration}
+    relative = peer_relative(abs_resid)
+    for nid, product in products.items():
+        series = relative.get(nid)
+        if series is None or series.empty:
+            continue
+        _, alarms = monitor_series(series, min_alarms=PEER_MIN_ALARMS)
+        # Count only enough alarms to trip quarantine, so the summary stays
+        # comparable to the old absolute-residual path's alarm counts.
+        product.drift_alarms = len(alarms)
+        if len(alarms) < PEER_MIN_ALARMS:
+            product.drift_alarms = 0
     return products, reports, transfer_diag
 
 

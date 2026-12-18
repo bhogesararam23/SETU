@@ -12,12 +12,13 @@ from ..config import load_action_table, load_site
 from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
-from . import (attribution_ablation, calibration_cv, controls, hardware, inlet,
-               misspecification, ood_gate, realdata, robustness, sensitivity)
+from . import (attribution_ablation, calibration_cv, controls, drift_monitor,
+               hardware, inlet, misspecification, ood_gate, realdata,
+               robustness, sensitivity)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",
-           "ood_gate")
+           "ood_gate", "drift_monitor")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -109,6 +110,10 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         null = twin.DigitalTwin(hourly, lattice, site,
                                 twin.TwinConfig(**controls.NULL_TWIN))
         out["ood_gate"] = ood_gate.run(t, null, lattice, threshold=threshold)
+    if "drift_monitor" in which:
+        stage("drift monitor quarantine grid")
+        out["drift_monitor"] = drift_monitor.run(
+            hourly, site, lattice, threshold=threshold, log=log)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -498,6 +503,24 @@ def render(r: dict[str, object]) -> str:
             f"{h4['secondary_named_share_baseline']:.3f} → "
             f"{h4['secondary_named_share_decorrelated']:.3f} "
             f"(drop {h4['drop']:.3f}, bound {h4['bound']}, within: {h4['within_bound']}).")
+        add("")
+
+    if "drift_monitor" in r:
+        d = r["drift_monitor"]
+        s = d["selected"]
+        add("## 11. Can the drift monitor separate twin gain-drift from clean nodes?")
+        add("")
+        add(f"Registered as X011. Grid of {d['grid_size']} settings over modes "
+            f"{', '.join(d['modes'])}, {len(d['seeds'])} twin seeds. "
+            f"Settings meeting sens≥0.75 and spec≥0.90: {d['n_meeting_h1']}.")
+        add("")
+        add(f"Selected: mode {s['mode']}, allowance {s['allowance']}, interval "
+            f"{s['interval']}, warm_up {s['warm_up']}, min_alarms {s['min_alarms']}; "
+            f"mean sens {s['sensitivity_mean']:.3f}, mean spec {s['specificity_mean']:.3f}, "
+            f"mean TTD {s['ttd_hours_mean']} h.")
+        add(f"H1 within bound: {d['H1_setting_exists']['within_bound']}; "
+            f"H2 TTD within bound: {d['H2_ttd']['within_bound']}; "
+            f"H3 synthetic clean within bound: {d['H3_synthetic_clean']['within_bound']}.")
         add("")
 
     return "\n".join(L) + "\n"
