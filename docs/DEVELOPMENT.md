@@ -14,12 +14,16 @@ real Open-Meteo responses and forbid egress, so the suite and the replay gate se
 the same bytes on every machine. Without them a handful of tests that assert the
 run was offline will fail, which is a signal about your shell and not the code.
 
+A five-minute offline path that only checks the committed results is in
+[`QUICKSTART.md`](QUICKSTART.md): `make reproduce` (or `python -m setu reproduce`).
+
 ## Test
 
 ```bash
 python -m pytest                       # about 6 minutes; the whole suite
 python -m pytest tests/test_field_*.py # the field layer, seconds
 python -m setu verify --days 92        # replay the committed run and compare numbers
+make reproduce                         # verify + experiments + references + figures
 ```
 
 A C++ compiler (`g++`) is used by `tests/test_firmware_logic.py` to build the
@@ -76,7 +80,8 @@ register it in `study/runner.py`, and give it a test on a small slice.
 
 ## Release
 
-Bump `version` in `pyproject.toml` and `__version__`, add the entry to
-`CHANGELOG.md` (a test checks all three agree), merge, then tag `vX.Y.Z`. The
-release workflow re-runs the tests and the replay gate before it publishes the
-image.
+Bump `version` in `pyproject.toml`, `__version__`, and `CITATION.cff`, add the
+entry to `CHANGELOG.md` (a test checks they agree), merge, then tag `vX.Y.Z`.
+Refresh `requirements.lock` from a clean install of `requirements.txt` when the
+declared pins move. The release workflow re-runs the tests and the replay gate
+before it publishes the image.

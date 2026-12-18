@@ -3,6 +3,36 @@
 Notable changes, newest first. The version in `pyproject.toml` is the one the
 container image and the service report.
 
+## 0.6.0 - honesty gates, co-location pool, reproduce
+
+- **Null-twin OOD gate (X010).** Class-conditional Mahalanobis gate (default off)
+  on the attribution classifier. Re-check of X005: ungated named share 0.510 and
+  172 coarse dispatches. Gated named share 0.029 meets the <20% bound; coarse
+  dispatches fall to 29 (still above 0) and ID accuracy loss is 0.611 (bound
+  0.03). Humidity-decorrelation hypothesis not supported. Issue #13 stays open.
+- **Drift monitor grid (X011).** 144 settings × 5 seeds. No setting reached
+  sens≥0.75 and spec≥0.90. Peer CUSUM defaults adopted for the pipeline; a
+  clean-node regression guards false quarantine. Issue bounds not met.
+- **Multi-seed + untuned twin (X012).** Ten seeds with bootstrap intervals;
+  held-out untuned twin rates in `results/tables/multi_seed.csv` and STUDY §12.
+  Untuned attribution accuracy drops outside the 0.05 bound; some untuned label
+  shares sit outside published bands.
+- **Forecast honesty (X013).** Diurnal-climatology baseline and recent-half
+  split conformal. Skill vs persistence still not positive pooled (H1
+  falsified); skill vs diurnal positive (H2 supported); coverage not in
+  [0.75, 0.85] (H3 falsified). Numbers left untuned.
+- **Pooled co-location (X014).** Four SHA-256-pinned Zenodo datasets (11 units).
+  Humidity correction helps a majority of RH-reporting units; SPS and PMS each
+  helped; humidity/raw nearer the Mie twin than raw. No Indian open series found
+  (stated boundary). Issue #19 close depends on that goal being treated as met
+  by maintainers.
+- **Code quality.** Coverage floor 90% in CI (cli/`__main__` omitted from the
+  measure), ruff + mypy on a gradual file list, narrower exception handling,
+  shared helpers extracted. Study JSON left byte-identical.
+- **Reproduce + release.** `python -m setu reproduce` / `make reproduce` runs
+  verify + experiments + references + figures offline. Five-minute
+  `docs/QUICKSTART.md`, `requirements.lock`, README figure embeds.
+
 ## 0.5.1 - coarse inlet loss
 
 - **Inlet loss.** The Mie counter takes an optional size-dependent transmission.

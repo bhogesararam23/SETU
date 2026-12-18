@@ -157,6 +157,16 @@ def test_the_cli_exposes_verify_and_defaults_to_the_committed_payload():
     assert args.days == 92
 
 
+def test_the_cli_exposes_reproduce_and_defaults_to_the_committed_payload():
+    from setu import cli
+
+    args = cli.build_parser().parse_args(["reproduce"])
+    assert args.func is cli._cmd_reproduce
+    assert Path(args.against).name == "validation.json"
+    assert args.days == 92
+    assert args.site == "rajkot"
+
+
 def fake_result(actions: int = 8060, forecast_skill_1: float = -0.0278,
                 forecast_skill_6: float = -0.0162, attribution_accuracy: float = 0.5974):
     """A RunResult stand-in that produces a payload-shaped dict.
@@ -243,3 +253,61 @@ def test_verify_reproduces_exact_counts_and_digest(tmp_path, monkeypatch, capsys
     checks = compare(fresh_loaded, fresh_payload)
     assert checks and all(check.ok for check in checks)
     assert fresh_loaded["provenance"]["fingerprint"] == "abc123"
+
+
+def test_full_reproduce_fails_when_committed_payload_is_missing(tmp_path):
+    from setu.reproduce import full_reproduce
+
+    missing = tmp_path / "missing.json"
+    lines: list[str] = []
+    rc = full_reproduce(against=missing, log=lines.append)
+    assert rc == 2
+    assert any("no committed payload" in line for line in lines)
+
+
+def test_full_reproduce_stops_on_verify_failure(tmp_path, monkeypatch):
+    """A moved dispatch count must abort before experiments/references run."""
+    import setu.pipeline as pipeline
+    from setu import reproduce as repro
+
+    path = tmp_path / "validation.json"
+    path.write_text(json.dumps(base_payload()), encoding="utf-8")
+    monkeypatch.setattr(pipeline, "run", lambda *a, **k: fake_result(8059))
+
+    lines: list[str] = []
+    rc = repro.full_reproduce(against=path, log=lines.append)
+    assert rc == 1
+    assert any("FAIL" in line for line in lines)
+    assert not any("experiments verify" in line for line in lines)
+
+
+def test_full_reproduce_runs_all_gates_when_verify_matches(tmp_path, monkeypatch):
+    import setu.experiments as experiments
+    import setu.pipeline as pipeline
+    import setu.references as references
+    from setu import reproduce as repro
+    from setu.study import evidence_map, figures, tables
+    from setu.study import runner as study_runner
+
+    path = tmp_path / "validation.json"
+    path.write_text(json.dumps(base_payload()), encoding="utf-8")
+    monkeypatch.setattr(pipeline, "run", lambda *a, **k: fake_result())
+    monkeypatch.setattr(experiments, "verify_all",
+                        lambda: [SimpleNamespace(status="ok")])
+    monkeypatch.setattr(references, "load", lambda: [{"id": "x"}])
+    monkeypatch.setattr(references, "problems", lambda entries: [])
+    monkeypatch.setattr(references, "check_citations",
+                        lambda docs, entries: {"unresolved": []})
+    monkeypatch.setattr(study_runner, "load", lambda results_dir: {})
+    monkeypatch.setattr(tables, "write", lambda results, dest: [dest / "t.csv"])
+    monkeypatch.setattr(figures, "build", lambda results, dest: [dest / "f.svg"])
+    monkeypatch.setattr(evidence_map, "write",
+                        lambda results_dir: results_dir / "EVIDENCE.md")
+
+    lines: list[str] = []
+    rc = repro.full_reproduce(against=path, log=lines.append)
+    assert rc == 0
+    assert any("all gates passed" in line for line in lines)
+    assert any("experiments verify" in line for line in lines)
+    assert any("references check" in line for line in lines)
+    assert any("figures" in line for line in lines)

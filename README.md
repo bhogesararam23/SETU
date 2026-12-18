@@ -152,6 +152,18 @@ alternatives, over nodes, seeds and settings rather than hours. In short:
   intervals and held-out untuned-twin rates are in `results/STUDY.md` §12 and
   `results/tables/multi_seed.csv` (X012).
 
+### Figures from the studies
+
+![Calibration and attribution contrasts](results/figures/contrasts.svg)
+
+![Misspecification sweep](results/figures/misspecification.svg)
+
+![Sensitivity of response counts](results/figures/sensitivity.svg)
+
+![Forecast skill by seed](results/figures/forecast_skill_by_seed.svg)
+
+![Real SPS30 MAE vs reference](results/figures/real_sps30_mae.svg)
+
 Same caveat as everything here: results about the algorithm on simulated and
 borrowed data, not about Rajkot.
 
@@ -164,7 +176,8 @@ source, which is reported in the same table as the case where it does.
 
 ## Running it
 
-No API keys, no accounts, no paid services.
+No API keys, no accounts, no paid services. For a five-minute offline path see
+[`docs/QUICKSTART.md`](docs/QUICKSTART.md).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -176,6 +189,7 @@ pytest                       # full offline test suite
 python -m setu check         # fast end-to-end run, headline numbers to stdout
 python -m setu run           # full run, writes results/VALIDATION.md + .json
 python -m setu verify        # replay the committed run and compare every quoted number
+make reproduce               # verify + experiments + references + figures (offline)
 python -m setu serve         # operator console on http://127.0.0.1:8090
 python -m setu probe-upstream  # which data sources are reachable from here
 python -m setu bom           # lever table, gates, and the do-not-build list
@@ -188,6 +202,8 @@ the README quotes:
 ```bash
 SETU_CACHE_DIR=data/fixtures/upstream SETU_OFFLINE=1 \
   python -m setu run --threshold 15
+# or one shot:
+make reproduce
 ```
 
 `--threshold 15` matters. It is the WHO 2021 24-hour guideline, and it is what
