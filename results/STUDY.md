@@ -279,3 +279,15 @@ Registered as X012. 10 seeds, 12 nodes each. Tuned = TwinConfig defaults; untune
 Attribution accuracy tuned 0.595 (0.564 to 0.631) (chance excluded: True); untuned mean 0.509 (abs diff 0.086, bound 0.05, within: False).
 Untuned label shares outside published bands: road_dust, traffic_combustion.
 
+## 13. Forecast honesty: diurnal baseline and recalibrated conformal
+
+Registered as X013. Hour-of-day diurnal climatology; split conformal on the recent half of each fold's calibration slice (α = 0.2). Skill is not tuned.
+
+| Horizon | Skill vs persistence | Skill vs diurnal | Coverage | Width |
+| --- | --- | --- | --- | --- |
+| 1 h | -0.009 | 0.688 | 0.774 | 4.52 |
+| 3 h | -0.041 | 0.347 | 0.741 | 9.79 |
+| 6 h | 0.026 | 0.161 | 0.669 | 13.01 |
+
+H1 skill vs persistence positive: False; H2 skill vs diurnal positive: True; H3 coverage in [0.75, 0.85]: False.
+

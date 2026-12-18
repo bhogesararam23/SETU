@@ -1,0 +1,75 @@
+{
+  "H1_skill_vs_persistence_positive": {
+    "skills": {
+      "1": -0.009,
+      "3": -0.0414,
+      "6": 0.026
+    },
+    "within_bound": false
+  },
+  "H2_skill_vs_diurnal_positive": {
+    "skills": {
+      "1": 0.688,
+      "3": 0.3474,
+      "6": 0.1608
+    },
+    "within_bound": true
+  },
+  "H3_coverage_near_nominal": {
+    "band": [
+      0.75,
+      0.8500000000000001
+    ],
+    "coverages": {
+      "1": 0.7736,
+      "3": 0.7408,
+      "6": 0.6694
+    },
+    "within_bound": false
+  },
+  "diagnostics": {
+    "folds_scored": 48,
+    "folds_skipped": 0,
+    "met_hours_bridged": 0,
+    "nodes_scored": 16,
+    "nodes_skipped": 0,
+    "nodes_total": 16,
+    "rows_missing_met": 0,
+    "rows_warmup": 384,
+    "warmup_hours": 24
+  },
+  "horizons": {
+    "1": {
+      "interval_coverage": 0.7736,
+      "interval_width": 4.5195,
+      "model_rmse": 2.0771,
+      "n": 18784,
+      "skill_vs_diurnal": 0.688,
+      "skill_vs_persistence": -0.009
+    },
+    "3": {
+      "interval_coverage": 0.7408,
+      "interval_width": 9.7895,
+      "model_rmse": 4.4767,
+      "n": 18752,
+      "skill_vs_diurnal": 0.3474,
+      "skill_vs_persistence": -0.0414
+    },
+    "6": {
+      "interval_coverage": 0.6694,
+      "interval_width": 13.012,
+      "model_rmse": 6.4798,
+      "n": 18704,
+      "skill_vs_diurnal": 0.1608,
+      "skill_vs_persistence": 0.026
+    }
+  },
+  "method": {
+    "alpha": 0.2,
+    "conformal": "split_recent_half",
+    "diurnal_baseline": "hour_of_day",
+    "nominal_coverage": 0.8,
+    "recent_fraction": 0.5
+  },
+  "nodes": 16
+}

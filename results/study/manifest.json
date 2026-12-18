@@ -34,6 +34,40 @@
         2027
       ]
     },
+    "forecast_honesty": {
+      "command": "python -m setu study --only forecast_honesty",
+      "environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "SETU_OFFLINE": "1"
+      },
+      "generated_at": "2026-12-18T07:04:41Z",
+      "git": {
+        "branch": "cursor/x013-forecast-honesty-a4d5",
+        "commit": "40aea77065e29b226beb41526994b542d5c0698d",
+        "dirty": false
+      },
+      "input_fingerprint": "3b267a55eb6ab2bc",
+      "packages": {
+        "PyYAML": "6.0.1",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1"
+      },
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "seeds": [
+        20261010,
+        7,
+        19,
+        101,
+        2027
+      ]
+    },
     "hardware": {
       "command": "python -m setu study --only hardware",
       "environment": {
