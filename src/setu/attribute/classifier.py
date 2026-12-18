@@ -177,12 +177,14 @@ class SourceClassifier:
         way to avoid, and the shares it reports stop describing the city and
         start describing its own forced choices.
 
-        `ood_gate` (default off) adds a class-conditional Mahalanobis check on
-        the standardised features: after the usual posterior gate, a named
-        source is kept only when the hour sits inside that class's training
-        cloud at the registered percentile. Hours that win on humidity alone
-        or sit between classes are declined. The threshold is fitted on the
-        training rows of each class; it is not a field false-alarm rate.
+        `ood_gate` (default off) adds two Mahalanobis checks on the
+        standardised features after the usual posterior gate. A named source
+        is kept only when the hour (1) sits *outside* every reject
+        (background / mixed) training cloud and (2) sits *inside* the
+        predicted source class cloud, each at the registered percentile.
+        Null-twin and other uneventful hours fail (1); feature garbage far
+        from every class fails (2). Thresholds are fitted on training rows;
+        they are not a field false-alarm rate.
         """
         if not 0.0 <= blend <= 1.0:
             raise ConfigError("blend must be in [0, 1]")
@@ -217,7 +219,10 @@ class SourceClassifier:
         self._mu: np.ndarray | None = None
         self._sd: np.ndarray | None = None
         # Per fitted class: mean, precision (inv cov), squared-Mahalanobis threshold.
+        # Reject clouds refuse naming while the hour still looks uneventful;
+        # source clouds refuse naming when the hour is outside the predicted class.
         self._ood: dict[str, tuple[np.ndarray, np.ndarray, float]] = {}
+        self._ood_reject: tuple[str, ...] = ()
 
     # -- fit ---------------------------------------------------------------
     def fit(self, features: pd.DataFrame, labels: pd.Series) -> "SourceClassifier":
@@ -257,19 +262,15 @@ class SourceClassifier:
         with threadpool_limits(limits=1):
             self._model.fit(Z, y)
         self._ood = {}
+        self._ood_reject = ()
         if self.ood_gate:
             self._ood = self._fit_ood_clouds(Z, y)
+            self._ood_reject = tuple(lab for lab in self.reject if lab in self._ood)
         return self
 
     def _fit_ood_clouds(self, Z: np.ndarray, y: np.ndarray
                         ) -> dict[str, tuple[np.ndarray, np.ndarray, float]]:
-        """Class-conditional Mahalanobis clouds on the training rows.
-
-        A shared global cloud would leave null-twin background hours inside the
-        support (they look like training background). Conditioning on the
-        predicted class catches hours that win a source label while sitting
-        outside that source's own training cloud.
-        """
+        """Mahalanobis clouds for every fitted class that has enough rows."""
         out: dict[str, tuple[np.ndarray, np.ndarray, float]] = {}
         n_feat = Z.shape[1]
         for label in self.fitted_classes:
@@ -371,13 +372,24 @@ class SourceClassifier:
             is_actionable = bool(self.actionable[self.classes.index(top)])
             clear = conf >= min_posterior
             if clear and self.ood_gate:
-                cloud = self._ood.get(top)
-                if cloud is None:
+                if not self._ood:
                     clear = False
                 else:
-                    _, _, thr = cloud
-                    if float(ood_d2[top][i]) > thr:
-                        clear = False
+                    # Still inside any reject cloud → uneventful.
+                    for label in self._ood_reject:
+                        _, _, thr = self._ood[label]
+                        if float(ood_d2[label][i]) <= thr:
+                            clear = False
+                            break
+                    # Outside the predicted source cloud → not that source.
+                    if clear:
+                        cloud = self._ood.get(top)
+                        if cloud is None:
+                            clear = False
+                        else:
+                            _, _, thr = cloud
+                            if float(ood_d2[top][i]) > thr:
+                                clear = False
             out.append(Attribution(
                 at=at, node=node,
                 posterior=spread,

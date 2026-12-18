@@ -67,10 +67,12 @@ def test_ood_percentile_out_of_range_is_refused():
         SourceClassifier(sigs, ood_gate=True, ood_percentile=100.0)
 
 
-def test_gated_fit_builds_one_cloud_per_fitted_class(fitted_pair):
+def test_gated_fit_builds_reject_and_source_clouds(fitted_pair):
     _, on, *_ = fitted_pair
     assert on._ood
     assert set(on._ood) <= set(on.fitted_classes)
+    assert set(on._ood_reject) <= set(on.reject)
+    assert on._ood_reject, "reject clouds are required for the background half of the gate"
     for mu, precision, thr in on._ood.values():
         assert mu.shape[0] == precision.shape[0] == precision.shape[1]
         assert thr >= 0.0

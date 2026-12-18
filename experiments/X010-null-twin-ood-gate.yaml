@@ -43,15 +43,16 @@ analysis:
   design: >-
     16 nodes, chronological 60/40 split as in X005; real twin and null twin
     (every injected event rate zero) as X005; Mahalanobis distance on the
-    standardised attribution features fitted on training rows only; gate
-    threshold = 99th percentile of training distances (chi-squared reference
-    recorded beside it); humidity decorrelation shuffles rh_frac within each
-    training node. X005 controls are re-reported for the ungated baseline before
-    the gated comparison.
+    standardised attribution features fitted per class on training rows;
+    gate threshold = 99th percentile of each class's training distances;
+    humidity decorrelation shuffles rh_frac within each training node. X005
+    controls are re-reported for the ungated baseline before the gated
+    comparison.
   ood_gate: >-
-    Parameter on SourceClassifier, default off. When on, attribute() returns
-    abstain whenever the feature Mahalanobis distance exceeds the fitted
-    threshold, regardless of posterior mass.
+    Parameter on SourceClassifier, default off. When on, attribute() keeps a
+    named source only when the hour is outside every reject-class
+    (background/mixed) Mahalanobis cloud and inside the predicted source
+    class cloud, each at the registered percentile; otherwise abstain.
   test: per-node ID accuracy paired against the ungated model; H1/H2/H4 are counts and shares against stated bounds
   family: none; H3 is a single registered bound on the mean loss; H1, H2 and H4 are bounds
   interval: percentile bootstrap over nodes for ID accuracy
