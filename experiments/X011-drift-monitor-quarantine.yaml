@@ -1,0 +1,62 @@
+id: X011
+title: Can the drift monitor separate twin gain-drift from clean nodes?
+status: preregistered
+registration: prospective
+question: >-
+  The committed 92-day run quarantines all 40 live nodes. The twin marks only a
+  minority as gain-drifting. A grid over CUSUM settings (allowance, decision
+  interval, warm-up, cooldown, minimum alarms) scored against those known
+  labels — on absolute post-fit residuals and on peer-relative residuals
+  (node residual minus the cross-sectional median) — is searched for a setting
+  with sensitivity at least 0.75 and specificity at least 0.90, with time-to-
+  first-alarm reported beside it, over multiple twin seeds.
+hypotheses:
+  - id: H1
+    statement: >-
+      At least one registered grid setting achieves mean sensitivity ≥ 0.75 and
+      mean specificity ≥ 0.90 across the registered twin seeds, where a positive
+      is a live non-dead node with twin drift_fraction > 0 that the monitor
+      quarantines, and a negative is a live non-dead node with drift_fraction = 0
+      that it leaves alone.
+    falsified_if: >-
+      No grid setting reaches both mean sens ≥ 0.75 and mean spec ≥ 0.90 over
+      the registered seeds.
+  - id: H2
+    statement: >-
+      The selected setting (the one maximising min(sens/0.75, spec/0.90), then
+      mean(sens+spec), among settings that meet H1 if any exist, otherwise the
+      same rule over the whole grid) has mean time-to-first-alarm on true
+      drifting nodes below half the post-fit residual window.
+    falsified_if: Mean TTD is at least half the residual window length.
+  - id: H3
+    statement: >-
+      Under the selected setting, a node whose peer-relative residual is i.i.d.
+      Gaussian noise (synthetic clean control) is not quarantined.
+    falsified_if: The synthetic clean control is quarantined under the selected setting.
+unit_of_inference: twin seed
+analysis:
+  design: >-
+    Live nodes from the instrumented lattice; dead benches excluded from the
+    confusion matrix. Labels from twin health drift_fraction. Residuals are
+    post-fit calibrated minus truth on the held-out chronological third, as in
+    the pipeline. Absolute and peer-relative (minus cross-sectional median)
+    residual series are both scored. Grid: allowance in {0.5, 0.75, 1.0},
+    interval in {5, 8, 10, 12, 15, 20}, warm_up in {168, 336}, cooldown 168,
+    min_alarms in {1, 2}. Seeds: 20261010, 7, 19, 101, 2027.
+  selection: >-
+    Among settings meeting H1 if any, else over the full grid: maximise
+    min(sens/0.75, spec/0.90), then sens+spec. The selected setting is what the
+    pipeline adopts for peer-relative monitoring.
+  test: means over seeds; H1 and H2 are bounds; H3 is a synthetic control
+  family: none
+  interval: mean and range over seeds
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only drift_monitor
+boundaries:
+  - Labels are the twin's injected gain ramp, not field instrument drift.
+  - Specificity on post-fit residuals is limited by seasonal and transfer error that looks like drift even on clean nodes.
+  - Does not estimate a field false-alarm rate or a recalibration schedule for a real fleet.
+results: []
+provenance: results/study/provenance.json
