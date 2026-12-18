@@ -1,0 +1,787 @@
+{
+  "H1_attribution_above_chance": {
+    "chance": 0.2,
+    "ci_high": 0.631,
+    "ci_low": 0.564,
+    "mean": 0.595,
+    "within_bound": true
+  },
+  "H2_calibration_helps_every_seed": {
+    "n_seeds": 10,
+    "within_bound": true
+  },
+  "H3_untuned_shares_outside_band": {
+    "by_source": {
+      "construction": {
+        "published_high": 0.2,
+        "published_low": 0.0,
+        "share": 0.0104,
+        "within": true
+      },
+      "open_burning": {
+        "published_high": 0.3,
+        "published_low": 0.0,
+        "share": 0.0151,
+        "within": true
+      },
+      "road_dust": {
+        "published_high": 0.45,
+        "published_low": 0.02,
+        "share": 0.6442,
+        "within": false
+      },
+      "secondary": {
+        "published_high": 0.4,
+        "published_low": 0.1,
+        "share": 0.3181,
+        "within": true
+      },
+      "traffic_combustion": {
+        "published_high": 0.25,
+        "published_low": 0.05,
+        "share": 0.0122,
+        "within": false
+      }
+    },
+    "outside": [
+      "road_dust",
+      "traffic_combustion"
+    ],
+    "within_bound": true
+  },
+  "H4_attribution_close_tuned_vs_untuned": {
+    "abs_diff": 0.086,
+    "bound": 0.05,
+    "tuned_mean": 0.595,
+    "untuned_mean": 0.509,
+    "within_bound": false
+  },
+  "days": 92,
+  "nodes": 12,
+  "note": "Untuned rates are the pre-apportionment defaults; weather is the same snapshot.",
+  "seeds": [
+    20261010,
+    7,
+    19,
+    101,
+    2027,
+    42,
+    99,
+    256,
+    512,
+    1024
+  ],
+  "threshold_ugm3": 15.0,
+  "tuned": {
+    "metrics": {
+      "attribution_abstained": {
+        "ci_high": 0.597,
+        "ci_low": 0.535,
+        "max": 0.667,
+        "mean": 0.565,
+        "min": 0.491,
+        "n": 10,
+        "sd": 0.053
+      },
+      "attribution_accuracy": {
+        "ci_high": 0.631,
+        "ci_low": 0.564,
+        "max": 0.718,
+        "mean": 0.595,
+        "min": 0.516,
+        "n": 10,
+        "sd": 0.055
+      },
+      "attribution_accuracy_above_060": {
+        "ci_high": 0.899,
+        "ci_low": 0.855,
+        "max": 0.948,
+        "mean": 0.877,
+        "min": 0.819,
+        "n": 10,
+        "sd": 0.037
+      },
+      "calibration_mae_after": {
+        "ci_high": 5.895,
+        "ci_low": 4.678,
+        "max": 6.989,
+        "mean": 5.299,
+        "min": 3.597,
+        "n": 10,
+        "sd": 1.025
+      },
+      "calibration_mae_before": {
+        "ci_high": 11.085,
+        "ci_low": 9.979,
+        "max": 12.17,
+        "mean": 10.518,
+        "min": 9.358,
+        "n": 10,
+        "sd": 0.93
+      },
+      "calibration_r2_after": {
+        "ci_high": 0.381,
+        "ci_low": 0.214,
+        "max": 0.498,
+        "mean": 0.299,
+        "min": 0.051,
+        "n": 10,
+        "sd": 0.142
+      },
+      "dispatches": {
+        "ci_high": 2822.725,
+        "ci_low": 2327.293,
+        "max": 3231.0,
+        "mean": 2555.7,
+        "min": 2153.0,
+        "n": 10,
+        "sd": 421.187
+      },
+      "forecast_skill_1h": {
+        "ci_high": 0.09,
+        "ci_low": 0.033,
+        "max": 0.16,
+        "mean": 0.058,
+        "min": -0.0,
+        "n": 10,
+        "sd": 0.048
+      },
+      "forecast_skill_3h": {
+        "ci_high": 0.124,
+        "ci_low": 0.049,
+        "max": 0.177,
+        "mean": 0.087,
+        "min": -0.018,
+        "n": 10,
+        "sd": 0.064
+      },
+      "forecast_skill_6h": {
+        "ci_high": 0.186,
+        "ci_low": 0.115,
+        "max": 0.247,
+        "mean": 0.152,
+        "min": 0.061,
+        "n": 10,
+        "sd": 0.06
+      },
+      "interval_coverage": {
+        "ci_high": 0.726,
+        "ci_low": 0.603,
+        "max": 0.854,
+        "mean": 0.663,
+        "min": 0.556,
+        "n": 10,
+        "sd": 0.106
+      },
+      "nodes_quarantined": {
+        "ci_high": 9.1,
+        "ci_low": 5.0,
+        "max": 11.0,
+        "mean": 7.0,
+        "min": 3.0,
+        "n": 10,
+        "sd": 3.496
+      },
+      "suppressed": {
+        "ci_high": 18936.708,
+        "ci_low": 18441.275,
+        "max": 19111.0,
+        "mean": 18708.3,
+        "min": 18033.0,
+        "n": 10,
+        "sd": 421.187
+      },
+      "transfer_mae_after": {
+        "ci_high": 6.501,
+        "ci_low": 5.148,
+        "max": 7.601,
+        "mean": 5.814,
+        "min": 4.223,
+        "n": 10,
+        "sd": 1.169
+      }
+    },
+    "per_seed": {
+      "7": {
+        "attribution_abstained": 0.5817,
+        "attribution_accuracy": 0.5784,
+        "attribution_accuracy_above_060": 0.9074,
+        "calibration_mae_after": 6.989091666666667,
+        "calibration_mae_before": 11.21325,
+        "calibration_r2_after": 0.05125833333333333,
+        "dispatches": 2969.0,
+        "forecast_skill_1h": 0.1596,
+        "forecast_skill_3h": 0.1771,
+        "forecast_skill_6h": 0.247,
+        "interval_coverage": 0.6014333333333334,
+        "nodes_quarantined": 8.0,
+        "suppressed": 18295.0,
+        "transfer_mae_after": 7.6014
+      },
+      "19": {
+        "attribution_abstained": 0.5941,
+        "attribution_accuracy": 0.5551,
+        "attribution_accuracy_above_060": 0.8676,
+        "calibration_mae_after": 3.597425,
+        "calibration_mae_before": 9.361666666666668,
+        "calibration_r2_after": 0.4981416666666667,
+        "dispatches": 2314.0,
+        "forecast_skill_1h": 0.0101,
+        "forecast_skill_3h": -0.0178,
+        "forecast_skill_6h": 0.061,
+        "interval_coverage": 0.7450666666666668,
+        "nodes_quarantined": 4.0,
+        "suppressed": 18950.0,
+        "transfer_mae_after": 4.2234
+      },
+      "42": {
+        "attribution_abstained": 0.5951,
+        "attribution_accuracy": 0.5627,
+        "attribution_accuracy_above_060": 0.8995,
+        "calibration_mae_after": 5.399108333333334,
+        "calibration_mae_before": 10.817450000000001,
+        "calibration_r2_after": 0.3680833333333334,
+        "dispatches": 3212.0,
+        "forecast_skill_1h": 0.0493,
+        "forecast_skill_3h": 0.0416,
+        "forecast_skill_6h": 0.0951,
+        "interval_coverage": 0.6183500000000001,
+        "nodes_quarantined": 11.0,
+        "suppressed": 18052.0,
+        "transfer_mae_after": 5.3353
+      },
+      "99": {
+        "attribution_abstained": 0.5487,
+        "attribution_accuracy": 0.6318,
+        "attribution_accuracy_above_060": 0.8863,
+        "calibration_mae_after": 6.253724999999999,
+        "calibration_mae_before": 11.137025000000001,
+        "calibration_r2_after": 0.16703333333333337,
+        "dispatches": 2266.0,
+        "forecast_skill_1h": -0.0001,
+        "forecast_skill_3h": 0.0054,
+        "forecast_skill_6h": 0.0667,
+        "interval_coverage": 0.7150916666666668,
+        "nodes_quarantined": 10.0,
+        "suppressed": 18998.0,
+        "transfer_mae_after": 7.4241
+      },
+      "101": {
+        "attribution_abstained": 0.5224,
+        "attribution_accuracy": 0.5156,
+        "attribution_accuracy_above_060": 0.8185,
+        "calibration_mae_after": 4.91315,
+        "calibration_mae_before": 10.115025000000001,
+        "calibration_r2_after": 0.3190083333333333,
+        "dispatches": 2550.0,
+        "forecast_skill_1h": 0.0605,
+        "forecast_skill_3h": 0.1166,
+        "forecast_skill_6h": 0.2006,
+        "interval_coverage": 0.556175,
+        "nodes_quarantined": 4.0,
+        "suppressed": 18714.0,
+        "transfer_mae_after": 5.106
+      },
+      "256": {
+        "attribution_abstained": 0.5371,
+        "attribution_accuracy": 0.5597,
+        "attribution_accuracy_above_060": 0.8556,
+        "calibration_mae_after": 5.1748,
+        "calibration_mae_before": 12.170216666666667,
+        "calibration_r2_after": 0.4189833333333333,
+        "dispatches": 3231.0,
+        "forecast_skill_1h": 0.1206,
+        "forecast_skill_3h": 0.1676,
+        "forecast_skill_6h": 0.1856,
+        "interval_coverage": 0.854375,
+        "nodes_quarantined": 4.0,
+        "suppressed": 18033.0,
+        "transfer_mae_after": 6.1141
+      },
+      "512": {
+        "attribution_abstained": 0.4908,
+        "attribution_accuracy": 0.6132,
+        "attribution_accuracy_above_060": 0.8342,
+        "calibration_mae_after": 6.032991666666668,
+        "calibration_mae_before": 9.357524999999999,
+        "calibration_r2_after": 0.16431666666666664,
+        "dispatches": 2277.0,
+        "forecast_skill_1h": 0.0365,
+        "forecast_skill_3h": 0.1005,
+        "forecast_skill_6h": 0.1743,
+        "interval_coverage": 0.5618166666666666,
+        "nodes_quarantined": 11.0,
+        "suppressed": 18987.0,
+        "transfer_mae_after": 6.4486
+      },
+      "1024": {
+        "attribution_abstained": 0.6007,
+        "attribution_accuracy": 0.613,
+        "attribution_accuracy_above_060": 0.883,
+        "calibration_mae_after": 4.531116666666667,
+        "calibration_mae_before": 10.8812,
+        "calibration_r2_after": 0.33270833333333333,
+        "dispatches": 2388.0,
+        "forecast_skill_1h": 0.0518,
+        "forecast_skill_3h": 0.1194,
+        "forecast_skill_6h": 0.1704,
+        "interval_coverage": 0.79195,
+        "nodes_quarantined": 4.0,
+        "suppressed": 18876.0,
+        "transfer_mae_after": 5.3528
+      },
+      "2027": {
+        "attribution_abstained": 0.5113,
+        "attribution_accuracy": 0.7179,
+        "attribution_accuracy_above_060": 0.8669,
+        "calibration_mae_after": 5.873383333333334,
+        "calibration_mae_before": 10.663274999999999,
+        "calibration_r2_after": 0.23272499999999996,
+        "dispatches": 2197.0,
+        "forecast_skill_1h": 0.0537,
+        "forecast_skill_3h": 0.0862,
+        "forecast_skill_6h": 0.1638,
+        "interval_coverage": 0.5942583333333334,
+        "nodes_quarantined": 11.0,
+        "suppressed": 19067.0,
+        "transfer_mae_after": 6.2572
+      },
+      "20261010": {
+        "attribution_abstained": 0.6673,
+        "attribution_accuracy": 0.6029,
+        "attribution_accuracy_above_060": 0.9482,
+        "calibration_mae_after": 4.22295,
+        "calibration_mae_before": 9.466558333333333,
+        "calibration_r2_after": 0.43664166666666676,
+        "dispatches": 2153.0,
+        "forecast_skill_1h": 0.0399,
+        "forecast_skill_3h": 0.0701,
+        "forecast_skill_6h": 0.153,
+        "interval_coverage": 0.5883916666666665,
+        "nodes_quarantined": 3.0,
+        "suppressed": 19111.0,
+        "transfer_mae_after": 4.2783
+      }
+    }
+  },
+  "untuned": {
+    "label_shares_mean": {
+      "construction": 0.0104,
+      "open_burning": 0.0151,
+      "road_dust": 0.6442,
+      "secondary": 0.3181,
+      "traffic_combustion": 0.0122
+    },
+    "label_shares_per_seed": {
+      "7": {
+        "construction": 0.0134,
+        "open_burning": 0.0184,
+        "road_dust": 0.6499,
+        "secondary": 0.3059,
+        "traffic_combustion": 0.0125
+      },
+      "19": {
+        "construction": 0.0076,
+        "open_burning": 0.0117,
+        "road_dust": 0.6784,
+        "secondary": 0.2919,
+        "traffic_combustion": 0.0104
+      },
+      "42": {
+        "construction": 0.0075,
+        "open_burning": 0.0224,
+        "road_dust": 0.7398,
+        "secondary": 0.2229,
+        "traffic_combustion": 0.0074
+      },
+      "99": {
+        "construction": 0.0035,
+        "open_burning": 0.0253,
+        "road_dust": 0.6983,
+        "secondary": 0.2647,
+        "traffic_combustion": 0.0082
+      },
+      "101": {
+        "construction": 0.0089,
+        "open_burning": 0.0,
+        "road_dust": 0.7571,
+        "secondary": 0.2258,
+        "traffic_combustion": 0.0083
+      },
+      "256": {
+        "construction": 0.0194,
+        "open_burning": 0.0232,
+        "road_dust": 0.7269,
+        "secondary": 0.2227,
+        "traffic_combustion": 0.0078
+      },
+      "512": {
+        "construction": 0.0055,
+        "open_burning": 0.0,
+        "road_dust": 0.5311,
+        "secondary": 0.4431,
+        "traffic_combustion": 0.0203
+      },
+      "1024": {
+        "construction": 0.0075,
+        "open_burning": 0.0119,
+        "road_dust": 0.6646,
+        "secondary": 0.3046,
+        "traffic_combustion": 0.0114
+      },
+      "2027": {
+        "construction": 0.0174,
+        "open_burning": 0.0304,
+        "road_dust": 0.5159,
+        "secondary": 0.4196,
+        "traffic_combustion": 0.0168
+      },
+      "20261010": {
+        "construction": 0.0134,
+        "open_burning": 0.0076,
+        "road_dust": 0.4801,
+        "secondary": 0.4797,
+        "traffic_combustion": 0.0192
+      }
+    },
+    "label_shares_vs_bands": {
+      "any_outside": true,
+      "by_source": {
+        "construction": {
+          "published_high": 0.2,
+          "published_low": 0.0,
+          "share": 0.0104,
+          "within": true
+        },
+        "open_burning": {
+          "published_high": 0.3,
+          "published_low": 0.0,
+          "share": 0.0151,
+          "within": true
+        },
+        "road_dust": {
+          "published_high": 0.45,
+          "published_low": 0.02,
+          "share": 0.6442,
+          "within": false
+        },
+        "secondary": {
+          "published_high": 0.4,
+          "published_low": 0.1,
+          "share": 0.3181,
+          "within": true
+        },
+        "traffic_combustion": {
+          "published_high": 0.25,
+          "published_low": 0.05,
+          "share": 0.0122,
+          "within": false
+        }
+      },
+      "outside": [
+        "road_dust",
+        "traffic_combustion"
+      ]
+    },
+    "metrics": {
+      "attribution_abstained": {
+        "ci_high": 0.525,
+        "ci_low": 0.494,
+        "max": 0.544,
+        "mean": 0.51,
+        "min": 0.464,
+        "n": 10,
+        "sd": 0.026
+      },
+      "attribution_accuracy": {
+        "ci_high": 0.56,
+        "ci_low": 0.464,
+        "max": 0.647,
+        "mean": 0.509,
+        "min": 0.413,
+        "n": 10,
+        "sd": 0.082
+      },
+      "attribution_accuracy_above_060": {
+        "ci_high": 0.828,
+        "ci_low": 0.741,
+        "max": 0.903,
+        "mean": 0.784,
+        "min": 0.65,
+        "n": 10,
+        "sd": 0.075
+      },
+      "calibration_mae_after": {
+        "ci_high": 4.142,
+        "ci_low": 3.387,
+        "max": 4.83,
+        "mean": 3.749,
+        "min": 2.754,
+        "n": 10,
+        "sd": 0.648
+      },
+      "calibration_mae_before": {
+        "ci_high": 10.285,
+        "ci_low": 9.464,
+        "max": 11.07,
+        "mean": 9.874,
+        "min": 8.781,
+        "n": 10,
+        "sd": 0.694
+      },
+      "calibration_r2_after": {
+        "ci_high": 0.478,
+        "ci_low": 0.366,
+        "max": 0.552,
+        "mean": 0.425,
+        "min": 0.248,
+        "n": 10,
+        "sd": 0.096
+      },
+      "dispatches": {
+        "ci_high": 2529.712,
+        "ci_low": 2079.89,
+        "max": 2806.0,
+        "mean": 2308.9,
+        "min": 1571.0,
+        "n": 10,
+        "sd": 378.823
+      },
+      "forecast_skill_1h": {
+        "ci_high": 0.062,
+        "ci_low": 0.021,
+        "max": 0.114,
+        "mean": 0.039,
+        "min": -0.001,
+        "n": 10,
+        "sd": 0.035
+      },
+      "forecast_skill_3h": {
+        "ci_high": 0.076,
+        "ci_low": 0.029,
+        "max": 0.104,
+        "mean": 0.053,
+        "min": -0.004,
+        "n": 10,
+        "sd": 0.041
+      },
+      "forecast_skill_6h": {
+        "ci_high": 0.148,
+        "ci_low": 0.091,
+        "max": 0.184,
+        "mean": 0.119,
+        "min": 0.057,
+        "n": 10,
+        "sd": 0.048
+      },
+      "interval_coverage": {
+        "ci_high": 0.743,
+        "ci_low": 0.643,
+        "max": 0.858,
+        "mean": 0.692,
+        "min": 0.62,
+        "n": 10,
+        "sd": 0.087
+      },
+      "nodes_quarantined": {
+        "ci_high": 7.603,
+        "ci_low": 4.5,
+        "max": 10.0,
+        "mean": 6.0,
+        "min": 2.0,
+        "n": 10,
+        "sd": 2.667
+      },
+      "suppressed": {
+        "ci_high": 19184.11,
+        "ci_low": 18734.287,
+        "max": 19693.0,
+        "mean": 18955.1,
+        "min": 18458.0,
+        "n": 10,
+        "sd": 378.823
+      },
+      "transfer_mae_after": {
+        "ci_high": 4.426,
+        "ci_low": 3.692,
+        "max": 5.087,
+        "mean": 4.036,
+        "min": 3.246,
+        "n": 10,
+        "sd": 0.64
+      }
+    },
+    "per_seed": {
+      "7": {
+        "attribution_abstained": 0.5133,
+        "attribution_accuracy": 0.4812,
+        "attribution_accuracy_above_060": 0.7406,
+        "calibration_mae_after": 4.829683333333334,
+        "calibration_mae_before": 10.34745,
+        "calibration_r2_after": 0.24785,
+        "dispatches": 2111.0,
+        "forecast_skill_1h": 0.1136,
+        "forecast_skill_3h": 0.0964,
+        "forecast_skill_6h": 0.1762,
+        "interval_coverage": 0.6249333333333335,
+        "nodes_quarantined": 7.0,
+        "suppressed": 19153.0,
+        "transfer_mae_after": 5.0871
+      },
+      "19": {
+        "attribution_abstained": 0.4992,
+        "attribution_accuracy": 0.4871,
+        "attribution_accuracy_above_060": 0.7639,
+        "calibration_mae_after": 2.7538749999999994,
+        "calibration_mae_before": 9.048633333333333,
+        "calibration_r2_after": 0.5515916666666666,
+        "dispatches": 2485.0,
+        "forecast_skill_1h": 0.0072,
+        "forecast_skill_3h": -0.0014,
+        "forecast_skill_6h": 0.0588,
+        "interval_coverage": 0.7662083333333333,
+        "nodes_quarantined": 4.0,
+        "suppressed": 18779.0,
+        "transfer_mae_after": 3.2464
+      },
+      "42": {
+        "attribution_abstained": 0.5214,
+        "attribution_accuracy": 0.4317,
+        "attribution_accuracy_above_060": 0.7565,
+        "calibration_mae_after": 4.161341666666666,
+        "calibration_mae_before": 10.181675,
+        "calibration_r2_after": 0.4100916666666666,
+        "dispatches": 2656.0,
+        "forecast_skill_1h": 0.0373,
+        "forecast_skill_3h": 0.0385,
+        "forecast_skill_6h": 0.1072,
+        "interval_coverage": 0.6418833333333334,
+        "nodes_quarantined": 7.0,
+        "suppressed": 18608.0,
+        "transfer_mae_after": 4.1583
+      },
+      "99": {
+        "attribution_abstained": 0.4744,
+        "attribution_accuracy": 0.4998,
+        "attribution_accuracy_above_060": 0.7783,
+        "calibration_mae_after": 3.6943500000000005,
+        "calibration_mae_before": 10.140383333333334,
+        "calibration_r2_after": 0.3881333333333333,
+        "dispatches": 2806.0,
+        "forecast_skill_1h": -0.0008,
+        "forecast_skill_3h": 0.0044,
+        "forecast_skill_6h": 0.0589,
+        "interval_coverage": 0.7516416666666667,
+        "nodes_quarantined": 10.0,
+        "suppressed": 18458.0,
+        "transfer_mae_after": 4.3784
+      },
+      "101": {
+        "attribution_abstained": 0.4642,
+        "attribution_accuracy": 0.4131,
+        "attribution_accuracy_above_060": 0.6501,
+        "calibration_mae_after": 3.8614833333333327,
+        "calibration_mae_before": 9.659408333333333,
+        "calibration_r2_after": 0.3921333333333333,
+        "dispatches": 2224.0,
+        "forecast_skill_1h": 0.0518,
+        "forecast_skill_3h": 0.1039,
+        "forecast_skill_6h": 0.1845,
+        "interval_coverage": 0.6197583333333333,
+        "nodes_quarantined": 7.0,
+        "suppressed": 19040.0,
+        "transfer_mae_after": 3.9233
+      },
+      "256": {
+        "attribution_abstained": 0.5281,
+        "attribution_accuracy": 0.4391,
+        "attribution_accuracy_above_060": 0.7485,
+        "calibration_mae_after": 3.9967,
+        "calibration_mae_before": 11.069991666666667,
+        "calibration_r2_after": 0.48047500000000004,
+        "dispatches": 2699.0,
+        "forecast_skill_1h": 0.079,
+        "forecast_skill_3h": 0.0724,
+        "forecast_skill_6h": 0.1217,
+        "interval_coverage": 0.8584833333333334,
+        "nodes_quarantined": 2.0,
+        "suppressed": 18565.0,
+        "transfer_mae_after": 4.7282
+      },
+      "512": {
+        "attribution_abstained": 0.5401,
+        "attribution_accuracy": 0.5613,
+        "attribution_accuracy_above_060": 0.8133,
+        "calibration_mae_after": 3.4153916666666664,
+        "calibration_mae_before": 8.781275,
+        "calibration_r2_after": 0.47387500000000005,
+        "dispatches": 1571.0,
+        "forecast_skill_1h": 0.0326,
+        "forecast_skill_3h": 0.0669,
+        "forecast_skill_6h": 0.1403,
+        "interval_coverage": 0.62035,
+        "nodes_quarantined": 4.0,
+        "suppressed": 19693.0,
+        "transfer_mae_after": 3.3886
+      },
+      "1024": {
+        "attribution_abstained": 0.5187,
+        "attribution_accuracy": 0.4928,
+        "attribution_accuracy_above_060": 0.7805,
+        "calibration_mae_after": 2.808125,
+        "calibration_mae_before": 10.241658333333332,
+        "calibration_r2_after": 0.5434916666666667,
+        "dispatches": 2418.0,
+        "forecast_skill_1h": 0.0085,
+        "forecast_skill_3h": -0.0039,
+        "forecast_skill_6h": 0.0569,
+        "interval_coverage": 0.7710499999999999,
+        "nodes_quarantined": 4.0,
+        "suppressed": 18846.0,
+        "transfer_mae_after": 3.3123
+      },
+      "2027": {
+        "attribution_abstained": 0.4984,
+        "attribution_accuracy": 0.6407,
+        "attribution_accuracy_above_060": 0.9015,
+        "calibration_mae_after": 4.349975,
+        "calibration_mae_before": 10.043691666666668,
+        "calibration_r2_after": 0.3140416666666666,
+        "dispatches": 2142.0,
+        "forecast_skill_1h": 0.0343,
+        "forecast_skill_3h": 0.0766,
+        "forecast_skill_6h": 0.1495,
+        "interval_coverage": 0.6277833333333335,
+        "nodes_quarantined": 10.0,
+        "suppressed": 19122.0,
+        "transfer_mae_after": 4.5102
+      },
+      "20261010": {
+        "attribution_abstained": 0.5443,
+        "attribution_accuracy": 0.6466,
+        "attribution_accuracy_above_060": 0.9029,
+        "calibration_mae_after": 3.6162666666666667,
+        "calibration_mae_before": 9.221591666666667,
+        "calibration_r2_after": 0.44879166666666664,
+        "dispatches": 1977.0,
+        "forecast_skill_1h": 0.0309,
+        "forecast_skill_3h": 0.0735,
+        "forecast_skill_6h": 0.1409,
+        "interval_coverage": 0.6378583333333333,
+        "nodes_quarantined": 5.0,
+        "suppressed": 19287.0,
+        "transfer_mae_after": 3.6314
+      }
+    }
+  },
+  "untuned_overrides": {
+    "burning_night_probability": 0.18,
+    "burning_node_fraction": 0.2,
+    "construction_campaign_days": 12,
+    "construction_node_fraction": 0.25,
+    "road_factor_low": 0.85,
+    "road_factor_spread": 0.75,
+    "secondary_rh_slope": 0.12,
+    "traffic_fine_fraction": 0.1
+  }
+}
