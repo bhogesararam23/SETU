@@ -203,6 +203,18 @@ left for a reader to discover.
   a SIM that drops for a day and floods the batch endpoint on return, clock
   skew, a vane that sticks) are exactly what the first week of a pilot will
   teach, and the tests do not know them.
+- **Faults I injected are my encodings, and the cycle does not reconcile late
+  data (X015).** Against a clean run, a frozen vane, a reboot loop and duplicated,
+  reordered frames change no dispatch and lose no frame. Two things do matter. A
+  -8 minute clock skew moves a dispatch by an hour. And an outage followed by a
+  late burst leaves healthy nodes with a different dispatch set: a cycle run while
+  the faulty node's data were missing shifts peer harmonisation, issues a
+  dispatch, and the corrected one is never created after the data arrive, because
+  dispatches are append-only. Backfilled dispatches for events more than six hours
+  old carry no late marker. The fault detector was written beside the generator,
+  so naming its own faults is a regression guard, and it names duplicated,
+  reordered frames as clock skew. Counts are from one fleet of eight, one window
+  and three victim placements per fault.
 - **Provisional nodes are not calibrated nodes.** Until a co-located reference
   series exists for a node, it is humidity-corrected and harmonised to its peers
   with a ±25% interval. A fleet whose every node drifts the same way is
