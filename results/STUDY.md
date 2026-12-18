@@ -291,3 +291,23 @@ Registered as X013. Hour-of-day diurnal climatology; split conformal on the rece
 
 H1 skill vs persistence positive: False; H2 skill vs diurnal positive: True; H3 coverage in [0.75, 0.85]: False.
 
+## 14. Pooled co-location datasets
+
+Registered as X014. 11 units across 4 SHA-256-pinned Zenodo datasets; 9 report RH. Indian open co-location series found: False.
+
+| Unit | Family | Hours | MAE raw | MAE humidity | Helped |
+| --- | --- | --- | --- | --- | --- |
+| sps30-1727 | SPS30 | 1319 | 19.76 | 14.87 | True |
+| sps30-1952 | SPS30 | 780 | 10.21 | 7.98 | True |
+| sps30-1953 | SPS30 | 877 | 12.44 | 8.90 | True |
+| sps30-1885 | SPS30 | 1359 | 76.29 | 48.44 | True |
+| sps30-2049 | SPS30 | 1481 | 81.94 | 47.38 | True |
+| pms5003-calgary | PMS5003 | 3027 | 4.95 | 3.54 | True |
+| madrid-EscuelasAguirre | hyperlocal_iot | 1205 | 5.87 | 5.92 | False |
+| madrid-CuatroCaminos | hyperlocal_iot | 1190 | 5.28 | 5.37 | False |
+| madrid-MobileUnit | hyperlocal_iot | 1264 | 4.65 | 4.80 | False |
+| PMS5003-2018062702511 | PMS5003 | 6 | 40.94 | n/a | False |
+| SPS030-60767820-5 | SPS030 | 6 | 22.57 | n/a | False |
+
+H1 humidity helps majority: 6/9 (True); H2 SPS and PMS each helped: True; H3 mean humidity/raw 0.804 nearer Mie 0.59: True.
+
