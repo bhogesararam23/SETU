@@ -137,9 +137,9 @@ secondary falls outside its band, and the cause is read off the twin before the 
 
 | Horizon | n | Model RMSE | Persistence RMSE | Skill | R^2 | Bias | Band coverage | Band width |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1h | 46,960 | 2.09 | 2.03 | -0.028 | 0.891 | -0.236 | 0.729 | 4.08 |
-| 3h | 46,880 | 4.45 | 4.08 | -0.092 | 0.505 | -0.494 | 0.689 | 8.46 |
-| 6h | 46,760 | 6.38 | 6.28 | -0.016 | -0.016 | -1.223 | 0.658 | 11.89 |
+| 1h | 46,960 | 2.09 | 2.03 | -0.028 | 0.891 | -0.236 | 0.786 | 4.81 |
+| 3h | 46,880 | 4.45 | 4.08 | -0.092 | 0.505 | -0.494 | 0.742 | 9.83 |
+| 6h | 46,760 | 6.38 | 6.28 | -0.016 | -0.016 | -1.223 | 0.663 | 12.84 |
 
 Skill is scored walk-forward: every fold refits on everything before its score slice and calibrates its band on the slice just before that, so no scored hour was ever visible to the model. The table pools all folds; the decay curve below it is where the operational reading is.
 
@@ -147,19 +147,19 @@ Per fold, against how far the scored slice sits from the training data (fold 0 i
 
 | Horizon | Fold | n | Model RMSE | Persistence RMSE | Skill | Band coverage |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1h | 0 | 15,640 | 1.77 | 2.12 | 0.167 | 0.789 |
-| 1h | 1 | 15,640 | 2.08 | 1.88 | -0.110 | 0.629 |
-| 1h | 2 | 15,680 | 2.37 | 2.09 | -0.135 | 0.768 |
-| 3h | 0 | 15,640 | 3.05 | 4.24 | 0.282 | 0.762 |
-| 3h | 1 | 15,640 | 4.58 | 3.50 | -0.307 | 0.526 |
-| 3h | 2 | 15,600 | 5.41 | 4.43 | -0.222 | 0.780 |
-| 6h | 0 | 15,640 | 4.93 | 7.05 | 0.300 | 0.687 |
-| 6h | 1 | 15,640 | 6.40 | 5.15 | -0.244 | 0.519 |
-| 6h | 2 | 15,480 | 7.55 | 6.50 | -0.163 | 0.769 |
+| 1h | 0 | 15,640 | 1.77 | 2.12 | 0.167 | 0.836 |
+| 1h | 1 | 15,640 | 2.08 | 1.88 | -0.110 | 0.691 |
+| 1h | 2 | 15,680 | 2.37 | 2.09 | -0.135 | 0.832 |
+| 3h | 0 | 15,640 | 3.05 | 4.24 | 0.282 | 0.805 |
+| 3h | 1 | 15,640 | 4.58 | 3.50 | -0.307 | 0.566 |
+| 3h | 2 | 15,600 | 5.41 | 4.43 | -0.222 | 0.854 |
+| 6h | 0 | 15,640 | 4.93 | 7.05 | 0.300 | 0.643 |
+| 6h | 1 | 15,640 | 6.40 | 5.15 | -0.244 | 0.500 |
+| 6h | 2 | 15,480 | 7.55 | 6.50 | -0.163 | 0.849 |
 
 Skill falls as the score slice moves away from the training data, which is the finding: the forecast is only as good as the freshness of its fit. A model fitted once at the start of the window and never refitted loses to persistence outright on this data at every horizon - the run-wide negative-skill result that made walk-forward necessary. Operationally that is the same fact the drift monitor reports about calibration: both decay with the season, and both are refreshed by the same periodic refit.
 
-The band is split conformal at nominal 80% coverage: the point prediction plus or minus the held-out quantile of absolute residuals. Measured coverage runs 0.658 to 0.729 across horizons, and falls short of it at every horizon. Coverage is marginal over the calibration slice, not conditional on any single hour, and the width column is what that coverage costs in decisiveness - a band wide enough to straddle the action threshold at all times is honest and useless, and the response engine's uncertainty gate is what refuses to act on it.
+The band is split conformal at nominal 80% coverage, using the recent half of each fold's calibration residuals: the point prediction plus or minus the held-out quantile of absolute residuals. Measured coverage runs 0.663 to 0.786 across horizons, and falls short of it at every horizon. Coverage is marginal over the calibration slice, not conditional on any single hour, and the width column is what that coverage costs in decisiveness - a band wide enough to straddle the action threshold at all times is honest and useless, and the response engine's uncertainty gate is what refuses to act on it.
 
 Short coverage is the consequence of scoring out of sample, not a broken band. Each fold's band is calibrated on the slice before its score slice, so a regime shift absorbed by the calibration slice widens the band but a shift after it does not; the residual distribution moves and coverage drops with it. A band that quotes nominal coverage here would be the in-sample figure, which is exactly the number this section stopped trusting.
 

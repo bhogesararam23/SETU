@@ -116,10 +116,51 @@ def test_evaluate_forecast_rejects_an_incomplete_frame():
                        index=idx)
     with pytest.raises(CalibrationError, match="missing columns"):
         evaluate_forecast({1: bad})
+    almost = pd.DataFrame({
+        "actual": np.arange(60.0), "predicted": np.arange(60.0),
+        "persistence": np.arange(60.0),
+    }, index=idx)
+    with pytest.raises(CalibrationError, match="diurnal or seasonal"):
+        evaluate_forecast({1: almost})
+
+
+def test_diurnal_baseline_is_hour_of_day_only(node_series):
+    _, _, series = node_series
+    one = next(iter(series.values()))
+    model = GraphForecaster(horizons=(1,))
+    model.fit_diurnal_baseline(one["pm25"].iloc[:800])
+    pred = model.diurnal_predict(one.index[:48])
+    # Same hour on consecutive days shares one climatology cell.
+    assert pred.iloc[0] == pytest.approx(pred.iloc[24])
+    assert pred.notna().all()
+
+
+def test_recent_half_conformal_uses_fewer_residuals_than_full_slice(node_series):
+    """Recalibrated band is not identical to the full-slice band."""
+    _, _, series = node_series
+    one = next(iter(series.values()))
+    X = design_matrix(one, "pm25")
+    targets = {h: one["pm25"].shift(-h) for h in HORIZONS}
+    train, calib, _ = walk_forward_slices(len(X), folds=3)[-1]
+    model_full = GraphForecaster(horizons=HORIZONS)
+    model_full.fit(X.iloc[train], {h: s.iloc[train] for h, s in targets.items()})
+    model_full.calibrate_intervals(
+        X.iloc[calib], {h: s.iloc[calib] for h, s in targets.items()},
+        recent_fraction=1.0)
+    model_half = GraphForecaster(horizons=HORIZONS)
+    model_half.fit(X.iloc[train], {h: s.iloc[train] for h, s in targets.items()})
+    model_half.calibrate_intervals(
+        X.iloc[calib], {h: s.iloc[calib] for h, s in targets.items()},
+        recent_fraction=0.5)
+    # At least one horizon's quantile must move; if none do, the recalibration
+    # is a no-op and the honesty claim is empty.
+    moved = any(abs(model_full._quantiles[h] - model_half._quantiles[h]) > 1e-6
+                for h in HORIZONS)
+    assert moved
 
 
 def test_the_baseline_the_model_actually_beats_is_the_climatology(node_series):
-    """Scored out of sample, the win is against the hour-of-week mean.
+    """Scored out of sample, the win is against the hour-of-day mean.
 
     The earlier version of this test fitted and scored on the same rows and
     asserted skill > 0.20 against persistence. It passed and it was measuring
@@ -130,7 +171,7 @@ def test_the_baseline_the_model_actually_beats_is_the_climatology(node_series):
     regime rewards.
 
     What survives out of sample is the diurnal climatology: a forecast that
-    cannot beat "this hour last week" is a table, not a forecast. That is the
+    cannot beat "this hour of day" is a table, not a forecast. That is the
     comparison asserted here, and the pooled persistence number is asserted to
     be present rather than assumed positive.
     """
@@ -144,7 +185,7 @@ def test_the_baseline_the_model_actually_beats_is_the_climatology(node_series):
                 X.iloc[train], {h: s.iloc[train] for h, s in targets.items()})
             model.calibrate_intervals(
                 X.iloc[calib], {h: s.iloc[calib] for h, s in targets.items()})
-            model.fit_seasonal_baseline(one["pm25"].iloc[train])
+            model.fit_diurnal_baseline(one["pm25"].iloc[train])
             window = X.iloc[score]
             for h in HORIZONS:
                 lo, hi = model.predict_interval(window, h)
@@ -152,7 +193,7 @@ def test_the_baseline_the_model_actually_beats_is_the_climatology(node_series):
                     "actual": targets[h].reindex(window.index),
                     "predicted": model.predict(window, h),
                     "persistence": one["pm25"].reindex(window.index),
-                    "seasonal": model.seasonal_predict(window.index),
+                    "diurnal": model.diurnal_predict(window.index),
                     "interval_lo": lo,
                     "interval_hi": hi,
                 })
@@ -308,8 +349,11 @@ def test_intervals_cover_at_the_nominal_rate(node_series):
     train, calib, score = walk_forward_slices(len(X), folds=3)[-1]
     model = GraphForecaster(horizons=HORIZONS)
     model.fit(X.iloc[train], {h: s.iloc[train] for h, s in targets.items()})
+    # Full-slice band: this test asserts the conformal math itself, not the
+    # recent-half recalibration (measured under X013 on the pooled walk-forward).
     model.calibrate_intervals(X.iloc[calib],
-                              {h: s.iloc[calib] for h, s in targets.items()})
+                              {h: s.iloc[calib] for h, s in targets.items()},
+                              recent_fraction=1.0)
     window = X.iloc[score]
     for h in HORIZONS:
         lo, hi = model.predict_interval(window, h)
@@ -353,7 +397,7 @@ def test_evaluating_without_intervals_still_scores(node_series):
     idx = pd.date_range("2026-09-01", periods=80, freq="h")
     base = np.arange(80.0)
     frame = pd.DataFrame({"actual": base, "predicted": base + 0.5,
-                          "persistence": base, "seasonal": base + 1.0}, index=idx)
+                          "persistence": base, "diurnal": base + 1.0}, index=idx)
     rows = evaluate_forecast({1: frame})
     assert len(rows) == 1
     assert rows[0].interval_coverage is None

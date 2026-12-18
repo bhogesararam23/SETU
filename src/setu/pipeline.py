@@ -396,7 +396,7 @@ def forecast_all(products: Mapping[str, NodeProduct],
                 model.calibrate_intervals(X.iloc[calib],
                                           {h: s.iloc[calib]
                                            for h, s in targets.items()})
-                model.fit_seasonal_baseline(base["pm25"].iloc[train])
+                model.fit_diurnal_baseline(base["pm25"].iloc[train])
             except Exception:  # noqa: BLE001 - a bad fold is a counted fold
                 diagnostics["folds_skipped"] += 1
                 continue
@@ -409,7 +409,7 @@ def forecast_all(products: Mapping[str, NodeProduct],
                     "actual": targets[h].reindex(window.index),
                     "predicted": model.predict(window, h),
                     "persistence": base["pm25"].reindex(window.index),
-                    "seasonal": model.seasonal_predict(window.index),
+                    "diurnal": model.diurnal_predict(window.index),
                     "interval_lo": lo,
                     "interval_hi": hi,
                     "fold": fi,

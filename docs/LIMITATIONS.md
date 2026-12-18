@@ -139,7 +139,10 @@ The calibration 10th–90th quantile band covers 0.794 of held-out observations
 against a 0.80 nominal in this synthetic evaluation. That is near nominal, but
 it does not establish real-world sensor coverage: the reference is CAMS and the
 labels come from the digital twin. Separately, forecast conformal bands remain
-under-nominal at 0.658–0.729; see the forecast section of `results/VALIDATION.md`.
+under-nominal after the X013 recent-half recalibration (full-run coverages
+0.786 / 0.742 / 0.663 at 1/3/6 h against a 0.80 nominal; 16-node study
+0.774 / 0.741 / 0.669); see `results/study/forecast_honesty.json` and the
+forecast section of `results/VALIDATION.md`.
 
 ## 7. Attribution is evaluated against the generator that made it
 
@@ -248,18 +251,22 @@ and wind, and the twin's coarse mode is a log-normal chosen for its mass below
   literature results quoted in the write-up come from dense reference networks and
   are not comparable to the skill figures here.
 - **The forecast does not beat persistence across the window.** Scored
-  walk-forward, pooled skill is -0.028 / -0.092 / -0.016 at 1/3/6 h, and only 3 of
-  40 nodes win outright at one hour. Only the fold nearest its own training data
-  is positive (+0.167 / +0.282 / +0.300). Read per fold that says the model is
-  worth using exactly as long as it is refitted on current data, which is what the
-  deployment does; read pooled it says this is not yet a forecast to dispatch on
+  walk-forward on the full 40-node run, pooled skill is -0.028 / -0.092 / -0.016
+  at 1/3/6 h, and only 3 of 40 nodes win outright at one hour. Only the fold
+  nearest its own training data is positive (+0.167 / +0.282 / +0.300). X013
+  (16-node study, same model, hour-of-day diurnal baseline, recent-half
+  conformal) measured -0.009 / -0.041 / +0.026 and falsified the claim that
+  skill is positive at every horizon — skill was not tuned to pass. Read per
+  fold that says the model is worth using exactly as long as it is refitted on
+  current data; read pooled it says this is not yet a forecast to dispatch on
   without persistence alongside it. An earlier version of this project quoted
   +0.33/+0.57/+0.68, which was in-sample.
-- **The forecast band under-covers out of sample.** Split conformal at a nominal
-  0.80 measures 0.658-0.729, because the band is calibrated on the slice before a
-  regime shift that the calibration slice does not see. The response engine's
-  uncertainty gate is tuned to that band, so it is stricter in practice than its
-  nominal level suggests.
+- **The forecast band under-covers out of sample.** Recent-half split conformal
+  at a nominal 0.80 (X013) measures 0.786 / 0.742 / 0.663 at 1/3/6 h on the
+  full 40-node run (study pool 0.774 / 0.741 / 0.669) — 1 h lands in
+  [0.75, 0.85], longer horizons do not. Recalibrated bands also moved the
+  response uncertainty gate (dispatches 8060 vs the prior full-slice count).
+  Skill against hour-of-day diurnal remains positive (X013 H2).
 - **Intervention effects have not been measured on anything.** The framework is
   built - before/after against an untreated-node control, and it refuses a window
   shorter than its reporting cadence - but every sample returns

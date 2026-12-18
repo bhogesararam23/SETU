@@ -462,7 +462,8 @@ def to_markdown(result, directory: Path = RESULTS_DIR) -> Path:
         covs = [r["interval_coverage"] for r in band_rows]
         short = (f", and falls short of it at every horizon"
                  if max(covs) < nominal else "")
-        add(f"The band is split conformal at nominal {nominal:.0%} coverage: the "
+        add(f"The band is split conformal at nominal {nominal:.0%} coverage, "
+            "using the recent half of each fold's calibration residuals: the "
             "point prediction plus or minus the held-out quantile of absolute "
             f"residuals. Measured coverage runs {min(covs):.3f} to {max(covs):.3f} "
             f"across horizons{short}. Coverage is marginal over the calibration "

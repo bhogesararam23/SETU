@@ -1,0 +1,58 @@
+id: X013
+title: Does a diurnal baseline and recalibrated conformal make the forecast honest?
+status: measured
+registration: prospective
+question: >-
+  Pooled walk-forward skill against persistence is negative, and split conformal
+  bands under-cover (about 0.66–0.73 against a 0.80 nominal). With an explicit
+  hour-of-day diurnal climatology baseline and a recent-window recalibrated
+  conformal band (quantile of absolute residuals on the most recent half of the
+  calibration slice, finite-sample level), is pooled skill against persistence
+  positive at 1, 3 and 6 h, and does conformal coverage land within 0.05 of the
+  nominal 0.80? Skill is not tuned: a negative pooled result is reported as such.
+hypotheses:
+  - id: H1
+    statement: >-
+      After the registered changes, pooled skill against persistence is positive
+      at every registered horizon (1, 3 and 6 h).
+    falsified_if: Skill vs persistence is ≤ 0 at any of 1, 3 or 6 h on the pooled walk-forward score.
+  - id: H2
+    statement: >-
+      Pooled skill against the hour-of-day diurnal climatology remains positive
+      at every registered horizon.
+    falsified_if: Skill vs diurnal is ≤ 0 at any of 1, 3 or 6 h.
+  - id: H3
+    statement: >-
+      Recalibrated conformal coverage at each horizon is within 0.05 of the
+      nominal 0.80 (i.e. in [0.75, 0.85]).
+    falsified_if: Any horizon's pooled interval_coverage falls outside [0.75, 0.85].
+unit_of_inference: forecast fold (pooled over nodes; horizons reported separately)
+analysis:
+  design: >-
+    Same walk-forward folds as the pipeline (3 folds). Diurnal baseline = mean
+    PM2.5 by hour-of-day fitted on each fold's training slice. Conformal band =
+    point prediction ± the finite-sample (1-α) quantile of absolute residuals on
+    the most recent half of the calibration slice (α = 0.20). No change to the
+    gradient-boosted increment model aimed at buying skill against persistence.
+  test: bounds on pooled point estimates per horizon; no multiplicity family
+  family: none
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only forecast_honesty
+boundaries:
+  - A negative pooled skill is a statement about this twin window and walk-forward protocol, not a claim that short-horizon forecasting is impossible.
+  - Recalibrated conformal is still split conformal on a recent slice; it does not give conditional coverage per hour.
+  - Does not estimate skill on real node telemetry.
+results: [results/study/forecast_honesty.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: falsified
+    evidence: "results/study/forecast_honesty.json H1_skill_vs_persistence_positive; skills -0.009 / -0.041 / +0.026 at 1/3/6 h — not positive at every horizon"
+  H2:
+    result: supported
+    evidence: "results/study/forecast_honesty.json H2_skill_vs_diurnal_positive; skills 0.688 / 0.347 / 0.161 at 1/3/6 h"
+  H3:
+    result: falsified
+    evidence: "results/study/forecast_honesty.json H3_coverage_near_nominal; coverages 0.774 / 0.741 / 0.669 — 3 h and 6 h fall below 0.75"
