@@ -1,0 +1,54 @@
+id: X014
+title: Do humidity corrections hold across more real co-location datasets?
+status: preregistered
+registration: prospective
+question: >-
+  X008 used one SPS30 dataset (Turin). With SHA-256-pinned co-location
+  datasets that add Plantower PMS5003 and further sites (Madrid hyperlocal IoT;
+  Southampton SPS030+PMS5003 vs FIDAS; Calgary PMS5003), does the humidity-only
+  correction still lower MAE versus raw on a majority of pooled units that
+  report RH, and does at least one SPS-family and one PMS5003 unit each show
+  that reduction? No Indian / South Asian co-location record with a usable
+  open reference series was found in the registered Zenodo search; that gap is
+  a boundary, not a hypothesis.
+hypotheses:
+  - id: H1
+    statement: >-
+      Among pooled co-location units that expose RH, the humidity-only
+      correction (b = 0.20) lowers MAE versus raw for a majority (≥ 50%) of
+      units.
+    falsified_if: Humidity lowers MAE on fewer than half of RH-reporting units.
+  - id: H2
+    statement: >-
+      At least one SPS-family unit (SPS30 or SPS030) and at least one PMS5003
+      unit each show humidity MAE strictly below raw MAE.
+    falsified_if: Either sensor family has zero units with humidity MAE < raw MAE.
+  - id: H3
+    statement: >-
+      The pooled mean ratio of humidity MAE to raw MAE across RH-reporting
+      units is closer to the Mie twin ratio (0.59) than to the base twin ratio
+      (0.36).
+    falsified_if: The pooled mean ratio is nearer 0.36 than 0.59.
+unit_of_inference: co-location unit (sensor or site within a registered dataset)
+analysis:
+  design: >-
+    Each registered dataset is loaded via setu.io.zenodo with pinned SHA-256.
+    Units with PM2.5 + reference (+ RH when present) are scored on the full
+    overlapping window (forward folds where ≥200 hours exist; otherwise the
+    whole overlap). Humidity correction uses growth_factor(rh, b=0.20).
+  test: counts and a mean ratio against stated bounds; no multiplicity family
+  family: none
+inputs:
+  datasets:
+    - "Casari and Po (2023), doi:10.5281/zenodo.10037781 (SPS30, Turin)"
+    - "Si (2019), doi:10.5281/zenodo.3473833 (PMS5003, Calgary)"
+    - "Illueca et al. (2023), doi:10.5281/zenodo.8296866 (Madrid hyperlocal IoT)"
+    - "Bulot et al. (2020), doi:10.5281/zenodo.3691933 (SPS030+PMS5003 vs FIDAS, Southampton fire event)"
+command: python -m setu study --only pooled_colocation
+boundaries:
+  - No Indian / South Asian open co-location series with a documented reference was located among the Zenodo records searched for this registration; results do not speak to that climate.
+  - Datasets differ in duration, concentration range and whether co-location is stated; pooled counts mix those regimes.
+  - The Madrid device is a dryer-equipped hyperlocal IoT node, not an SPS30 or PMS5003; it contributes to H1/H3 only.
+  - The Southampton fire event spans a few hours; it can support H2 sensor-family presence but not long-window EPA targets.
+results: []
+provenance: results/study/provenance.json
