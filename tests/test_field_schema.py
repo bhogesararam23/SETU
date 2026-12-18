@@ -1,10 +1,10 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from setu.field.schema import FrameRejected, parse_frame
 
-NOW = datetime(2026, 10, 10, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 10, 10, 12, 0, tzinfo=UTC)
 
 
 def frame(**over):

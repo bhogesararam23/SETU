@@ -72,8 +72,8 @@ def test_mass_fractions_partition_the_distribution(counter):
 
 @pytest.fixture(scope="module")
 def pair():
-    import os
     from pathlib import Path
+
     from setu import grid, twin
     from setu.config import load_site
     from setu.hardware.mie_twin import MieTwin

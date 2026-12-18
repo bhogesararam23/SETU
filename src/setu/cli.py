@@ -16,8 +16,8 @@ from pathlib import Path
 from .config import load_action_table, load_signatures, load_site
 from .errors import SetuError
 from .grid import build_lattice, holdout, instrumented
-from .io.cache import DEFAULT_CACHE_DIR, HttpCache
 from .io import cpcb as cpcb_mod
+from .io.cache import HttpCache
 from .pipeline import run as run_pipeline
 from .report import RESULTS_DIR, evidence_pack, to_json, to_markdown
 
@@ -314,8 +314,7 @@ def _cmd_seed(args: argparse.Namespace) -> int:
 
 
 def _cmd_study(args: argparse.Namespace) -> int:
-    from .study.runner import (DEFAULT_SEEDS, STUDIES, load, render, run_all,
-                               write, write_manifest)
+    from .study.runner import DEFAULT_SEEDS, STUDIES, load, render, run_all, write, write_manifest
 
     if args.render_only:
         # Re-render the report from the JSON already on disk, without rerunning
@@ -501,8 +500,8 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     the answer did not move, which is the property a reader of `results/` is
     relying on.
     """
-    from .reproduce import compare, format_value, load_committed, summarise
     from .report import payload
+    from .reproduce import compare, format_value, load_committed, summarise
 
     path = Path(args.against)
     if not path.exists():

@@ -1,6 +1,5 @@
 """Geometry and transport graph. The physics here is the novelty claim."""
 
-import math
 
 import pytest
 

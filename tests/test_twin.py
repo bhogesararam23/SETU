@@ -131,7 +131,7 @@ def test_dust_hours_are_coarse_heavy_and_burning_hours_are_fine_heavy(twins):
     coarse_heavy, fine_heavy = [], []
     for node in nodes:
         truth = t.truth(node)
-        ratio = truth["coarse"] / truth["pm10"].clip(lower=1e-9)
+        truth["coarse"] / truth["pm10"].clip(lower=1e-9)
         dust = truth[truth["dominant_source"] == "road_dust"]
         burn = truth[truth["dominant_source"] == "open_burning"]
         if len(dust) > 20 and len(burn) > 20:

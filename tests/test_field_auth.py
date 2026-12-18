@@ -3,8 +3,7 @@ import stat
 
 import pytest
 
-from setu.field.auth import (AuthError, DeviceAuth, OperatorAuth, Principal,
-                             bearer)
+from setu.field.auth import AuthError, DeviceAuth, OperatorAuth, Principal, bearer
 
 SECRET = "x" * 32
 

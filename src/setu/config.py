@@ -7,10 +7,11 @@ a monitoring system ends up reporting an all-clear it never measured.
 
 from __future__ import annotations
 
-import os
 import dataclasses
+import os
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Literal, Mapping
+from typing import Any, Literal
 
 import yaml
 

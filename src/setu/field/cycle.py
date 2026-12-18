@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import dataclasses
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -163,7 +163,7 @@ class FieldRunner:
     # ------------------------------------------------------------- one cycle
     def run_cycle(self, now: datetime | None = None) -> dict[str, Any]:
         t0 = time.monotonic()
-        now = now or datetime.now(timezone.utc)
+        now = now or datetime.now(UTC)
         cfg, site = self.cfg, self.site
         summary: dict[str, Any] = {"started": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                    "threshold_ugm3": cfg.threshold,

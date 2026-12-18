@@ -65,7 +65,7 @@ def _aq(times, n=None):
 
 def _met(times, n=None, lead_null=0):
     n = len(times)
-    vals = [float(v) for v in range(n)]
+    [float(v) for v in range(n)]
     def col(base, spread):
         series = [base + (i % 10) * spread for i in range(n)]
         return [None] * lead_null + series[lead_null:]

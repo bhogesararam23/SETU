@@ -29,7 +29,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -225,7 +225,7 @@ class SourceClassifier:
         self._ood_reject: tuple[str, ...] = ()
 
     # -- fit ---------------------------------------------------------------
-    def fit(self, features: pd.DataFrame, labels: pd.Series) -> "SourceClassifier":
+    def fit(self, features: pd.DataFrame, labels: pd.Series) -> SourceClassifier:
         X, y = self._align(features, labels)
         if len(y) < 500:
             raise ConfigError(f"only {len(y)} labelled hours; refusing to fit")

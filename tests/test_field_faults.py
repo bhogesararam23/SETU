@@ -5,7 +5,7 @@ appear on the wire, puts the frames through the unchanged ingest path, and
 checks that `setu doctor` and the field API name the fault from stored data.
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -151,7 +151,7 @@ def test_doctor_warns_about_faults_in_the_fleet(background, tmp_path):
 def test_the_field_api_shows_faults_per_node(tmp_path):
     TestClient = pytest.importorskip("fastapi.testclient").TestClient
     from setu.field.store import Store
-    now = datetime.now(timezone.utc).replace(microsecond=0)
+    now = datetime.now(UTC).replace(microsecond=0)
     store = Store(tmp_path / "setu.db")
     for node, direction in (("stuck", 250.0), ("clean", None)):
         for i in range(96):                      # 8 h at 5-minute cadence

@@ -116,7 +116,6 @@ def test_queue_head_is_the_top_of_the_ranking_and_counts_everything():
 def test_committed_sample_spans_the_grid():
     """Data check: the payload the console renders, not just the helper."""
     import json
-    from pathlib import Path
 
     from setu.report import RESULTS_DIR
 

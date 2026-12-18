@@ -31,10 +31,10 @@ from __future__ import annotations
 import dataclasses
 import functools
 import math
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
-import numpy as np
 import miepython
+import numpy as np
 
 #: Cumulative count thresholds, um, as the PMS5003 reports them.
 CUTS_UM = (0.3, 0.5, 1.0, 2.5, 5.0, 10.0)

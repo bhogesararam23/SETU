@@ -1,11 +1,11 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from setu.field.schema import parse_frame
 from setu.field.store import IllegalTransition, Store, UnknownDispatch
 
-NOW = datetime(2026, 10, 10, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 10, 10, 12, 0, tzinfo=UTC)
 
 
 def frame(seq, minutes_ago=2, node="rajkot-07", **over):

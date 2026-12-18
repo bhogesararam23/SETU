@@ -1,4 +1,3 @@
-import dataclasses
 from pathlib import Path
 
 import pytest
@@ -31,8 +30,7 @@ def test_the_shipped_values_are_on_every_axis():
 
 @pytest.fixture(scope="module")
 def study():
-    import os
-    from setu import pipeline, grid, twin
+    from setu import grid, pipeline, twin
     from setu.config import load_site
     from setu.io import openmeteo as om
     from setu.io.cache import HttpCache

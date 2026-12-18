@@ -7,7 +7,6 @@ dashboard. If `setu run` writes a field the console reads, these tests notice.
 
 import json
 import re
-from pathlib import Path
 
 import pytest
 

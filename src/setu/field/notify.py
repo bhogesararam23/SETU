@@ -12,8 +12,8 @@ import hashlib
 import hmac
 import ipaddress
 import logging
-from datetime import datetime, timedelta, timezone
-from typing import Callable
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
 from urllib.parse import urlparse
 
 from ..errors import ConfigError
@@ -66,7 +66,7 @@ def deliver_due(store: Store, url: str, secret: str, *,
     if post is None:
         import requests
         post = requests.post
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     sent = failed = 0
     for row in store.due_outbox(now):
         body = row["body"]
@@ -77,7 +77,7 @@ def deliver_due(store: Store, url: str, secret: str, *,
                                  "X-Setu-Delivery": str(row["id"])})
             ok = 200 <= resp.status_code < 300
             err = f"http {resp.status_code}"
-        except Exception as exc:  # noqa: BLE001 - network failures are the norm
+        except (OSError, TimeoutError, ConnectionError, ValueError) as exc:
             ok, err = False, f"{type(exc).__name__}: {exc}"
         if ok:
             store.mark_delivered(row["id"])

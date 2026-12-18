@@ -15,9 +15,7 @@ seeds and, with a handful of seeds, coarse.
 
 from __future__ import annotations
 
-from typing import Mapping, Sequence
-
-import numpy as np
+from collections.abc import Mapping, Sequence
 
 from .. import grid, pipeline, twin
 from ..config import load_action_table

@@ -11,8 +11,8 @@ from __future__ import annotations
 import hashlib
 import os
 import urllib.request
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Mapping
 
 from ..errors import SetuError
 
@@ -127,8 +127,10 @@ def ensure_dataset(name: str, *, directory: Path | None = None,
 
 def catalog() -> list[dict[str, object]]:
     """Machine-readable list of pinned datasets (no local paths)."""
-    out = []
+    out: list[dict[str, object]] = []
     for name, meta in sorted(DATASETS.items()):
+        files = meta["files"]
+        assert isinstance(files, dict)
         out.append({
             "name": name,
             "record": meta["record"],
@@ -136,6 +138,6 @@ def catalog() -> list[dict[str, object]]:
             "license": meta["license"],
             "title": meta["title"],
             "sensor_family": meta["sensor_family"],
-            "files": sorted(meta["files"]),  # type: ignore[arg-type]
+            "files": sorted(files),
         })
     return out

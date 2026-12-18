@@ -22,11 +22,13 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import datetime, timezone
+from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable, Literal
+from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException, Path as PathParam, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Path as PathParam
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -152,7 +154,7 @@ def _age_hours(path: Path) -> float | None:
         stamp = path.stat().st_mtime
     except FileNotFoundError:
         return None
-    return round((datetime.now(timezone.utc).timestamp() - stamp) / 3600.0, 3)
+    return round((datetime.now(UTC).timestamp() - stamp) / 3600.0, 3)
 
 
 def _iso_from_mtime(path: Path) -> str | None:
@@ -160,7 +162,7 @@ def _iso_from_mtime(path: Path) -> str | None:
         stamp = path.stat().st_mtime
     except FileNotFoundError:
         return None
-    return datetime.fromtimestamp(stamp, timezone.utc).isoformat(timespec="seconds")
+    return datetime.fromtimestamp(stamp, UTC).isoformat(timespec="seconds")
 
 
 def _offline() -> bool:

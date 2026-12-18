@@ -34,8 +34,8 @@ Size-mode assumptions, which are the physically load-bearing part:
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence
 
 import numpy as np
 import pandas as pd
@@ -118,6 +118,12 @@ def growth_factor(rh_percent: pd.Series | float, b: float) -> pd.Series | float:
     """Hygroscopic over-read multiplier as a function of relative humidity."""
     rh = np.clip(np.asarray(rh_percent, dtype=float), 0.0, 99.5)
     return (1.0 - rh / 100.0) ** (-b)
+
+
+def humidity_corrected(pm25, rh_percent, b: float = 0.20) -> np.ndarray:
+    """Divide PM2.5 by the hygroscopic growth factor (shared by real-data studies)."""
+    raw = np.asarray(pm25, dtype=float)
+    return raw / np.asarray(growth_factor(rh_percent, b), dtype=float)
 
 
 def _lognormal_mass_fraction_above(diameter_um: float, cmd: float,

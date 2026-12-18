@@ -6,7 +6,7 @@ reaches into the store to arrange a result.
 """
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -24,7 +24,7 @@ from setu.io.cache import HttpCache
 TestClient = pytest.importorskip("fastapi.testclient").TestClient
 SNAPSHOT = Path(__file__).resolve().parents[1] / "data/fixtures/upstream"
 DAYS = 92
-NOW = datetime(2026, 10, 10, 18, 40, tzinfo=timezone.utc)
+NOW = datetime(2026, 10, 10, 18, 40, tzinfo=UTC)
 
 
 @pytest.fixture(autouse=True)

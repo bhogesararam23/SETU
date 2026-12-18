@@ -7,7 +7,7 @@ shares on the pre-apportionment (untuned) injection rates.
 
 from __future__ import annotations
 
-from typing import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 
 import numpy as np
 import pandas as pd

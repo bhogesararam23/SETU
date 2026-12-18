@@ -22,7 +22,7 @@ with a bootstrap interval; hours within a node are not independent.
 
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 import pandas as pd

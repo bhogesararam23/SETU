@@ -4,8 +4,7 @@ Frames come from the simulator in the real wire format, pass through the same
 validation a node's POST would, and are stored; the cycle then reads them back.
 """
 
-from datetime import datetime, timezone
-
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -18,7 +17,7 @@ from setu.field.store import Store
 from setu.io import openmeteo as om
 from setu.io.cache import HttpCache
 
-NOW = datetime(2026, 10, 10, 18, 40, tzinfo=timezone.utc)
+NOW = datetime(2026, 10, 10, 18, 40, tzinfo=UTC)
 SNAPSHOT_DAYS = 92          # the only window the committed snapshot holds
 SNAPSHOT = Path(__file__).resolve().parents[1] / "data/fixtures/upstream"
 

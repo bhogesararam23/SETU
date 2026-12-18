@@ -20,9 +20,9 @@ can see how far it sits from the cliff, if there is one.
 from __future__ import annotations
 
 import dataclasses
-from typing import Mapping, Sequence
+from collections.abc import Mapping
 
-from ..config import ActionTable, Gates, Lever, load_action_table
+from ..config import ActionTable, Lever, load_action_table
 from ..pipeline import NodeProduct, _coarse_breach_hours, run_response
 from ..respond import roster_vs_triggered
 

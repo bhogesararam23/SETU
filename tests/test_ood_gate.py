@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-import numpy as np
 import pytest
 
 from setu.attribute import ABSTAIN, SourceClassifier, build_features

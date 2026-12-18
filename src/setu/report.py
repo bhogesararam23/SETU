@@ -215,7 +215,7 @@ def to_markdown(result, directory: Path = RESULTS_DIR) -> Path:
     add("")
     add(f"Mean MAE reduction across {len(cal)} nodes: "
         f"{100 * (1 - (mean_of(cal, 'after.mae') or 0) / (mean_of(cal, 'before.mae') or 1)):.1f}%")
-    add(f"(Bush et al., AMT 15:3261, 2022 report 37-94% for the same method family.)")
+    add("(Bush et al., AMT 15:3261, 2022 report 37-94% for the same method family.)")
     add("")
     cover = mean_of(cal, "interval_coverage")
     add(f"Interval coverage **{_fmt(cover)}** against a nominal 0.80 for a 10th-90th "
@@ -460,7 +460,7 @@ def to_markdown(result, directory: Path = RESULTS_DIR) -> Path:
         from .forecast import GraphForecaster
         nominal = 1.0 - GraphForecaster.ALPHA
         covs = [r["interval_coverage"] for r in band_rows]
-        short = (f", and falls short of it at every horizon"
+        short = (", and falls short of it at every horizon"
                  if max(covs) < nominal else "")
         add(f"The band is split conformal at nominal {nominal:.0%} coverage, "
             "using the recent half of each fold's calibration residuals: the "
@@ -702,14 +702,14 @@ def to_markdown(result, directory: Path = RESULTS_DIR) -> Path:
     quarantined = len(s.get("quarantined", []))
     if quarantined > s["nodes"] * 0.5:
         add("")
-        add(f"**This is a finding, not a passing grade.** More than half the grid "
-            f"tripped its drift monitor within the evaluation window. The "
-            f"calibration was fitted on the monsoon and scored on the post-monsoon "
-            f"period, and the residual relationship moved with it - so a "
-            f"four-month-old calibration does not survive a season change. "
-            f"Operationally that means recalibration is periodic, not one-off. "
-            f"The cost stays low because only the co-location step needs a vehicle: "
-            f"one reference visit refreshes every node transferred from it.")
+        add("**This is a finding, not a passing grade.** More than half the grid "
+            "tripped its drift monitor within the evaluation window. The "
+            "calibration was fitted on the monsoon and scored on the post-monsoon "
+            "period, and the residual relationship moved with it - so a "
+            "four-month-old calibration does not survive a season change. "
+            "Operationally that means recalibration is periodic, not one-off. "
+            "The cost stays low because only the co-location step needs a vehicle: "
+            "one reference visit refreshes every node transferred from it.")
     add("")
     add("Drift is the documented reason CPCB does not accept low-cost data for "
         "regulatory use, so a monitor that cannot notice its own decay is not "

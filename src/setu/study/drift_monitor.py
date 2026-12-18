@@ -9,15 +9,14 @@ registered rule.
 
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 import pandas as pd
 
 from .. import grid, twin
 from ..calibrate import CalibrationModel, transfer_calibrate
-from ..calibrate.drift import (PEER_MIN_ALARMS, PEER_MONITOR, CusumMonitor,
-                               peer_relative)
+from ..calibrate.drift import PEER_MIN_ALARMS, PEER_MONITOR, CusumMonitor, peer_relative
 
 SEEDS = (20261010, 7, 19, 101, 2027)
 ALLOWANCES = (0.5, 0.75, 1.0)

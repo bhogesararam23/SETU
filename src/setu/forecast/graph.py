@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
-from typing import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -205,7 +205,7 @@ class GraphForecaster:
     #: keeps climbing, and loses to persistence by 55% at one hour. Fitting
     #: the increment makes "no change" the model's floor, which is exactly
     #: what persistence is, and the model only has to earn its deviations.
-    def fit(self, X: pd.DataFrame, y_next: Mapping[int, pd.Series]) -> "GraphForecaster":
+    def fit(self, X: pd.DataFrame, y_next: Mapping[int, pd.Series]) -> GraphForecaster:
         if len(y_next) != len(self.horizons):
             raise CalibrationError("need one target series per horizon")
         if "lag_0" not in X.columns:
@@ -238,7 +238,7 @@ class GraphForecaster:
 
     def calibrate_intervals(self, X: pd.DataFrame, y_next: Mapping[int, pd.Series],
                             *, recent_fraction: float = 0.5
-                            ) -> "GraphForecaster":
+                            ) -> GraphForecaster:
         """Set the band width per horizon from held-out absolute residuals.
 
         Split conformal on the most recent fraction of the calibration slice
@@ -345,7 +345,7 @@ class GraphForecaster:
             out_values.append(prediction)
         return pd.Series(out_values, index=pd.DatetimeIndex(out_index), name="pm25")
 
-    def fit_seasonal_baseline(self, y: pd.Series) -> "GraphForecaster":
+    def fit_seasonal_baseline(self, y: pd.Series) -> GraphForecaster:
         """Mean by (hour, day-of-week) - a richer climatology than diurnal."""
         key = pd.MultiIndex.from_arrays([y.index.hour, y.index.dayofweek])
         table = pd.Series(y.to_numpy(), index=key).groupby(level=[0, 1]).mean()
@@ -359,7 +359,7 @@ class GraphForecaster:
         return pd.Series([self._diurnal.get(p, np.nan) for p in pairs], index=index,
                          dtype=float)
 
-    def fit_diurnal_baseline(self, y: pd.Series) -> "GraphForecaster":
+    def fit_diurnal_baseline(self, y: pd.Series) -> GraphForecaster:
         """Mean by hour-of-day only - the diurnal climatology skill is scored against."""
         table = pd.Series(y.to_numpy(), index=y.index.hour).groupby(level=0).mean()
         self._hour_diurnal = table

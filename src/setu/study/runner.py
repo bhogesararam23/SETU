@@ -4,17 +4,30 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import Callable, Sequence
 
 from .. import grid, pipeline, twin
 from ..config import load_action_table, load_site
 from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
-from . import (attribution_ablation, calibration_cv, controls, drift_monitor,
-               forecast_honesty, hardware, inlet, misspecification, multi_seed,
-               ood_gate, pooled_colocation, realdata, robustness, sensitivity)
+from . import (
+    attribution_ablation,
+    calibration_cv,
+    controls,
+    drift_monitor,
+    forecast_honesty,
+    hardware,
+    inlet,
+    misspecification,
+    multi_seed,
+    ood_gate,
+    pooled_colocation,
+    realdata,
+    robustness,
+    sensitivity,
+)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",

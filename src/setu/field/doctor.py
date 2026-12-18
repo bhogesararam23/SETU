@@ -10,8 +10,7 @@ from __future__ import annotations
 import importlib
 import shutil
 import sys
-from datetime import datetime, timezone
-from pathlib import Path
+from datetime import UTC, datetime
 from typing import Any
 
 from .models import attribution_path
@@ -28,7 +27,7 @@ def _check(name: str, status: str, detail: str) -> dict[str, Any]:
 
 def run_checks(settings: Settings, *, now: datetime | None = None
                ) -> list[dict[str, Any]]:
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     out: list[dict[str, Any]] = []
 
     ok = sys.version_info >= (3, 10)
