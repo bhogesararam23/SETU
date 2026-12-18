@@ -1,6 +1,6 @@
 id: X013
 title: Does a diurnal baseline and recalibrated conformal make the forecast honest?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   Pooled walk-forward skill against persistence is negative, and split conformal
@@ -44,5 +44,15 @@ boundaries:
   - A negative pooled skill is a statement about this twin window and walk-forward protocol, not a claim that short-horizon forecasting is impossible.
   - Recalibrated conformal is still split conformal on a recent slice; it does not give conditional coverage per hour.
   - Does not estimate skill on real node telemetry.
-results: []
+results: [results/study/forecast_honesty.json]
 provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: falsified
+    evidence: "results/study/forecast_honesty.json H1_skill_vs_persistence_positive; skills -0.009 / -0.041 / +0.026 at 1/3/6 h — not positive at every horizon"
+  H2:
+    result: supported
+    evidence: "results/study/forecast_honesty.json H2_skill_vs_diurnal_positive; skills 0.688 / 0.347 / 0.161 at 1/3/6 h"
+  H3:
+    result: falsified
+    evidence: "results/study/forecast_honesty.json H3_coverage_near_nominal; coverages 0.774 / 0.741 / 0.669 — 3 h and 6 h fall below 0.75"
