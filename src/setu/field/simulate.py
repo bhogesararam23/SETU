@@ -11,6 +11,8 @@ real node will take.
 
 from __future__ import annotations
 
+import copy
+
 from collections.abc import Iterator, Mapping
 
 import numpy as np
@@ -27,6 +29,16 @@ BINS = ("0.3", "0.5", "1.0", "2.5", "5.0", "10.0")
 #: Realistic faults a node can have. Each one changes frames the way the real
 #: failure would on the wire, and nothing on the server is told about it.
 FAULT_NAMES = ("reboot_loop", "outage_flood", "clock_skew", "stuck_vane")
+
+#: Faults the generator can produce. `fault_plan` (used by `setu seed --faults`)
+#: stays on the four the detector can name; duplicated and reordered frames are
+#: an ingest-idempotency fault that leaves nothing to detect from stored frames,
+#: because the store collapses duplicates, and so are not in the plan.
+GENERATOR_FAULTS = (*FAULT_NAMES, "duplicate_reorder")
+#: `duplicate_reorder`: share of frames sent twice, and the length of the
+#: windows within which delivery order is shuffled.
+DUPLICATE_SHARE = 0.2
+REORDER_WINDOW = 12
 
 #: Default clock offset for `clock_skew`: 8 minutes behind the server.
 DEFAULT_SKEW_MINUTES = -8.0
@@ -71,7 +83,7 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
     what a real instrument's counting noise looks like at that cadence.
 
     `faults` maps a node index (0-based, in reporting order) to one of
-    `FAULT_NAMES`. A clean node is unchanged. A faulty node emits the same wire
+    `GENERATOR_FAULTS`. A clean node is unchanged. A faulty node emits the same wire
     format, with the failure in the frames themselves:
 
     * `reboot_loop` - the node restarts every `reboot_every` frames: `seq` and
@@ -81,11 +93,15 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
       comes back.
     * `clock_skew` - every timestamp is shifted by `skew_minutes`.
     * `stuck_vane` - the wind vane reports one direction while wind continues.
+    * `duplicate_reorder` - a node whose link retries: `DUPLICATE_SHARE` of the
+      frames are sent twice, and delivery order is shuffled within windows of
+      `REORDER_WINDOW` frames. Drawn from its own seeded stream, so adding the
+      fault to one node never changes another node's frames.
     """
-    unknown = set((faults or {}).values()) - set(FAULT_NAMES)
+    unknown = set((faults or {}).values()) - set(GENERATOR_FAULTS)
     if unknown:
         raise ConfigError(f"unknown fault(s): {', '.join(sorted(unknown))}; "
-                          f"choose from {', '.join(FAULT_NAMES)}")
+                          f"choose from {', '.join(GENERATOR_FAULTS)}")
     faults = dict(faults or {})
     lattice = grid.instrumented(grid.build_lattice(site))
     t = twin.DigitalTwin(hourly, lattice, site, twin.TwinConfig())
@@ -141,8 +157,24 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                 doc["met"]["wind_dir_deg"] = STUCK_VANE_DEG
         elif kind == "outage_flood":
             held = _outage_then_flood(held, outage_hours)
+        elif kind == "duplicate_reorder":
+            held = _duplicate_and_reorder(held, np.random.default_rng((seed, idx, 7)))
         if held:
             yield from held
+
+
+def _duplicate_and_reorder(docs: list[dict], rng: np.random.Generator) -> list[dict]:
+    """Send a share of frames twice and shuffle delivery within short windows."""
+    out: list[dict] = []
+    for doc in docs:
+        out.append(doc)
+        if rng.random() < DUPLICATE_SHARE:
+            out.append(copy.deepcopy(doc))
+    for start in range(0, len(out), REORDER_WINDOW):
+        window = out[start:start + REORDER_WINDOW]
+        order = rng.permutation(len(window))
+        out[start:start + REORDER_WINDOW] = [window[i] for i in order]
+    return out
 
 
 def _outage_then_flood(docs: list[dict], outage_hours: float,
