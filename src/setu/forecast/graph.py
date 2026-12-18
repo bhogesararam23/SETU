@@ -196,6 +196,7 @@ class GraphForecaster:
         self._models: dict[int, HistGradientBoostingRegressor] = {}
         self._quantiles: dict[int, float] = {}
         self._diurnal: pd.Series | None = None
+        self._hour_diurnal: pd.Series | None = None
 
     #: The model fits the h-hour increment, not the level. A gradient-boosted
     #: tree cannot extrapolate a concentration it never saw in training, and
@@ -235,19 +236,27 @@ class GraphForecaster:
         level = increment + feats["lag_0"].to_numpy()
         return pd.Series(np.clip(level, 0.0, None), index=feats.index)
 
-    def calibrate_intervals(self, X: pd.DataFrame, y_next: Mapping[int, pd.Series]
+    def calibrate_intervals(self, X: pd.DataFrame, y_next: Mapping[int, pd.Series],
+                            *, recent_fraction: float = 0.5
                             ) -> "GraphForecaster":
         """Set the band width per horizon from held-out absolute residuals.
 
-        Split conformal, and deliberately boring: the band is the point
-        prediction plus or minus the (1-alpha) quantile of the absolute
-        residuals on a slice the model never fit. The finite-sample level
+        Split conformal on the most recent fraction of the calibration slice
+        (default half): the band is the point prediction plus or minus the
+        finite-sample (1-alpha) quantile of those absolute residuals. Using the
+        recent half rather than the whole slice tracks the regime the score
+        window actually sits in. The finite-sample level
         ceil((n+1)(1-alpha))/n is the standard correction that keeps the
         coverage guarantee honest at small n - at n=100 it is 0.802 rather
-        than 0.80, and the guarantee is marginal over the calibration slice,
-        not conditional on any single hour. Saying so beats attaching a
+        than 0.80, and the guarantee is marginal over the calibration rows
+        used, not conditional on any single hour. Saying so beats attaching a
         parametric assumption to residuals this skewed.
+
+        Pass recent_fraction=1.0 to recover the older full-slice band.
         """
+        if not (0.0 < recent_fraction <= 1.0):
+            raise CalibrationError(
+                f"recent_fraction must be in (0, 1], got {recent_fraction}")
         for h in self.horizons:
             if h not in self._models:
                 raise CalibrationError(f"no model for {h}h")
@@ -255,13 +264,18 @@ class GraphForecaster:
             common = X.index.intersection(series.index)
             feats = X.loc[common].ffill()
             keep = series.loc[common].notna() & feats.notna().all(axis=1)
-            n = int(keep.sum())
-            if n < 50:
+            n_all = int(keep.sum())
+            if n_all < 50:
                 raise CalibrationError(
-                    f"horizon {h}h has only {n} calibration rows")
+                    f"horizon {h}h has only {n_all} calibration rows")
             actual = series.loc[common][keep]
             predicted = self.predict(feats.loc[keep], h)
             residuals = (actual - predicted).abs().to_numpy()
+            # Chronological: keep the trailing fraction so the band sees the
+            # hours closest to the score slice.
+            n = max(50, int(math.ceil(n_all * recent_fraction)))
+            n = min(n, n_all)
+            residuals = residuals[-n:]
             level = min(1.0, math.ceil((n + 1) * (1 - self.ALPHA)) / n)
             self._quantiles[h] = float(np.quantile(residuals, level))
         return self
@@ -332,7 +346,7 @@ class GraphForecaster:
         return pd.Series(out_values, index=pd.DatetimeIndex(out_index), name="pm25")
 
     def fit_seasonal_baseline(self, y: pd.Series) -> "GraphForecaster":
-        """Mean by (hour, day-of-week) - the cheap forecast it must beat."""
+        """Mean by (hour, day-of-week) - a richer climatology than diurnal."""
         key = pd.MultiIndex.from_arrays([y.index.hour, y.index.dayofweek])
         table = pd.Series(y.to_numpy(), index=key).groupby(level=[0, 1]).mean()
         self._diurnal = table
@@ -345,31 +359,51 @@ class GraphForecaster:
         return pd.Series([self._diurnal.get(p, np.nan) for p in pairs], index=index,
                          dtype=float)
 
+    def fit_diurnal_baseline(self, y: pd.Series) -> "GraphForecaster":
+        """Mean by hour-of-day only - the diurnal climatology skill is scored against."""
+        table = pd.Series(y.to_numpy(), index=y.index.hour).groupby(level=0).mean()
+        self._hour_diurnal = table
+        return self
+
+    def diurnal_predict(self, index: pd.DatetimeIndex) -> pd.Series:
+        if self._hour_diurnal is None:
+            raise CalibrationError("call fit_diurnal_baseline first")
+        return pd.Series(
+            [self._hour_diurnal.get(int(h), np.nan) for h in index.hour],
+            index=index, dtype=float)
+
 
 def evaluate_forecast(frames: Mapping[int, pd.DataFrame],
                      target: str = "pm25") -> list[ForecastSkill]:
-    """Score each horizon against persistence and an hour-of-week climatology.
+    """Score each horizon against persistence and a diurnal climatology.
 
     Takes one DataFrame per horizon with columns actual, predicted, persistence
-    and seasonal, already aligned by the caller. Taking four separately-indexed
-    series instead would have hidden an alignment bug: stacking six nodes onto a
-    shared timestamp index produces duplicate labels, and pandas then refuses to
-    reindex - or worse, silently reindexes only the first occurrence.
+    and either diurnal (hour-of-day) or seasonal (hour-of-week). When both are
+    present, diurnal is the skill_vs_diurnal baseline. Taking four
+    separately-indexed series instead would have hidden an alignment bug:
+    stacking six nodes onto a shared timestamp index produces duplicate labels,
+    and pandas then refuses to reindex - or worse, silently reindexes only the
+    first occurrence.
     """
     from ..metrics import mae, r2, rmse
 
-    required = {"actual", "predicted", "persistence", "seasonal"}
+    required = {"actual", "predicted", "persistence"}
     out: list[ForecastSkill] = []
     for h in sorted(frames):
         df = frames[h]
         missing = required - set(df.columns)
         if missing:
             raise CalibrationError(f"horizon {h}h is missing columns {sorted(missing)}")
-        clean = df.dropna(subset=sorted(required))
+        if "diurnal" not in df.columns and "seasonal" not in df.columns:
+            raise CalibrationError(
+                f"horizon {h}h needs a diurnal or seasonal baseline column")
+        baseline_col = "diurnal" if "diurnal" in df.columns else "seasonal"
+        need = sorted(required | {baseline_col})
+        clean = df.dropna(subset=need)
         if len(clean) < 50:
             continue
         a, p = clean["actual"], clean["predicted"]
-        b, se = clean["persistence"], clean["seasonal"]
+        b, se = clean["persistence"], clean[baseline_col]
         m_rmse, b_rmse, s_rmse = rmse(a, p), rmse(a, b), rmse(a, se)
         coverage: float | None = None
         width: float | None = None

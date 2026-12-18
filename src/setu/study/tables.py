@@ -187,6 +187,25 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
         out["multi_seed_untuned_shares.csv"] = _csv(
             ["source", "mean_share", "published_low", "published_high", "within"],
             share_rows)
+    fh = results.get("forecast_honesty")
+    if fh:
+        rows = []
+        for h, row in sorted(fh["horizons"].items(), key=lambda kv: int(kv[0])):
+            rows.append([h, row.get("skill_vs_persistence"),
+                         row.get("skill_vs_diurnal"),
+                         row.get("interval_coverage"),
+                         row.get("interval_width"), row.get("n")])
+        out["forecast_honesty.csv"] = _csv(
+            ["horizon_h", "skill_vs_persistence", "skill_vs_diurnal",
+             "interval_coverage", "interval_width", "n"], rows)
+        out["forecast_honesty_bounds.csv"] = _csv(
+            ["hypothesis", "within_bound"],
+            [["H1_skill_vs_persistence_positive",
+              fh["H1_skill_vs_persistence_positive"]["within_bound"]],
+             ["H2_skill_vs_diurnal_positive",
+              fh["H2_skill_vs_diurnal_positive"]["within_bound"]],
+             ["H3_coverage_near_nominal",
+              fh["H3_coverage_near_nominal"]["within_bound"]]])
     return out
 
 

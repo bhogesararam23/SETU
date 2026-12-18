@@ -13,12 +13,12 @@ from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
 from . import (attribution_ablation, calibration_cv, controls, drift_monitor,
-               hardware, inlet, misspecification, multi_seed, ood_gate, realdata,
-               robustness, sensitivity)
+               forecast_honesty, hardware, inlet, misspecification, multi_seed,
+               ood_gate, realdata, robustness, sensitivity)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",
-           "ood_gate", "drift_monitor", "multi_seed")
+           "ood_gate", "drift_monitor", "multi_seed", "forecast_honesty")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -119,6 +119,10 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         out["multi_seed"] = multi_seed.run(
             list(seeds) if len(seeds) >= 10 else list(multi_seed.SEEDS),
             nodes=robustness_nodes, days=days, threshold=threshold, log=log)
+    if "forecast_honesty" in which:
+        stage("forecast honesty (diurnal + recalibrated conformal)")
+        out["forecast_honesty"] = forecast_honesty.run(
+            t, lattice, threshold=threshold)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -549,6 +553,32 @@ def render(r: dict[str, object]) -> str:
         outside = d["H3_untuned_shares_outside_band"]["outside"]
         add(f"Untuned label shares outside published bands: "
             f"{', '.join(outside) if outside else 'none'}.")
+        add("")
+
+    if "forecast_honesty" in r:
+        d = r["forecast_honesty"]
+        add("## 13. Forecast honesty: diurnal baseline and recalibrated conformal")
+        add("")
+        add("Registered as X013. Hour-of-day diurnal climatology; split conformal "
+            f"on the recent half of each fold's calibration slice "
+            f"(α = {d['method']['alpha']}). Skill is not tuned.")
+        add("")
+        add("| Horizon | Skill vs persistence | Skill vs diurnal | Coverage | Width |")
+        add("| --- | --- | --- | --- | --- |")
+        for h in ("1", "3", "6"):
+            row = d["horizons"][h]
+            add(f"| {h} h | {_f(row['skill_vs_persistence'], 3)} | "
+                f"{_f(row['skill_vs_diurnal'], 3)} | "
+                f"{_f(row['interval_coverage'], 3)} | "
+                f"{_f(row['interval_width'], 2)} |")
+        add("")
+        h1, h2, h3 = (d["H1_skill_vs_persistence_positive"],
+                      d["H2_skill_vs_diurnal_positive"],
+                      d["H3_coverage_near_nominal"])
+        add(f"H1 skill vs persistence positive: {h1['within_bound']}; "
+            f"H2 skill vs diurnal positive: {h2['within_bound']}; "
+            f"H3 coverage in [{h3['band'][0]:.2f}, {h3['band'][1]:.2f}]: "
+            f"{h3['within_bound']}.")
         add("")
 
     return "\n".join(L) + "\n"
