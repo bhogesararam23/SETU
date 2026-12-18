@@ -54,11 +54,15 @@ ways.
   field behaviour is in [@malings2019], [@sayahi2019], [@levyzamora2018],
   [@zheng2018] and [@kelly2017].
 
-- **Real SPS30 data used here.** The only real-sensor evidence in this repository is
+- **Real sensor co-location data used here.** The first real-sensor evidence is
   [@casari2023airmlp]: five SPS30 units next to a regional agency's reference
   monitor in Turin, Italy, with the sensors' own humidity and temperature. On it
   the raw SPS30 is far worse than either simulator predicts (X008, STUDY section
   8); whether the units were physically co-located with the monitor is not stated.
+  X014 pools that set with [@si2019pms5003] (PMS5003, Calgary),
+  [@illueca2023madrid] (Madrid hyperlocal IoT vs city references) and
+  [@bulot2020pyonair] (SPS030+PMS5003 vs FIDAS, short fire event). No Indian open
+  co-location series was located for that registration.
 
 ## 2. Calibration of networks, drift, and transfer
 

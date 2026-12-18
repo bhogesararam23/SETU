@@ -14,11 +14,12 @@ from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
 from . import (attribution_ablation, calibration_cv, controls, drift_monitor,
                forecast_honesty, hardware, inlet, misspecification, multi_seed,
-               ood_gate, realdata, robustness, sensitivity)
+               ood_gate, pooled_colocation, realdata, robustness, sensitivity)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",
-           "ood_gate", "drift_monitor", "multi_seed", "forecast_honesty")
+           "ood_gate", "drift_monitor", "multi_seed", "forecast_honesty",
+           "pooled_colocation")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -123,6 +124,9 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         stage("forecast honesty (diurnal + recalibrated conformal)")
         out["forecast_honesty"] = forecast_honesty.run(
             t, lattice, threshold=threshold)
+    if "pooled_colocation" in which:
+        stage("pooled co-location datasets")
+        out["pooled_colocation"] = pooled_colocation.run()
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -579,6 +583,33 @@ def render(r: dict[str, object]) -> str:
             f"H2 skill vs diurnal positive: {h2['within_bound']}; "
             f"H3 coverage in [{h3['band'][0]:.2f}, {h3['band'][1]:.2f}]: "
             f"{h3['within_bound']}.")
+        add("")
+
+    if "pooled_colocation" in r:
+        d = r["pooled_colocation"]
+        add("## 14. Pooled co-location datasets")
+        add("")
+        add(f"Registered as X014. {d['n_units']} units across "
+            f"{len(d['catalog'])} SHA-256-pinned Zenodo datasets; "
+            f"{d['n_with_rh']} report RH. Indian open co-location series found: "
+            f"{d['india_search']['found']}.")
+        add("")
+        add("| Unit | Family | Hours | MAE raw | MAE humidity | Helped |")
+        add("| --- | --- | --- | --- | --- | --- |")
+        for u in d["units"]:
+            humid = u.get("mae_humidity")
+            helped = (humid is not None and humid < u["mae_raw"])
+            add(f"| {u['unit']} | {u['sensor_family']} | {u['hours']} | "
+                f"{_f(u['mae_raw'], 2)} | {_f(humid, 2)} | {helped} |")
+        add("")
+        h1, h2, h3 = (d["H1_humidity_helps_majority"],
+                      d["H2_sps_and_pms_each_helped"],
+                      d["H3_ratio_nearer_mie"])
+        add(f"H1 humidity helps majority: {h1['helped']}/{h1['with_rh']} "
+            f"({h1['within_bound']}); H2 SPS and PMS each helped: "
+            f"{h2['within_bound']}; H3 mean humidity/raw "
+            f"{_f(h3['mean_humidity_over_raw'], 3)} nearer Mie "
+            f"{h3['mie_ratio']}: {h3['within_bound']}.")
         add("")
 
     return "\n".join(L) + "\n"

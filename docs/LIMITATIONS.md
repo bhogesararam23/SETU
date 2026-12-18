@@ -9,8 +9,13 @@ The most important limitation. No one working on this repository has measured
 real air with a real low-cost sensor. There is no SPS30 on a bench, no flashed
 ESP32, no co-location campaign of ours.
 
-The one exception is a public dataset analysed here, not collected here: five
-real SPS30 units next to a reference monitor in Turin, Italy (X008). It supplies
+The exceptions are public datasets analysed here, not collected here. X008 used
+five real SPS30 units next to a reference monitor in Turin, Italy
+([@casari2023airmlp]). X014 adds SHA-256-pinned co-location series for a
+Plantower PMS5003 ([@si2019pms5003]), three Madrid hyperlocal IoT sites
+([@illueca2023madrid]), and a short Southampton SPS030+PMS5003 vs FIDAS fire
+event ([@bulot2020pyonair]). No Indian / South Asian open co-location series
+with a usable reference was found in that Zenodo search. The Turin set supplies
 PM2.5 mass, humidity and temperature only, so it tests the calibration layer and
 nothing about attribution or response, and it says the sensors in the twin are
 too good. Raw SPS30 error there is 9 to 92 ug/m3 MAE, the best calibration

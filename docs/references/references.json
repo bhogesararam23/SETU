@@ -332,7 +332,7 @@
   "issue": null,
   "pages": null,
   "topic": "real co-location data",
-  "relevance": "Five real Sensirion SPS30 units alongside a regional agency reference monitor in Turin, Italy (2022), CC-BY 4.0: the only real-sensor evidence in this repository.",
+  "relevance": "Five real Sensirion SPS30 units alongside a regional agency reference monitor in Turin, Italy (2022), CC-BY 4.0: the first real-sensor evidence in this repository (X008); retained in the X014 pooled co-location catalog.",
   "finding": "",
   "verified": {
    "method": "zenodo api (title, creators, publication date 2023-10-24, license cc-by-4.0)",
@@ -1906,5 +1906,70 @@
    "method": "crossref",
    "date": "2026-12-13"
   }
+ },
+ {
+  "key": "si2019pms5003",
+  "doi": "10.5281/zenodo.3473833",
+  "title": "Evaluation and Calibration of a Low-cost Particle Sensor in Ambient Conditions Using Machine Learning Methods",
+  "authors": [
+   "Minxing Si"
+  ],
+  "year": 2019,
+  "venue": "Zenodo (dataset)",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "real co-location data",
+  "relevance": "Plantower PMS5003 co-located with an AirShed reference in Calgary, with sensor RH and temperature: the PMS5003 arm of X014.",
+  "finding": "",
+  "verified": {
+   "method": "zenodo api (title, creators, license cc-by-4.0, SHA-256 pinned in setu.io.zenodo)",
+   "date": "2026-12-18"
+  },
+  "url": "https://zenodo.org/records/3473833"
+ },
+ {
+  "key": "illueca2023madrid",
+  "doi": "10.5281/zenodo.8296866",
+  "title": "Madrid Hyperlocal Particle Matter Data",
+  "authors": [
+   "Eduardo Illueca Fernandez",
+   "Jesualdo Tomás Fernández Breis",
+   "Antonio Jesús Jara Valera"
+  ],
+  "year": 2023,
+  "venue": "Zenodo (dataset)",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "real co-location data",
+  "relevance": "Three hyperlocal IoT devices co-located with Madrid City Council reference stations (July–August 2021), with ambient RH: the multi-site arm of X014.",
+  "finding": "",
+  "verified": {
+   "method": "zenodo api (title, creators, license cc-by-4.0, SHA-256 pinned in setu.io.zenodo)",
+   "date": "2026-12-18"
+  },
+  "url": "https://zenodo.org/records/8296866"
+ },
+ {
+  "key": "bulot2020pyonair",
+  "doi": "10.5281/zenodo.3691933",
+  "title": "PyonAir: An open design, open source, air quality monitor for community driven particulate matter sensing",
+  "authors": [
+   "Bulot, Florentin M. J."
+  ],
+  "year": 2020,
+  "venue": "Zenodo (dataset)",
+  "volume": null,
+  "issue": null,
+  "pages": null,
+  "topic": "real co-location data",
+  "relevance": "SPS030 and PMS5003 readings next to a FIDAS 200 at Southampton AURN during a short fire event: supplies both sensor families for X014 H2.",
+  "finding": "",
+  "verified": {
+   "method": "zenodo api (title, license cc-by-4.0, SHA-256 pinned in setu.io.zenodo)",
+   "date": "2026-12-18"
+  },
+  "url": "https://zenodo.org/records/3691933"
  }
 ]
