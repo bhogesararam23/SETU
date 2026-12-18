@@ -1,0 +1,82 @@
+id: X010
+title: Does an out-of-distribution Mahalanobis gate keep the classifier quiet on a null twin?
+status: measured
+registration: prospective
+question: >-
+  X005 found the deployed classifier names a source on 51% of null-twin
+  node-hours (bound 20%) and the response engine issues 172 coarse-source
+  dispatches (bound 0). Two untested explanations are that null-twin hours are
+  out of distribution for a classifier trained where events and humidity
+  co-occur, and that relative humidity is used as a secondary-aerosol proxy.
+  With a Mahalanobis out-of-distribution gate (default off) and a humidity-
+  decorrelated training variant, do the null-twin bounds hold without costing
+  more than 0.03 in-distribution accuracy?
+hypotheses:
+  - id: H1
+    statement: >-
+      With the Mahalanobis OOD gate enabled at the registered training-percentile
+      threshold, the classifier trained on the real twin names a source on fewer
+      than 20% of null-twin node-hours.
+    falsified_if: Named share on the null twin is 20% or more with the gate on.
+  - id: H2
+    statement: >-
+      With that same gated classifier, the response engine issues zero coarse-
+      source dispatches (construction, road dust, open burning) on the null twin.
+    falsified_if: Any coarse-source dispatch is issued on the null twin.
+  - id: H3
+    statement: >-
+      Enabling the gate costs at most 0.03 accuracy on held-out real-twin hours
+      whose label is a named source (in-distribution accuracy loss ≤ 0.03).
+    falsified_if: Mean per-node ID accuracy falls by more than 0.03 relative to the ungated classifier.
+  - id: H4
+    statement: >-
+      Training with humidity decorrelated (rh_frac shuffled across training hours
+      within each node, seed fixed) lowers the ungated null-twin named share for
+      secondary by at least 10 percentage points relative to the baseline ungated
+      classifier, supporting the humidity-proxy explanation of X005's secondary
+      confabulation.
+    falsified_if: >-
+      The secondary named share on the null twin falls by less than 0.10, or rises,
+      when humidity is decorrelated at train time.
+unit_of_inference: node
+analysis:
+  design: >-
+    16 nodes, chronological 60/40 split as in X005; real twin and null twin
+    (every injected event rate zero) as X005; Mahalanobis distance on the
+    standardised attribution features fitted per class on training rows;
+    gate threshold = 99th percentile of each class's training distances;
+    humidity decorrelation shuffles rh_frac within each training node. X005
+    controls are re-reported for the ungated baseline before the gated
+    comparison.
+  ood_gate: >-
+    Parameter on SourceClassifier, default off. When on, attribute() keeps a
+    named source only when the hour is outside every reject-class
+    (background/mixed) Mahalanobis cloud and inside the predicted source
+    class cloud, each at the registered percentile; otherwise abstain.
+  test: per-node ID accuracy paired against the ungated model; H1/H2/H4 are counts and shares against stated bounds
+  family: none; H3 is a single registered bound on the mean loss; H1, H2 and H4 are bounds
+  interval: percentile bootstrap over nodes for ID accuracy
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only ood_gate
+boundaries:
+  - A passing gate on the null twin shows the abstention rule holds against that control; it does not show the classifier works on real aerosol.
+  - The Mahalanobis threshold is a registered percentile of the training cloud, not a calibrated false-alarm rate on field data.
+  - Humidity decorrelation breaks one correlation inside the twin; it does not isolate humidity as a causal driver in the atmosphere.
+  - Does not estimate between-seed variance (see X004).
+results: [results/study/ood_gate.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/ood_gate.json H1_gated_named_share; gated named share 0.0294 of 28,352 node-hours (bound 0.20); ungated baseline was 0.5099"
+  H2:
+    result: falsified
+    evidence: "results/study/ood_gate.json H2_gated_coarse_dispatches; 29 construction dispatches remain (road_dust fell from 143 to 0); bound was 0"
+  H3:
+    result: falsified
+    evidence: "results/study/ood_gate.json H3_id_accuracy_loss; attribute() accuracy falls from 0.752 to 0.396 (loss 0.611 over 16 nodes), far above the registered 0.03. Posterior argmax is unchanged; the cost is the gate itself"
+  H4:
+    result: falsified
+    evidence: "results/study/ood_gate.json H4_humidity_decorrelation; secondary null-twin named share rises from 0.243 to 0.267 (drop -0.024), so humidity decorrelation at train time does not support the humidity-proxy explanation under the registered criterion"

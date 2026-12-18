@@ -13,10 +13,11 @@ from ..io import openmeteo as om
 from ..io.cache import HttpCache
 from ..report import RESULTS_DIR
 from . import (attribution_ablation, calibration_cv, controls, hardware, inlet,
-               misspecification, realdata, robustness, sensitivity)
+               misspecification, ood_gate, realdata, robustness, sensitivity)
 
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
-           "controls", "misspecification", "hardware", "realdata", "inlet")
+           "controls", "misspecification", "hardware", "realdata", "inlet",
+           "ood_gate")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -103,6 +104,11 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
     if "inlet" in which:
         stage("coarse inlet loss")
         out["inlet"] = inlet.run(hourly, site, lattice, threshold=threshold)
+    if "ood_gate" in which:
+        stage("null-twin OOD Mahalanobis gate")
+        null = twin.DigitalTwin(hourly, lattice, site,
+                                twin.TwinConfig(**controls.NULL_TWIN))
+        out["ood_gate"] = ood_gate.run(t, null, lattice, threshold=threshold)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -464,6 +470,34 @@ def render(r: dict[str, object]) -> str:
                 return "no test" if x["p"] is None else (
                     f"paired sign-flip ({x['method']}) over {x['n']} nodes, p = {x['p']:.3g} (floor {x['floor']:.2g})")
             add(f"- d50 {key}: classifier loss {fmt(t)}; gain shrinkage {fmt(a)}")
+        add("")
+
+    if "ood_gate" in r:
+        d = r["ood_gate"]
+        add("## 10. Does an OOD Mahalanobis gate keep the classifier quiet on a null twin?")
+        add("")
+        add(f"Registered as X010. Class-conditional Mahalanobis gate at the "
+            f"{d['ood_percentile']:g}th percentile of each class's training cloud "
+            f"(default off). {d['nodes']} nodes.")
+        add("")
+        u = d["x005_baseline_ungated"]
+        add(f"Ungated X005 re-check: named share {u['H2_null_twin_named_share']['share']:.3f} "
+            f"(bound {u['H2_null_twin_named_share']['bound']}), coarse dispatches "
+            f"{u['H3_null_twin_dispatches']['coarse_source_dispatches']} "
+            f"(bound 0).")
+        add("")
+        h1, h2, h3, h4 = (d["H1_gated_named_share"], d["H2_gated_coarse_dispatches"],
+                          d["H3_id_accuracy_loss"], d["H4_humidity_decorrelation"])
+        add(f"Gated named share {h1['share']:.3f} (within bound: {h1['within_bound']}); "
+            f"gated coarse dispatches {h2['coarse_source_dispatches']} "
+            f"(within bound: {h2['within_bound']}).")
+        add(f"ID accuracy via attribute(): ungated {_ci(h3['ungated_attr_accuracy'], 3)}, "
+            f"gated {_ci(h3['gated_attr_accuracy'], 3)}, loss {h3['loss']:.3f} "
+            f"(bound {h3['bound']}, within: {h3['within_bound']}).")
+        add(f"Humidity decorrelation: secondary null-twin share "
+            f"{h4['secondary_named_share_baseline']:.3f} → "
+            f"{h4['secondary_named_share_decorrelated']:.3f} "
+            f"(drop {h4['drop']:.3f}, bound {h4['bound']}, within: {h4['within_bound']}).")
         add("")
 
     return "\n".join(L) + "\n"

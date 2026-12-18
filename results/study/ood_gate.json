@@ -1,0 +1,133 @@
+{
+  "H1_gated_named_share": {
+    "bound": 0.2,
+    "named_by_source": {
+      "construction": 10,
+      "road_dust": 71,
+      "secondary": 731,
+      "traffic_combustion": 21
+    },
+    "node_hours": 28352,
+    "share": 0.0294,
+    "within_bound": true
+  },
+  "H2_gated_coarse_dispatches": {
+    "by_source": {
+      "construction": 6,
+      "road_dust": 23,
+      "traffic_combustion": 5
+    },
+    "coarse_source_dispatches": 29,
+    "within_bound": false
+  },
+  "H3_id_accuracy_loss": {
+    "bound": 0.03,
+    "gated_attr_accuracy": {
+      "ci_high": 0.182,
+      "ci_low": 0.106,
+      "mean": 0.141,
+      "n": 16,
+      "sd": 0.077
+    },
+    "loss": 0.6108,
+    "per_node_loss": {
+      "ci_high": 0.639,
+      "ci_low": 0.577,
+      "mean": 0.611,
+      "n": 16,
+      "sd": 0.065
+    },
+    "posterior_argmax_gated_fit": {
+      "ci_high": 0.854,
+      "ci_low": 0.832,
+      "mean": 0.842,
+      "n": 16,
+      "sd": 0.023
+    },
+    "posterior_argmax_ungated": {
+      "ci_high": 0.854,
+      "ci_low": 0.832,
+      "mean": 0.842,
+      "n": 16,
+      "sd": 0.023
+    },
+    "ungated_attr_accuracy": {
+      "ci_high": 0.78,
+      "ci_low": 0.713,
+      "mean": 0.752,
+      "n": 16,
+      "sd": 0.073
+    },
+    "within_bound": false
+  },
+  "H4_humidity_decorrelation": {
+    "bound": 0.1,
+    "drop": -0.0238,
+    "features": [
+      "coarse_ratio",
+      "log_coarse_count_ratio",
+      "coarse_ugm3",
+      "co_excess",
+      "no2_excess",
+      "o3_excess",
+      "so2_excess",
+      "rh_frac",
+      "wind_speed_ms",
+      "upwind_coarse_ratio",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "named_by_source_decorrelated": {
+      "construction": 1429,
+      "open_burning": 4,
+      "road_dust": 4681,
+      "secondary": 7561,
+      "traffic_combustion": 1198
+    },
+    "secondary_named_share_baseline": 0.2429,
+    "secondary_named_share_decorrelated": 0.2667,
+    "within_bound": false
+  },
+  "classes": [
+    "construction",
+    "open_burning",
+    "road_dust",
+    "secondary",
+    "traffic_combustion"
+  ],
+  "nodes": 16,
+  "note": "Gate default remains off; enabling it is the intervention under test.",
+  "null_twin": {
+    "burning_night_probability": 0.0,
+    "burning_node_fraction": 0.0,
+    "construction_node_fraction": 0.0,
+    "road_factor_low": 0.5,
+    "road_factor_spread": 0.0,
+    "secondary_rh_slope": 0.0,
+    "traffic_fine_fraction": 0.0
+  },
+  "ood_gate_default": false,
+  "ood_percentile": 99.0,
+  "x005_baseline_ungated": {
+    "H2_null_twin_named_share": {
+      "bound": 0.2,
+      "named_by_source": {
+        "construction": 1337,
+        "road_dust": 4453,
+        "secondary": 6886,
+        "traffic_combustion": 1781
+      },
+      "node_hours": 28352,
+      "share": 0.5099,
+      "within_bound": false
+    },
+    "H3_null_twin_dispatches": {
+      "by_source": {
+        "construction": 29,
+        "road_dust": 143
+      },
+      "coarse_source_dispatches": 172,
+      "within_bound": false
+    }
+  }
+}

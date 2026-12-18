@@ -141,6 +141,26 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
             ["d50_um", "coarse_reading_kept", "boosted_mae", "boosted_mae_change",
              "classifier_accuracy_trained_here", "coarse_recall_trained_without_loss",
              "size_fraction_gain"], rows)
+    og = results.get("ood_gate")
+    if og:
+        u = og["x005_baseline_ungated"]
+        out["ood_gate.csv"] = _csv(
+            ["hypothesis", "value", "bound", "within_bound"],
+            [["ungated_named_share", u["H2_null_twin_named_share"]["share"],
+              u["H2_null_twin_named_share"]["bound"],
+              u["H2_null_twin_named_share"]["within_bound"]],
+             ["H1_gated_named_share", og["H1_gated_named_share"]["share"],
+              og["H1_gated_named_share"]["bound"],
+              og["H1_gated_named_share"]["within_bound"]],
+             ["H2_gated_coarse_dispatches",
+              og["H2_gated_coarse_dispatches"]["coarse_source_dispatches"], 0,
+              og["H2_gated_coarse_dispatches"]["within_bound"]],
+             ["H3_id_accuracy_loss", og["H3_id_accuracy_loss"]["loss"],
+              og["H3_id_accuracy_loss"]["bound"],
+              og["H3_id_accuracy_loss"]["within_bound"]],
+             ["H4_secondary_share_drop", og["H4_humidity_decorrelation"]["drop"],
+              og["H4_humidity_decorrelation"]["bound"],
+              og["H4_humidity_decorrelation"]["within_bound"]]])
     rd = results.get("realdata")
     if rd:
         out["realdata_sensors.csv"] = _csv(

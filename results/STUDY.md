@@ -247,3 +247,13 @@ Without loss: boosted MAE 1.29 ug/m3, classifier accuracy 0.912 (0.893 to 0.927)
 - d50 4: classifier loss paired sign-flip (exact) over 16 nodes, p = 0.000275 (floor 3.1e-05); gain shrinkage paired sign-flip (exact) over 16 nodes, p = 0.00299 (floor 3.1e-05)
 - d50 6: classifier loss paired sign-flip (exact) over 16 nodes, p = 0.000275 (floor 3.1e-05); gain shrinkage paired sign-flip (exact) over 16 nodes, p = 0.000854 (floor 3.1e-05)
 
+## 10. Does an OOD Mahalanobis gate keep the classifier quiet on a null twin?
+
+Registered as X010. Class-conditional Mahalanobis gate at the 99th percentile of each class's training cloud (default off). 16 nodes.
+
+Ungated X005 re-check: named share 0.510 (bound 0.2), coarse dispatches 172 (bound 0).
+
+Gated named share 0.029 (within bound: True); gated coarse dispatches 29 (within bound: False).
+ID accuracy via attribute(): ungated 0.752 (0.713 to 0.780), gated 0.141 (0.106 to 0.182), loss 0.611 (bound 0.03, within: False).
+Humidity decorrelation: secondary null-twin share 0.243 → 0.267 (drop -0.024, bound 0.1, within: False).
+

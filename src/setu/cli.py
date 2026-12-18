@@ -638,13 +638,11 @@ def build_parser() -> argparse.ArgumentParser:
                         "stuck vane")
     p.set_defaults(func=_cmd_seed)
 
+    from .study.runner import STUDIES as _STUDIES
     p = sub.add_parser(
         "study", help="calibration cross-validation, ablations, sensitivity and "
                       "seed robustness; writes results/study and results/STUDY.md")
-    p.add_argument("--only", nargs="+",
-                   choices=["calibration", "attribution", "sensitivity", "robustness",
-                            "controls", "misspecification", "hardware", "realdata",
-                            "inlet"])
+    p.add_argument("--only", nargs="+", choices=list(_STUDIES))
     p.add_argument("--render-only", action="store_true",
                    help="rebuild STUDY.md from the committed JSON, without rerunning")
     p.add_argument("--nodes", type=int, default=16)
