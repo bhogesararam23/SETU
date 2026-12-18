@@ -1,6 +1,6 @@
 id: X014
 title: Do humidity corrections hold across more real co-location datasets?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   X008 used one SPS30 dataset (Turin). With SHA-256-pinned co-location
@@ -50,5 +50,15 @@ boundaries:
   - Datasets differ in duration, concentration range and whether co-location is stated; pooled counts mix those regimes.
   - The Madrid device is a dryer-equipped hyperlocal IoT node, not an SPS30 or PMS5003; it contributes to H1/H3 only.
   - The Southampton fire event spans a few hours; it can support H2 sensor-family presence but not long-window EPA targets.
-results: []
+results: [results/study/pooled_colocation.json]
 provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/pooled_colocation.json H1_humidity_helps_majority; humidity lowers MAE on 6 of 9 RH-reporting units (fraction 0.667)"
+  H2:
+    result: supported
+    evidence: "results/study/pooled_colocation.json H2_sps_and_pms_each_helped; all five Casari SPS30 units and the Calgary PMS5003 show humidity MAE < raw"
+  H3:
+    result: supported
+    evidence: "results/study/pooled_colocation.json H3_ratio_nearer_mie; mean humidity/raw MAE ratio 0.804 is nearer Mie 0.59 than base 0.36"

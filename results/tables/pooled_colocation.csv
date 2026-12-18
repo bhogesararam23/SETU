@@ -1,0 +1,12 @@
+dataset,unit,sensor_family,hours,has_rh,mae_raw,mae_humidity
+casari_sps30_turin,sps30-1727,SPS30,1319,true,19.7647,14.8686
+casari_sps30_turin,sps30-1952,SPS30,780,true,10.2125,7.98235
+casari_sps30_turin,sps30-1953,SPS30,877,true,12.4356,8.90265
+casari_sps30_turin,sps30-1885,SPS30,1359,true,76.2866,48.4425
+casari_sps30_turin,sps30-2049,SPS30,1481,true,81.94,47.3847
+si_pms5003_calgary,pms5003-calgary,PMS5003,3027,true,4.94528,3.54279
+madrid_hyperlocal,madrid-EscuelasAguirre,hyperlocal_iot,1205,true,5.87417,5.92059
+madrid_hyperlocal,madrid-CuatroCaminos,hyperlocal_iot,1190,true,5.28158,5.37154
+madrid_hyperlocal,madrid-MobileUnit,hyperlocal_iot,1264,true,4.6513,4.79817
+pyonair_southampton_fire,PMS5003-2018062702511,PMS5003,6,false,40.9365,
+pyonair_southampton_fire,SPS030-60767820-5,SPS030,6,false,22.5676,
