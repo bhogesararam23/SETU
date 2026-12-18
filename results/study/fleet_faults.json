@@ -1,0 +1,505 @@
+{
+  "fleet": {
+    "clean_dispatches": 11,
+    "clean_ingest": {
+      "accepted": 6912,
+      "distinct_sent": 6912,
+      "sent": 6912,
+      "stored": 6912
+    },
+    "hours": 72,
+    "nodes": 8,
+    "seed": 20261010,
+    "victims": [
+      0,
+      1,
+      2
+    ]
+  },
+  "hypotheses": {
+    "H1_isolation": {
+      "holds": false,
+      "violations": [
+        [
+          "outage_flood",
+          "rajkot-00",
+          [
+            "rajkot-01"
+          ]
+        ],
+        [
+          "outage_flood",
+          "rajkot-01",
+          [
+            "rajkot-02",
+            "rajkot-06"
+          ]
+        ],
+        [
+          "outage_flood",
+          "rajkot-02",
+          [
+            "rajkot-06"
+          ]
+        ]
+      ]
+    },
+    "H2_intact_readings_within_10pct": {
+      "holds": false,
+      "max_D": 1.0,
+      "violations": [
+        [
+          "clock_skew",
+          "rajkot-00",
+          1.0
+        ],
+        [
+          "clock_skew",
+          "rajkot-01",
+          0.6667
+        ]
+      ]
+    },
+    "H3_stuck_vane_changes_nothing": {
+      "holds": true,
+      "violations": []
+    },
+    "H4_late_burst_backfills_unmarked": {
+      "applicable_placements": 1,
+      "backfilled_counts": [
+        3
+      ],
+      "holds": true,
+      "marked_late": [
+        false
+      ]
+    },
+    "H5_no_frame_lost": {
+      "holds": true,
+      "violations": []
+    },
+    "H6_detector": {
+      "false_positives": [],
+      "hits": 12,
+      "holds": true,
+      "placements": 12,
+      "recall": 1.0
+    }
+  },
+  "note": "Faults are encodings of failure modes, not observations; the detector was written beside the generator, so H6 is a regression guard. Counts are deterministic: no inferential statistic is reported.",
+  "scenarios": [
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [],
+      "fault": "reboot_loop",
+      "findings": [
+        {
+          "detail": "sequence reset 71 times; the node is restarting",
+          "fault": "reboot_loop",
+          "node": "rajkot-00"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2,
+      "victim_index": 0
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 3,
+      "disturbed_nodes": [],
+      "fault": "reboot_loop",
+      "findings": [
+        {
+          "detail": "sequence reset 71 times; the node is restarting",
+          "fault": "reboot_loop",
+          "node": "rajkot-01"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3,
+      "victim_index": 1
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [],
+      "fault": "reboot_loop",
+      "findings": [
+        {
+          "detail": "sequence reset 71 times; the node is restarting",
+          "fault": "reboot_loop",
+          "node": "rajkot-02"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2,
+      "victim_index": 2
+    },
+    {
+      "D": 1.0,
+      "added": [
+        "rajkot-00-vacuum_sweeping-20261008T2130Z"
+      ],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [
+        "rajkot-01"
+      ],
+      "fault": "outage_flood",
+      "findings": [
+        {
+          "detail": "289 frames covering 30.0 h arrived at once at 2026-10-10T18:25:30Z after a silence",
+          "fault": "outage_flood",
+          "node": "rajkot-00"
+        }
+      ],
+      "ingest": {
+        "accepted": 288,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "outage": {
+        "backfilled": [],
+        "clean_dispatches_in_window": 0,
+        "dispatches_before_burst": 2,
+        "marked_late": false,
+        "window": [
+          "2026-10-09 12:25:00+00:00",
+          "2026-10-10 12:20:00+00:00"
+        ]
+      },
+      "removed": [
+        "rajkot-00-vacuum_sweeping-20261008T2030Z"
+      ],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2,
+      "victim_index": 0
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 3,
+      "disturbed_nodes": [
+        "rajkot-02",
+        "rajkot-06"
+      ],
+      "fault": "outage_flood",
+      "findings": [
+        {
+          "detail": "289 frames covering 30.0 h arrived at once at 2026-10-10T18:25:30Z after a silence",
+          "fault": "outage_flood",
+          "node": "rajkot-01"
+        }
+      ],
+      "ingest": {
+        "accepted": 288,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "outage": {
+        "backfilled": [
+          "rajkot-01-signal_retiming-20261009T1830Z",
+          "rajkot-01-vacuum_sweeping-20261008T2130Z",
+          "rajkot-01-vacuum_sweeping-20261009T0230Z"
+        ],
+        "clean_dispatches_in_window": 1,
+        "dispatches_before_burst": 0,
+        "marked_late": false,
+        "window": [
+          "2026-10-09 12:25:00+00:00",
+          "2026-10-10 12:20:00+00:00"
+        ]
+      },
+      "removed": [],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3,
+      "victim_index": 1
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [
+        "rajkot-06"
+      ],
+      "fault": "outage_flood",
+      "findings": [
+        {
+          "detail": "289 frames covering 30.0 h arrived at once at 2026-10-10T18:25:30Z after a silence",
+          "fault": "outage_flood",
+          "node": "rajkot-02"
+        }
+      ],
+      "ingest": {
+        "accepted": 288,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "outage": {
+        "backfilled": [],
+        "clean_dispatches_in_window": 0,
+        "dispatches_before_burst": 2,
+        "marked_late": false,
+        "window": [
+          "2026-10-09 12:25:00+00:00",
+          "2026-10-10 12:20:00+00:00"
+        ]
+      },
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2,
+      "victim_index": 2
+    },
+    {
+      "D": 1.0,
+      "added": [
+        "rajkot-00-vacuum_sweeping-20261009T0230Z"
+      ],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [],
+      "fault": "clock_skew",
+      "findings": [
+        {
+          "detail": "timestamps sit 120 s off the fleet's reporting grid",
+          "fault": "clock_skew",
+          "node": "rajkot-00"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [
+        "rajkot-00-vacuum_sweeping-20261009T0330Z"
+      ],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2,
+      "victim_index": 0
+    },
+    {
+      "D": 0.6667,
+      "added": [
+        "rajkot-01-vacuum_sweeping-20261008T2030Z"
+      ],
+      "clean_dispatches": 3,
+      "disturbed_nodes": [],
+      "fault": "clock_skew",
+      "findings": [
+        {
+          "detail": "timestamps sit 120 s off the fleet's reporting grid",
+          "fault": "clock_skew",
+          "node": "rajkot-01"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [
+        "rajkot-01-vacuum_sweeping-20261008T2130Z"
+      ],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3,
+      "victim_index": 1
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [],
+      "fault": "clock_skew",
+      "findings": [
+        {
+          "detail": "timestamps sit 120 s off the fleet's reporting grid",
+          "fault": "clock_skew",
+          "node": "rajkot-02"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2,
+      "victim_index": 2
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [],
+      "fault": "stuck_vane",
+      "findings": [
+        {
+          "detail": "wind direction held at 250 deg for 6.0 h while wind was at least 0.5 m/s",
+          "fault": "stuck_vane",
+          "node": "rajkot-00"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2,
+      "victim_index": 0
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 3,
+      "disturbed_nodes": [],
+      "fault": "stuck_vane",
+      "findings": [
+        {
+          "detail": "wind direction held at 250 deg for 6.0 h while wind was at least 0.5 m/s",
+          "fault": "stuck_vane",
+          "node": "rajkot-01"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3,
+      "victim_index": 1
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [],
+      "fault": "stuck_vane",
+      "findings": [
+        {
+          "detail": "wind direction held at 250 deg for 6.0 h while wind was at least 0.5 m/s",
+          "fault": "stuck_vane",
+          "node": "rajkot-02"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 6912,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2,
+      "victim_index": 2
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [],
+      "fault": "duplicate_reorder",
+      "findings": [
+        {
+          "detail": "timestamps arrive 15.0 min behind the rest of the fleet",
+          "fault": "clock_skew",
+          "node": "rajkot-00"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 7085,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2,
+      "victim_index": 0
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 3,
+      "disturbed_nodes": [],
+      "fault": "duplicate_reorder",
+      "findings": [
+        {
+          "detail": "timestamps arrive 15.0 min behind the rest of the fleet",
+          "fault": "clock_skew",
+          "node": "rajkot-01"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 7074,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3,
+      "victim_index": 1
+    },
+    {
+      "D": 0.0,
+      "added": [],
+      "clean_dispatches": 2,
+      "disturbed_nodes": [],
+      "fault": "duplicate_reorder",
+      "findings": [
+        {
+          "detail": "timestamps arrive 15.0 min behind the rest of the fleet",
+          "fault": "clock_skew",
+          "node": "rajkot-02"
+        }
+      ],
+      "ingest": {
+        "accepted": 6912,
+        "distinct_sent": 6912,
+        "sent": 7079,
+        "stored": 6912
+      },
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2,
+      "victim_index": 2
+    }
+  ]
+}

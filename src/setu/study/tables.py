@@ -162,6 +162,15 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
              ["H4_secondary_share_drop", og["H4_humidity_decorrelation"]["drop"],
               og["H4_humidity_decorrelation"]["bound"],
               og["H4_humidity_decorrelation"]["within_bound"]]])
+    ff = results.get("fleet_faults")
+    if ff:
+        out["fleet_faults.csv"] = _csv(
+            ["fault", "victim", "victim_dispatches", "clean_dispatches", "D",
+             "other_nodes_disturbed", "frames_stored", "frames_distinct_sent", "detector_named"],
+            [[s["fault"], s["victim"], s["victim_dispatches"], s["clean_dispatches"], s["D"],
+              len(s["disturbed_nodes"]), s["ingest"]["stored"], s["ingest"]["distinct_sent"],
+              ";".join(sorted({f["fault"] for f in s["findings"] if f["node"] == s["victim"]}))]
+             for s in ff["scenarios"]])
     rd = results.get("realdata")
     if rd:
         out["realdata_sensors.csv"] = _csv(

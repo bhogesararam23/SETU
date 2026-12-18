@@ -32,7 +32,7 @@ from . import (
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",
            "ood_gate", "drift_monitor", "multi_seed", "forecast_honesty",
-           "pooled_colocation")
+           "pooled_colocation", "fleet_faults")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -140,6 +140,10 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
     if "pooled_colocation" in which:
         stage("pooled co-location datasets")
         out["pooled_colocation"] = pooled_colocation.run()
+    if "fleet_faults" in which:
+        stage("fleet fault effects")
+        from . import fleet_faults
+        out["fleet_faults"] = fleet_faults.run(hourly, site)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -623,6 +627,42 @@ def render(r: dict[str, object]) -> str:
             f"{h2['within_bound']}; H3 mean humidity/raw "
             f"{_f(h3['mean_humidity_over_raw'], 3)} nearer Mie "
             f"{h3['mie_ratio']}: {h3['within_bound']}.")
+        add("")
+
+    if "fleet_faults" in r:
+        d = r["fleet_faults"]
+        f = d["fleet"]
+        add("## 15. What fleet faults do to the live cycle")
+        add("")
+        add(f"Registered as X015. {f['nodes']} simulated nodes, {f['hours']} h, a clean run "
+            f"({f['clean_dispatches']} dispatches) against single-fault scenarios on victim "
+            f"nodes {f['victims']}. The three placements per fault are replicates of the "
+            "scenario, not a sample; every count is deterministic, so no statistic is reported.")
+        add("")
+        add("| Fault | Victim | Victim dispatches (clean) | D | Other nodes disturbed | Frames stored / distinct sent | Detector named |")
+        add("| --- | --- | --- | --- | --- | --- | --- |")
+        for s_ in d["scenarios"]:
+            named = ", ".join(sorted({x["fault"] for x in s_["findings"] if x["node"] == s_["victim"]})) or "none"
+            add(f"| {s_['fault']} | {s_['victim']} | {s_['victim_dispatches']} ({s_['clean_dispatches']}) | "
+                f"{s_['D']:.2f} | {', '.join(s_['disturbed_nodes']) or 'none'} | "
+                f"{s_['ingest']['stored']} / {s_['ingest']['distinct_sent']} | {named} |")
+        add("")
+        h = d["hypotheses"]
+        add(f"- Isolation (H1): {'holds' if h['H1_isolation']['holds'] else 'FAILS'} "
+            f"{h['H1_isolation']['violations'] or ''}")
+        add(f"- Readings-intact faults within 10% (H2): "
+            f"{'holds' if h['H2_intact_readings_within_10pct']['holds'] else 'FAILS'}; "
+            f"largest D {h['H2_intact_readings_within_10pct']['max_D']:.2f}")
+        add(f"- Frozen vane changes nothing (H3): {'holds' if h['H3_stuck_vane_changes_nothing']['holds'] else 'FAILS'}")
+        o = h["H4_late_burst_backfills_unmarked"]
+        add(f"- Late burst backfills unmarked dispatches (H4): {'yes' if o['holds'] else 'no'} "
+            f"({o['applicable_placements']} applicable placements; backfilled {o['backfilled_counts']}; "
+            f"marked late {o['marked_late']})")
+        add(f"- No frame lost (H5): {'holds' if h['H5_no_frame_lost']['holds'] else 'FAILS'}")
+        det = h["H6_detector"]
+        add(f"- Detector (H6): recall {det['recall']:.2f} over {det['placements']} placements, "
+            f"{len(det['false_positives'])} false positive(s) {det['false_positives'] or ''}. "
+            "The detector was written beside the generator, so this is a regression guard.")
         add("")
 
     return "\n".join(L) + "\n"

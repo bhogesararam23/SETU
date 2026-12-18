@@ -192,3 +192,38 @@ def test_cli_seed_faults_then_doctor_shows_them(monkeypatch, tmp_path, capsys):
     assert "[warn] fleet_faults" in out
     for name in ("reboot_loop", "outage_flood", "clock_skew", "stuck_vane"):
         assert name in out
+
+
+def test_duplicate_reorder_repeats_a_share_of_frames_and_shuffles_delivery(background):
+    clean = _docs(background, hours=12, nodes=1)
+    noisy = _docs(background, hours=12, nodes=1, faults={0: "duplicate_reorder"})
+    key = lambda d: (d["node"], d["seq"], d["ts"])      # noqa: E731
+    assert {key(d) for d in noisy} == {key(d) for d in clean}      # nothing invented, nothing lost
+    extra = len(noisy) - len(clean)
+    assert 0.1 * len(clean) < extra < 0.3 * len(clean)
+    assert [key(d) for d in noisy] != sorted(key(d) for d in noisy)  # delivery order is shuffled
+
+
+def test_duplicate_reorder_does_not_change_another_nodes_frames(background):
+    clean = _docs(background, hours=6, nodes=2)
+    mixed = _docs(background, hours=6, nodes=2, faults={0: "duplicate_reorder"})
+    other = lambda ds: [d for d in ds if d["node"].endswith("-01")]    # noqa: E731
+    assert other(clean) == other(mixed)
+
+
+def test_the_default_fault_plan_is_unchanged_and_excludes_it():
+    assert simulate.fault_plan(8) == {0: "reboot_loop", 1: "outage_flood",
+                                      2: "clock_skew", 3: "stuck_vane"}
+    assert "duplicate_reorder" in simulate.GENERATOR_FAULTS
+    assert "duplicate_reorder" not in simulate.FAULT_NAMES
+
+
+def test_a_duplicated_frame_is_stored_once(background):
+    from setu.field.store import Store
+    docs = _docs(background, hours=3, nodes=1, faults={0: "duplicate_reorder"})
+    store = Store(":memory:")
+    accepted = sum(store.add_frame(parse_frame(d, pd.Timestamp(d["ts"]).to_pydatetime()
+                                               + timedelta(minutes=1)))
+                   for d in docs)
+    distinct = len({(d["node"], d["seq"], d["ts"]) for d in docs})
+    assert accepted == distinct < len(docs)

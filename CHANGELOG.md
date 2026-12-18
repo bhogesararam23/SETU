@@ -3,6 +3,20 @@
 Notable changes, newest first. The version in `pyproject.toml` is the one the
 container image and the service report.
 
+## 0.6.1 - fleet fault effects
+
+- **Fleet fault effects (X015),** registered before any study code existed. One
+  simulated fleet through the real ingest and cycle path, clean against a single
+  fault on a single victim. A frozen vane, a reboot loop and duplicated, reordered
+  frames change no dispatch and lose no frame; a -8 minute clock skew moves a
+  dispatch by an hour (H2 falsified); an outage followed by a late burst changes
+  healthy nodes' dispatches and issues unmarked backfilled ones (H1 falsified, H4
+  supported). The detector names all 12 injected placements with no false
+  positive, and misnames duplicated, reordered frames as clock skew.
+- **Duplicated and reordered frames** added to the fleet fault generator (not in
+  the default `seed --faults` plan, which stays on the four detectable faults).
+- Closes #20.
+
 ## 0.6.0 - honesty gates, co-location pool, reproduce
 
 - **Null-twin OOD gate (X010).** Class-conditional Mahalanobis gate (default off)
