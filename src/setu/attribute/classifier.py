@@ -155,7 +155,9 @@ class SourceClassifier:
                  blend: float = PRIOR_BLEND, random_state: int = 20261010,
                  c_param: float = 1.0,
                  classes: Sequence[str] | None = None,
-                 reject_labels: Sequence[str] = ()):
+                 reject_labels: Sequence[str] = (),
+                 ood_gate: bool = False,
+                 ood_percentile: float = 99.0):
         """`classes` restricts the fitted label set.
 
         A short run over few nodes may never contain a rare source - a
@@ -174,9 +176,18 @@ class SourceClassifier:
         which is exactly the confabulation the twin's labeller went out of its
         way to avoid, and the shares it reports stop describing the city and
         start describing its own forced choices.
+
+        `ood_gate` (default off) adds a class-conditional Mahalanobis check on
+        the standardised features: after the usual posterior gate, a named
+        source is kept only when the hour sits inside that class's training
+        cloud at the registered percentile. Hours that win on humidity alone
+        or sit between classes are declined. The threshold is fitted on the
+        training rows of each class; it is not a field false-alarm rate.
         """
         if not 0.0 <= blend <= 1.0:
             raise ConfigError("blend must be in [0, 1]")
+        if not 50.0 <= ood_percentile < 100.0:
+            raise ConfigError("ood_percentile must be in [50, 100)")
         available = set(signatures)
         chosen = tuple(sorted(classes)) if classes is not None else tuple(sorted(available))
         missing = set(chosen) - available
@@ -200,9 +211,13 @@ class SourceClassifier:
         self.blend = blend
         self.random_state = random_state
         self.c_param = c_param
+        self.ood_gate = bool(ood_gate)
+        self.ood_percentile = float(ood_percentile)
         self._model: LogisticRegression | None = None
         self._mu: np.ndarray | None = None
         self._sd: np.ndarray | None = None
+        # Per fitted class: mean, precision (inv cov), squared-Mahalanobis threshold.
+        self._ood: dict[str, tuple[np.ndarray, np.ndarray, float]] = {}
 
     # -- fit ---------------------------------------------------------------
     def fit(self, features: pd.DataFrame, labels: pd.Series) -> "SourceClassifier":
@@ -238,9 +253,53 @@ class SourceClassifier:
         # thread schedule. Those tiny posterior changes cross hard response
         # gates and move integer dispatch counts. Keep this scientific decision
         # boundary single-threaded so an identical input yields identical labels.
+        Z = (X - self._mu) / self._sd
         with threadpool_limits(limits=1):
-            self._model.fit((X - self._mu) / self._sd, y)
+            self._model.fit(Z, y)
+        self._ood = {}
+        if self.ood_gate:
+            self._ood = self._fit_ood_clouds(Z, y)
         return self
+
+    def _fit_ood_clouds(self, Z: np.ndarray, y: np.ndarray
+                        ) -> dict[str, tuple[np.ndarray, np.ndarray, float]]:
+        """Class-conditional Mahalanobis clouds on the training rows.
+
+        A shared global cloud would leave null-twin background hours inside the
+        support (they look like training background). Conditioning on the
+        predicted class catches hours that win a source label while sitting
+        outside that source's own training cloud.
+        """
+        out: dict[str, tuple[np.ndarray, np.ndarray, float]] = {}
+        n_feat = Z.shape[1]
+        for label in self.fitted_classes:
+            rows = Z[y == label]
+            if len(rows) < n_feat + 2:
+                continue
+            mu = rows.mean(axis=0)
+            centred = rows - mu
+            cov = (centred.T @ centred) / max(len(rows) - 1, 1)
+            cov = cov + 1e-4 * np.eye(n_feat)
+            try:
+                precision = np.linalg.inv(cov)
+            except np.linalg.LinAlgError:
+                precision = np.linalg.pinv(cov)
+            d2 = np.einsum("ij,jk,ik->i", centred, precision, centred)
+            thr = float(np.percentile(d2, self.ood_percentile))
+            out[str(label)] = (mu, precision, thr)
+        return out
+
+    def mahalanobis2(self, features: pd.DataFrame, label: str) -> np.ndarray:
+        """Squared Mahalanobis distance of each row to a fitted class cloud."""
+        if self._model is None or self._mu is None or self._sd is None:
+            raise ConfigError("call fit() first")
+        if label not in self._ood:
+            raise ConfigError(f"no OOD cloud for class {label!r}")
+        X = features.loc[:, list(ATTR_FEATURES)].astype(float).to_numpy()
+        Z = (np.nan_to_num(X, nan=0.0) - self._mu) / self._sd
+        mu, precision, _ = self._ood[label]
+        centred = Z - mu
+        return np.einsum("ij,jk,ik->i", centred, precision, centred)
 
     def _align(self, features: pd.DataFrame, labels: pd.Series
                ) -> tuple[np.ndarray, np.ndarray]:
@@ -292,8 +351,12 @@ class SourceClassifier:
     def attribute(self, features: pd.DataFrame, node: str,
                   min_posterior: float = 0.45) -> list[Attribution]:
         post = self.posterior(features)
+        ood_d2: dict[str, np.ndarray] = {}
+        if self.ood_gate and self._ood:
+            for label in self._ood:
+                ood_d2[label] = self.mahalanobis2(features, label)
         out: list[Attribution] = []
-        for at, row in post.iterrows():
+        for i, (at, row) in enumerate(post.iterrows()):
             top = str(row["top"])
             # The posterior dict keeps the reject mass, so the evidence pack
             # shows why the hour was declined rather than only that it was.
@@ -307,6 +370,14 @@ class SourceClassifier:
             conf = float(row[top])
             is_actionable = bool(self.actionable[self.classes.index(top)])
             clear = conf >= min_posterior
+            if clear and self.ood_gate:
+                cloud = self._ood.get(top)
+                if cloud is None:
+                    clear = False
+                else:
+                    _, _, thr = cloud
+                    if float(ood_d2[top][i]) > thr:
+                        clear = False
             out.append(Attribution(
                 at=at, node=node,
                 posterior=spread,
