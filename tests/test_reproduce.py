@@ -267,8 +267,8 @@ def test_full_reproduce_fails_when_committed_payload_is_missing(tmp_path):
 
 def test_full_reproduce_stops_on_verify_failure(tmp_path, monkeypatch):
     """A moved dispatch count must abort before experiments/references run."""
-    from setu import reproduce as repro
     import setu.pipeline as pipeline
+    from setu import reproduce as repro
 
     path = tmp_path / "validation.json"
     path.write_text(json.dumps(base_payload()), encoding="utf-8")
@@ -282,10 +282,10 @@ def test_full_reproduce_stops_on_verify_failure(tmp_path, monkeypatch):
 
 
 def test_full_reproduce_runs_all_gates_when_verify_matches(tmp_path, monkeypatch):
-    from setu import reproduce as repro
-    import setu.pipeline as pipeline
     import setu.experiments as experiments
+    import setu.pipeline as pipeline
     import setu.references as references
+    from setu import reproduce as repro
     from setu.study import evidence_map, figures, tables
     from setu.study import runner as study_runner
 
