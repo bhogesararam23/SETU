@@ -113,15 +113,20 @@ zero-gain result rather than hiding it.
 
 ## 5. A calibration does not survive a season
 
-On the 92-day run, most of the grid tripped its drift monitor within the
-evaluation window. The calibration was fitted on the monsoon and scored on the
-post-monsoon period, and the residual relationship moved with it.
+On the 92-day run, absolute post-fit residuals tripped the drift monitor on
+every live node: the calibration was fitted on the monsoon and scored on the
+post-monsoon period, and the residual relationship moved with it. That common-
+mode walk is a real operational finding (recalibration is periodic, not
+one-off), but it is not the same as the twin's injected per-node gain drift.
 
-That is a real operational finding, not a bug to be tuned away: recalibration is
-periodic, not one-off. The cost stays manageable because only the co-location
-step needs a vehicle — one reference visit refreshes every node transferred from
-it, which is the practical argument for pair-based transfer over fitting each node
-independently.
+X011 searched a registered CUSUM grid on absolute and peer-relative residuals
+against those gain-drift labels over five seeds. No setting reached mean
+sensitivity ≥ 0.75 and specificity ≥ 0.90: seasonal and transfer error still
+look like drift on clean nodes. The pipeline now monitors peer-relative
+residuals (node residual minus the cross-sectional median) at the selected
+setting; the committed run quarantines fewer than all live nodes, and a
+synthetic clean residual does not quarantine. The cost of co-location stays
+manageable because one reference visit refreshes every node transferred from it.
 
 ## 6. Interval coverage is under-nominal
 
