@@ -1,0 +1,51 @@
+id: X015
+title: What do fleet faults do to the live cycle's dispatches, and does the fault detector find them?
+status: preregistered
+registration: prospective
+question: >-
+  The live path (ingest, store, hourly aggregation, cycle, dispatches) has been
+  exercised end to end with a clean simulated fleet and, since the fault generator
+  and detector were added, with four injected faults (reboot loop, outage then
+  batch flood, clock skew, stuck wind vane). Nothing has measured what a fault
+  changes in the dispatches against an identical clean run, whether a faulty node
+  disturbs its healthy neighbours (the cycle harmonises each node's gain to the
+  network median), what a late burst does, or how the detector does on faults it
+  was not written beside. A fifth fault, duplicated and reordered frames, is
+  added for this study.
+hypotheses:
+  - id: H1
+    statement: A fault on one node leaves the dispatches of the other seven nodes unchanged in every scenario.
+    falsified_if: In any single-fault scenario, the set of dispatch ids on any non-victim node differs from the clean run's at the final cycle.
+  - id: H2
+    statement: Faults that leave the readings intact (clock skew of -8 minutes, duplicated and reordered frames, a reboot loop that restarts seq) change the victim's dispatches by at most 10% of its clean count.
+    falsified_if: For any of those three faults and any of the three victim nodes, D (defined in analysis) exceeds 0.10.
+  - id: H3
+    statement: A frozen wind direction changes no dispatch, because no attribution feature or gate uses wind direction.
+    falsified_if: Any dispatch id on the victim differs from the clean run's in any of the three victim placements.
+  - id: H4
+    statement: After a 24 h outage, the burst of late frames makes the cycle create dispatches whose trigger time is more than 6 h older than the cycle time, and the store does not mark them as late.
+    falsified_if: In every victim placement for which the clean run has at least one dispatch inside the outage window, no such backfilled dispatch appears after the burst, or the store marks them.
+  - id: H5
+    statement: No non-duplicate frame is lost at ingest in any scenario; duplicated frames are counted as duplicates, not stored twice.
+    falsified_if: The count of stored frames differs from the count of distinct frames sent in any scenario.
+  - id: H6
+    statement: The fault detector names each of the four detectable faults on exactly the victim node, and names nothing on the clean run or on healthy nodes.
+    falsified_if: Recall over the 12 detectable-fault placements (4 faults, 3 victims) is below 1.0, or any finding is raised on a healthy node or on the clean run.
+unit_of_inference: fault scenario (one fault, one victim node, one fleet); three victim placements per fault are replicates of the scenario, not samples of a population
+analysis:
+  fleet: 8 simulated nodes from the twin over the committed offline snapshot, 72 hours at five-minute cadence, the final cycle at the end of the window; a clean run is the reference
+  scenarios: clean; reboot_loop, outage_flood, clock_skew, stuck_vane, duplicate_reorder; each applied to a single victim, node index 0, 1 or 2
+  faults: as in setu.field.simulate (reboot every 12 frames; 24 h outage withheld and sent as a burst after the window; clock offset -8 minutes; wind direction fixed at 250 degrees), plus duplicate_reorder = each frame duplicated with probability 0.2 and frames delivered in shuffled order within windows of 12 frames, seeded
+  D: the size of the symmetric difference between the victim's dispatch-id set in the scenario and in the clean run, divided by the larger of 1 and the victim's clean dispatch count
+  cycles: for outage_flood a cycle is run both before the burst arrives and after it; all other scenarios are run once, after all frames have arrived
+  test: none; every count is deterministic given the fleet, the seed and the victim, so no interval or p-value is reported
+  correction: not applicable
+inputs:
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only fleet_faults
+boundaries:
+  - "The faults are my encodings of failure modes, not observations from real nodes. A real reboot loop, outage or vane failure has shapes these do not, and the study says nothing about their frequency."
+  - The fault detector's thresholds were written alongside the fault generator, so detecting the generator's own faults is an optimistic test of the detector. H6 is a regression guard, not evidence that it works on real nodes.
+  - One fleet of eight nodes, one 72-hour window and one seed; the three victim placements are replicates of the scenario, so no inferential statistic is reported and none should be inferred.
+  - Dispatch sets are compared at one provisional-calibration setting with no reference series; a node with a reference series would be calibrated differently and could react differently.
+  - Does not estimate the operational cost of a late or missing dispatch, only whether one is created.
