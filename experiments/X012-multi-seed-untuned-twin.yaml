@@ -1,6 +1,6 @@
 id: X012
 title: Do headline metrics hold over ten twin seeds, and what does the untuned twin do?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   X004 used five seeds. With at least ten twin seeds, do the bootstrap intervals
@@ -51,5 +51,18 @@ boundaries:
   - Replicates differ only in the twin's randomness; the weather is the same snapshot every time.
   - The untuned rates are the pre-apportionment defaults from repository history, not a field estimate of Rajkot.
   - Does not estimate how a real fleet would differ from either twin.
-results: []
+results: [results/study/multi_seed.json]
 provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/multi_seed.json H1_attribution_above_chance; tuned attribution accuracy 0.595 (0.564 to 0.631) over 10 seeds, above chance 0.20"
+  H2:
+    result: supported
+    evidence: "results/study/multi_seed.json H2_calibration_helps_every_seed; calibration_mae_after < calibration_mae_before in all 10 seeds"
+  H3:
+    result: supported
+    evidence: "results/study/multi_seed.json H3_untuned_shares_outside_band; road_dust mean share 0.644 and traffic_combustion 0.012 sit outside published bands"
+  H4:
+    result: falsified
+    evidence: "results/study/multi_seed.json H4_attribution_close_tuned_vs_untuned; abs mean difference 0.086 (tuned 0.595, untuned 0.509) exceeds the registered 0.05"
