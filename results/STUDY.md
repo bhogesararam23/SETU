@@ -257,3 +257,10 @@ Gated named share 0.029 (within bound: True); gated coarse dispatches 29 (within
 ID accuracy via attribute(): ungated 0.752 (0.713 to 0.780), gated 0.141 (0.106 to 0.182), loss 0.611 (bound 0.03, within: False).
 Humidity decorrelation: secondary null-twin share 0.243 → 0.267 (drop -0.024, bound 0.1, within: False).
 
+## 11. Can the drift monitor separate twin gain-drift from clean nodes?
+
+Registered as X011. Grid of 144 settings over modes absolute, peer, 5 twin seeds. Settings meeting sens≥0.75 and spec≥0.90: 0.
+
+Selected: mode peer, allowance 0.5, interval 20.0, warm_up 336, min_alarms 2; mean sens 0.467, mean spec 0.542, mean TTD 395.875 h.
+H1 within bound: False; H2 TTD within bound: False; H3 synthetic clean within bound: True.
+
