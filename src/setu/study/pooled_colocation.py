@@ -31,7 +31,7 @@ def _casari_units(directory: Path | None) -> list[dict[str, object]]:
         raw = frame["pm25"].to_numpy()
         ref = frame["ref"].to_numpy()
         rh = frame["rh"].to_numpy()
-        humid = raw / growth_factor(pd.Series(rh), HUMIDITY_B).to_numpy()
+        humid = raw / np.asarray(growth_factor(pd.Series(rh), HUMIDITY_B), dtype=float)
         out.append({
             "dataset": "casari_sps30_turin",
             "unit": f"sps30-{sid}",
@@ -51,7 +51,7 @@ def _si_pms_units(directory: Path | None) -> list[dict[str, object]]:
     raw = df["PM_Sesnor"].to_numpy(dtype=float)
     ref = df["PM_AirShed"].to_numpy(dtype=float)
     rh = df["RH_Sensor"].to_numpy(dtype=float)
-    humid = raw / growth_factor(pd.Series(rh), HUMIDITY_B).to_numpy()
+    humid = raw / np.asarray(growth_factor(pd.Series(rh), HUMIDITY_B), dtype=float)
     return [{
         "dataset": "si_pms5003_calgary",
         "unit": "pms5003-calgary",
@@ -74,7 +74,7 @@ def _madrid_units(directory: Path | None) -> list[dict[str, object]]:
         rh = df[rh_col].to_numpy(dtype=float)
         # RH may be fraction or percent; Madrid ambient is percent (0–100).
         rh_pct = np.where(rh <= 1.5, rh * 100.0, rh)
-        humid = raw / growth_factor(pd.Series(rh_pct), HUMIDITY_B).to_numpy()
+        humid = raw / np.asarray(growth_factor(pd.Series(rh_pct), HUMIDITY_B), dtype=float)
         site = name.replace(".csv", "")
         out.append({
             "dataset": "madrid_hyperlocal",
