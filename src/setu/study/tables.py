@@ -206,6 +206,22 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
               fh["H2_skill_vs_diurnal_positive"]["within_bound"]],
              ["H3_coverage_near_nominal",
               fh["H3_coverage_near_nominal"]["within_bound"]]])
+    pc = results.get("pooled_colocation")
+    if pc:
+        out["pooled_colocation.csv"] = _csv(
+            ["dataset", "unit", "sensor_family", "hours", "has_rh",
+             "mae_raw", "mae_humidity"],
+            [[u["dataset"], u["unit"], u["sensor_family"], u["hours"],
+              u["has_rh"], u["mae_raw"], u.get("mae_humidity")]
+             for u in pc["units"]])
+        out["pooled_colocation_bounds.csv"] = _csv(
+            ["hypothesis", "within_bound"],
+            [["H1_humidity_helps_majority",
+              pc["H1_humidity_helps_majority"]["within_bound"]],
+             ["H2_sps_and_pms_each_helped",
+              pc["H2_sps_and_pms_each_helped"]["within_bound"]],
+             ["H3_ratio_nearer_mie",
+              pc["H3_ratio_nearer_mie"]["within_bound"]]])
     return out
 
 
