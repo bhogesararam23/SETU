@@ -178,6 +178,12 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
         rows += [[v["fault"], "variant", json.dumps(v["params"], sort_keys=True), ";".join(v["named"]), v["victim"]]
                  for v in dr["variants"]]
         out["detector_robustness.csv"] = _csv(["fault", "set", "parameters", "named_on_victim", "victim"], rows)
+    am = results.get("arrival_model")
+    if am:
+        out["arrival_model_skew.csv"] = _csv(
+            ["skew_minutes", "frames_sent", "frames_stored", "stored_fraction", "named_on_victim"],
+            [[r["skew_minutes"], r["sent"], r["stored"], r["stored_fraction"], ";".join(r["named"])]
+             for r in am["skew"]])
     rd = results.get("realdata")
     if rd:
         out["realdata_sensors.csv"] = _csv(
