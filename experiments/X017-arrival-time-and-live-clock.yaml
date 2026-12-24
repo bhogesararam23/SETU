@@ -1,0 +1,44 @@
+id: X017
+title: With arrival time independent of the node's clock and a live server clock, is a clock-skewed node detected, or does it vanish?
+status: preregistered
+registration: prospective
+question: >-
+  X015 and X016 derived each frame's simulated arrival time from the node's own
+  timestamp, and parsed every frame against the clock at the end of the replay.
+  Together these hide two things. A skewed node's arrival lag never shifted, so
+  every skew was found through the cadence-phase signal alone and a skew of three
+  cadence steps was missed. And a live server rejects any frame stamped more than
+  ten minutes ahead of its own clock, so a node running far enough ahead is refused
+  at the door and nothing is stored to detect. Drawing arrival time from true time
+  and parsing each frame against its own arrival time, what does the detector do
+  with skewed nodes, and does the correction of X016 still hold?
+hypotheses:
+  - id: H1
+    statement: With arrival time taken from true time, the lag signal alone detects a clock skew of -4, -12, +8 and +15 minutes whose frames are stored, so the +15 minute skew missed in X016 is named when the ingest accepts enough of its frames.
+    falsified_if: Any of the four skews that has at least 50 stored frames is not named clock_skew on the victim.
+  - id: H2
+    statement: With the live clock, a node running 15 minutes ahead has fewer than 10% of its frames stored, so there is nothing stored for the detector to name, while a node running 8 minutes ahead has at least 99% stored.
+    falsified_if: The +15 minute node stores 10% or more of its frames, or the +8 minute node stores less than 99%.
+  - id: H3
+    statement: Under the new arrival model the 10th-percentile lag signal still names none of the three duplicate_reorder victims, and the median lag signal names at least two of the three as clock_skew.
+    falsified_if: The 10th-percentile signal names any duplicate_reorder victim, or the median signal names fewer than two.
+  - id: H4
+    statement: At the X015 fault parameters under the new arrival model the detector still names all four detectable faults on the right victim (12 of 12 placements), and raises no finding on a healthy node or on the clean run in any scenario of this study.
+    falsified_if: Recall is below 12 of 12, or any finding is raised on a healthy node or on the clean run.
+unit_of_inference: fault scenario (one fault variant, one victim node, one fleet); counts are deterministic, so no interval or p-value is reported
+analysis:
+  fleet: as X015 and X016 - 8 simulated nodes, 72 hours, the offline snapshot, seed 20261010; victim node index 0 for skew variants and indices 0, 1 and 2 for the X015 parameters
+  arrival_model: a frame's received_at is its true (unskewed) emission time plus 30 seconds; a frame older than a later-emitted one already seen from the same node arrives when that later frame did (held-buffer flush), as before, but ordered by true time
+  live_clock: each frame is parsed against its own received_at, as a running server would, instead of against the end of the replay
+  variants: clock_skew with skew_minutes of -4, -12, +8 and +15; duplicate_reorder on indices 0, 1, 2; the four detectable faults at the X015 parameters on indices 0, 1, 2; a clean run
+  detector: faults.detect with the default 10th-percentile lag (LAG_QUANTILE) and, for H3 only, with lag_quantile 0.5
+  preserved: X015 and X016 keep their original arrival model behind a parameter and reproduce byte-identically
+  test: none; counts only
+inputs:
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only arrival_model
+boundaries:
+  - The arrival model (true time plus 30 seconds, held frames flushed with the newest frame) is still an assumption about how a link behaves; real delays vary.
+  - The generator, the detector and the study share an author, so detection counts are regression results and say nothing about real nodes.
+  - One fleet, one window and one seed; placements on indices 0, 1 and 2 are replicates, not a sample.
+  - The ingest's ten-minute future limit and seven-day past limit are the code's current constants; the study reports what they do and does not say what they should be.
