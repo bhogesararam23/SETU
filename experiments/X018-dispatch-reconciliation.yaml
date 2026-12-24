@@ -1,0 +1,48 @@
+id: X018
+title: Does reconciling dispatches when late data arrive fix the outage failure without changing anything else?
+status: preregistered
+registration: prospective
+question: >-
+  X015 found that dispatches are append-only. A cycle run while a faulty node's
+  data were missing can issue a dispatch (on a healthy node) at the wrong hour;
+  after the late burst arrives, the corrected dispatch is blocked by the dwell guard
+  and the wrong one is never retracted. Dispatches for events more than six hours old
+  are also created with nothing marking them late. Three changes are proposed: a
+  dispatch whose trigger is older than 6 hours when it is created is flagged late and
+  not queued for notification; a pending dispatch from an earlier cycle is superseded
+  (kept, marked, with an audit event) when a later cycle's replay produces a different
+  dispatch for the same node and lever inside the dwell; and a dispatch a human has
+  approved is never superseded. Does that bring the outage scenario back to the clean
+  run, and does it leave every other scenario alone?
+hypotheses:
+  - id: H1
+    statement: After the late burst, the set of non-superseded dispatch ids on every healthy node equals the clean run's, in all three outage victim placements.
+    falsified_if: In any of the three placements any healthy node's non-superseded dispatch ids differ from the clean run's.
+  - id: H2
+    statement: Superseded dispatches are kept, not deleted, and each has a status of superseded, a link to its replacement, and an audit event; the number superseded equals the number of dispatch ids that the earlier cycle issued and the clean run lacks.
+    falsified_if: Any dispatch is missing from the store that an earlier cycle created, or a superseded dispatch lacks the link or the audit event, or the count differs.
+  - id: H3
+    statement: Every dispatch created more than 6 hours after its trigger time carries a late flag in its evidence and has no notification queued; no dispatch created within 6 hours does.
+    falsified_if: Any such backfilled dispatch lacks the flag or has a queued notification, or any timely dispatch carries the flag.
+  - id: H4
+    statement: In the 15 single-cycle scenarios of X015 (every fault except the outage's two-cycle path, and the clean run) no dispatch id changes, because no earlier cycle exists to reconcile against.
+    falsified_if: Any dispatch id in any of those scenarios differs from the id set X015 committed.
+  - id: H5
+    statement: A dispatch a human has approved is never superseded. When a later cycle produces a different dispatch for the same node and lever inside the dwell, the approved one stays approved and no second dispatch is created.
+    falsified_if: The approved dispatch's status changes, or a second dispatch for that node and lever is created inside the dwell.
+unit_of_inference: fault scenario (the X015 fleet, one fault, one victim node, three placements for the outage); counts are deterministic, so no interval or p-value is reported
+analysis:
+  fleet: as X015 - 8 simulated nodes, 72 hours, offline snapshot, seed 20261010, the arrival model X015 used, victims 0, 1 and 2
+  late_after_hours: 6, applied at creation to the gap between the cycle's time and the dispatch's trigger time
+  supersede_rule: only a dispatch with status pending, created by an earlier cycle, for the same node and lever within the dwell, whose id differs from the one the current replay produces; the old one gets status superseded, the replacement's id in its payload, and an audit event; nothing is deleted
+  h5_scenario: a mechanism test on the outage placement for victim 0 - approve the healthy node's dispatch after the first cycle, then run the second
+  comparisons: dispatch id sets against the clean run and against the committed results/study/fleet_faults.json
+  test: none; counts only
+inputs:
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only reconciliation
+boundaries:
+  - "Only the outage path involves two cycles; the study cannot say how the rule behaves when the background data or the attribution model change between cycles, which could make a pending dispatch flap between created and superseded."
+  - A superseded dispatch has not been acted on by a human by construction; if a crew has already been sent on an unapproved dispatch (outside this system) the rule cannot know.
+  - The six-hour threshold is a configured default, not a measured operational limit.
+  - One fleet, one window and one seed; the three outage placements are replicates, not a sample. The generator, cycle and study share an author, so results are regression results.
