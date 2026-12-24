@@ -83,17 +83,6 @@ def run(hourly: pd.DataFrame, site, *, nodes: int = 8, hours: int = 72,
             _cycle(store, state, now)
             t1_ids = {d["id"] for d in store.dispatches(limit=1000)}
 
-            approved_id = None
-            if v == victims[0]:
-                # H5: a human approves a healthy node's dispatch that is about to be
-                # contradicted by the corrected data.
-                for d in store.dispatches(limit=1000):
-                    if d["node"] != victim and d["id"] not in clean_all and d["status"] == "pending":
-                        approved_id = d["id"]
-                        store.sign_off(approved_id, "officer", "approved", "crew sent")
-                        h5 = {"approved": approved_id, "node": d["node"], "lever": d["lever"]}
-                        break
-
             ff.ingest(store, docs, now)
             runner = _cycle(store, state, now)
             live = _live(store)
@@ -107,16 +96,13 @@ def run(hourly: pd.DataFrame, site, *, nodes: int = 8, hours: int = 72,
                 "victim": victim, "disturbed_nodes": disturbed,
                 "t1_dispatches": len(t1_ids), "t1_not_in_clean": sorted(expected),
                 "superseded": sorted(d["id"] for d in superseded),
+                # Issued from incomplete data, absent from the clean run, and never
+                # replaced: the corrected data produce no dispatch for them at all.
+                "unreplaced": sorted(expected - {d["id"] for d in superseded}),
                 "superseded_have_link": all(d["evidence"].get("superseded_by") for d in superseded),
                 "audit_events": len(audit),
                 "t1_ids_missing_afterwards": sorted(t1_ids - {d["id"] for d in all_rows}),
                 "summary_superseded": runner._superseded})
-            if v == victims[0] and approved_id:
-                row = store.dispatch(approved_id)
-                same = [d for d in all_rows if d["node"] == h5["node"] and d["lever"] == h5["lever"]
-                        and abs(pd.Timestamp(d["dispatched_at"]) - pd.Timestamp(row["dispatched_at"]))
-                        < pd.Timedelta(minutes=90) and d["id"] != approved_id]
-                h5.update(status_after=row["status"], second_dispatches_in_dwell=[d["id"] for d in same])
             # H3: every dispatch's lateness against the predicate, and its notifications
             queued = {r["dispatch_id"] for r in store.due_outbox(now + FAR, limit=10000)}
             for d in all_rows:
@@ -125,6 +111,32 @@ def run(hourly: pd.DataFrame, site, *, nodes: int = 8, hours: int = 72,
                 late_checks.append({"id": d["id"], "age_hours": round(age, 2),
                                     "late_by_rule": age > LATE_HOURS, "flagged": flagged,
                                     "notification_queued": d["id"] in queued})
+
+        # H5, on its own store so the approval cannot colour the placements above:
+        # approve a healthy node's first-cycle dispatch that the corrected data contradict.
+        victim0 = node_name(victims[0])
+        docs0 = docs_for({victims[0]: "outage_flood"})
+        own0 = [d for d in docs0 if d["node"] == victim0]
+        times0 = [pd.Timestamp(d["ts"]) for d in own0]
+        back0 = next((i for i in range(1, len(times0)) if times0[i] < times0[i - 1]), None)
+        burst0 = {(d["node"], d["seq"], d["ts"]) for d in own0[back0:]}
+        store5 = Store(":memory:")
+        ff.ingest(store5, [d for d in docs0 if (d["node"], d["seq"], d["ts"]) not in burst0], now)
+        _cycle(store5, state, now)
+        for d in store5.dispatches(limit=1000):
+            if d["node"] != victim0 and d["id"] not in clean_all and d["status"] == "pending":
+                h5 = {"approved": d["id"], "node": d["node"], "lever": d["lever"]}
+                store5.sign_off(d["id"], "officer", "approved", "crew sent")
+                break
+        ff.ingest(store5, docs0, now)
+        _cycle(store5, state, now)
+        if h5:
+            row = store5.dispatch(h5["approved"])
+            same = [d for d in store5.dispatches(limit=1000)
+                    if d["node"] == h5["node"] and d["lever"] == h5["lever"] and d["id"] != h5["approved"]
+                    and abs(pd.Timestamp(d["dispatched_at"]) - pd.Timestamp(row["dispatched_at"]))
+                    < pd.Timedelta(minutes=90)]
+            h5.update(status_after=row["status"], second_dispatches_in_dwell=[d["id"] for d in same])
 
         # H4: scenarios with no earlier cycle, recomputed with the new cycle code.
         single: list[dict[str, Any]] = []
