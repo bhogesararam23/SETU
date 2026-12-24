@@ -226,6 +226,17 @@ left for a reader to discover.
   skewed (#40). The arrival model (true time plus 30 s, held frames flushed with the
   newest) is still an assumption about a link. Counts are from one fleet of eight, one window
   and three victim placements per fault.
+- **Reconciliation is partial (X018, #35).** A pending dispatch from an earlier
+  cycle is now superseded (kept, linked, audited) when a later cycle produces a
+  different dispatch for the same node and lever inside the dwell; an approved one is
+  never touched; a dispatch created more than six hours after its trigger is flagged
+  late and not notified. That repairs the case where corrected data produce a
+  replacement. It does not repair the case where they produce none: a cycle run
+  while a faulty node's data were missing issued dispatches on healthy nodes that
+  complete data do not produce at all, and nothing withdraws them (4 in total over
+  two of three outage placements). Withdrawing them could make dispatches flap when
+  the background or the model change between cycles, which is untested; the offline
+  snapshot is fixed.
 - **Provisional nodes are not calibrated nodes.** Until a co-located reference
   series exists for a node, it is humidity-corrected and harmonised to its peers
   with a ±25% interval. A fleet whose every node drifts the same way is
