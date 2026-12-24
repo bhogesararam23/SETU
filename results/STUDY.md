@@ -363,3 +363,19 @@ Registered as X016. Lag signal from quantile 0.1 of the arrival gap. The generat
 | stuck_vane | {'stuck_vane_deg': 90.0} | stuck_vane |
 | stuck_vane | {'stuck_vane_deg': 330.0} | stuck_vane |
 
+## 17. Skewed clocks under a realistic arrival model
+
+Registered as X017. Arrival time true emission time + 30 s; server clock live (per-frame). Detection counts are regression results (generator, detector and study share an author); no statistic is reported.
+
+| Clock skew (min) | Frames sent | Stored | Stored share | Named on victim |
+| --- | --- | --- | --- | --- |
+| -4 | 864 | 864 | 100.0% | clock_skew |
+| -12 | 864 | 864 | 100.0% | clock_skew |
+| +8 | 864 | 864 | 100.0% | clock_skew |
+| +15 | 864 | 0 | 0.0% | none |
+
+- Skews with enough stored frames that were named (H1): [-4.0, -12.0, 8.0] of [-4.0, -12.0, 8.0]
+- Stored share at +15 and +8 minutes (H2): 0.0% and 100.0%
+- Reordered victims named: 10th percentile 0 of 3; median as clock skew 3 of 3 (H3)
+- X015 parameters (H4): 12 of 12 named, 0 false positive(s) 
+
