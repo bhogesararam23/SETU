@@ -212,8 +212,13 @@ left for a reader to discover.
   dispatch, and the corrected one is never created after the data arrive, because
   dispatches are append-only. Backfilled dispatches for events more than six hours
   old carry no late marker. The fault detector was written beside the generator,
-  so naming its own faults is a regression guard, and it names duplicated,
-  reordered frames as clock skew. Counts are from one fleet of eight, one window
+  so naming its own faults is a regression guard. It named duplicated, reordered
+  frames as clock skew until the lag signal was changed to a low quantile (X016;
+  #36). The fleet simulator derives each frame's arrival time from the node's own
+  timestamp, so a skewed clock never shifts the simulated arrival lag: every skew
+  scenario is detected through the cadence-phase signal alone, and a +15 minute
+  skew (three cadence steps) was missed (#38). The lag-quantile change was
+  therefore not exercised by the skew cases. Counts are from one fleet of eight, one window
   and three victim placements per fault.
 - **Provisional nodes are not calibrated nodes.** Until a co-located reference
   series exists for a node, it is humidity-corrected and harmonised to its peers
