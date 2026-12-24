@@ -1,7 +1,7 @@
 {
   "fingerprint": "3b267a55eb6ab2bc",
   "nodes": 16,
-  "seconds": 33.2,
+  "seconds": 49.2,
   "source": "digital twin over real CAMS/IFS background",
   "threshold_ugm3": 15.0,
   "window": [

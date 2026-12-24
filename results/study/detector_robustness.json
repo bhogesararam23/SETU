@@ -1,0 +1,320 @@
+{
+  "clean_findings": [],
+  "fleet": {
+    "hours": 72,
+    "lag_quantile": 0.1,
+    "nodes": 8,
+    "seed": 20261010
+  },
+  "frames_rejected_at_ingest": {
+    "clock_skew{'skew_minutes': 15.0}": 1
+  },
+  "hypotheses": {
+    "H1_reordered_delivery_unnamed": {
+      "findings_on_victim": [
+        [],
+        [],
+        []
+      ],
+      "holds": true,
+      "placements": 3
+    },
+    "H2_original_faults_no_regression": {
+      "false_positives": [],
+      "hits": 12,
+      "holds": true,
+      "placements": 12,
+      "recall": 1.0
+    },
+    "H3_untuned_variants": {
+      "false_positives": [],
+      "hits": 11,
+      "holds": true,
+      "missed": [
+        [
+          "clock_skew",
+          {
+            "skew_minutes": 15.0
+          }
+        ]
+      ],
+      "variants": 12
+    }
+  },
+  "note": "The generator, detector and study share an author; a pass is a regression result, not evidence for real nodes. Counts are deterministic.",
+  "original_parameters": [
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "victim": "rajkot-02"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "victim": "rajkot-02"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-02"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "stuck_vane",
+      "named": [
+        "stuck_vane"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "stuck_vane",
+      "named": [
+        "stuck_vane"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "stuck_vane",
+      "named": [
+        "stuck_vane"
+      ],
+      "victim": "rajkot-02"
+    },
+    {
+      "correct": false,
+      "elsewhere": [],
+      "fault": "duplicate_reorder",
+      "named": [],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": false,
+      "elsewhere": [],
+      "fault": "duplicate_reorder",
+      "named": [],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": false,
+      "elsewhere": [],
+      "fault": "duplicate_reorder",
+      "named": [],
+      "victim": "rajkot-02"
+    }
+  ],
+  "variants": [
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "params": {
+        "skew_minutes": -4.0
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "params": {
+        "skew_minutes": -12.0
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "params": {
+        "skew_minutes": 8.0
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": false,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [],
+      "params": {
+        "skew_minutes": 15.0
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "params": {
+        "reboot_every": 6
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "params": {
+        "reboot_every": 24
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "params": {
+        "reboot_every": 48
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "params": {
+        "outage_hours": 8.0
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "params": {
+        "outage_hours": 12.0
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "params": {
+        "outage_hours": 36.0
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "stuck_vane",
+      "named": [
+        "stuck_vane"
+      ],
+      "params": {
+        "stuck_vane_deg": 90.0
+      },
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "stuck_vane",
+      "named": [
+        "stuck_vane"
+      ],
+      "params": {
+        "stuck_vane_deg": 330.0
+      },
+      "victim": "rajkot-00"
+    }
+  ]
+}
