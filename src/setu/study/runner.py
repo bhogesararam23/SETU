@@ -32,7 +32,7 @@ from . import (
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",
            "ood_gate", "drift_monitor", "multi_seed", "forecast_honesty",
-           "pooled_colocation", "fleet_faults")
+           "pooled_colocation", "fleet_faults", "detector_robustness")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -144,6 +144,10 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         stage("fleet fault effects")
         from . import fleet_faults
         out["fleet_faults"] = fleet_faults.run(hourly, site)
+    if "detector_robustness" in which:
+        stage("fault detector robustness")
+        from . import detector_robustness
+        out["detector_robustness"] = detector_robustness.run(hourly, site)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -663,6 +667,29 @@ def render(r: dict[str, object]) -> str:
         add(f"- Detector (H6): recall {det['recall']:.2f} over {det['placements']} placements, "
             f"{len(det['false_positives'])} false positive(s) {det['false_positives'] or ''}. "
             "The detector was written beside the generator, so this is a regression guard.")
+        add("")
+
+    if "detector_robustness" in r:
+        d = r["detector_robustness"]
+        h = d["hypotheses"]
+        add("## 16. Fault detector after the reordered-delivery correction")
+        add("")
+        add(f"Registered as X016. Lag signal from quantile {d['fleet']['lag_quantile']:g} of the arrival "
+            "gap. The generator, detector and study share an author, so this is a regression result. "
+            "Counts are deterministic; no statistic is reported.")
+        add("")
+        h1, h2, h3 = (h["H1_reordered_delivery_unnamed"], h["H2_original_faults_no_regression"],
+                      h["H3_untuned_variants"])
+        add(f"- Reordered delivery (H1): {sum(1 for x in h1['findings_on_victim'] if not x)} of "
+            f"{h1['placements']} placements unnamed; findings on victims {h1['findings_on_victim']}")
+        add(f"- Original parameters (H2): {h2['hits']} of {h2['placements']} named, "
+            f"{len(h2['false_positives'])} false positive(s) {h2['false_positives'] or ''}")
+        add(f"- Untuned variants (H3): {h3['hits']} of {h3['variants']} named; missed {h3['missed'] or 'none'}")
+        add("")
+        add("| Variant | Parameters | Named on victim |")
+        add("| --- | --- | --- |")
+        for v in d["variants"]:
+            add(f"| {v['fault']} | {v['params']} | {', '.join(v['named']) or 'none'} |")
         add("")
 
     return "\n".join(L) + "\n"

@@ -32,25 +32,30 @@ import pandas as pd
 from ..field import faults as fault_detect
 from ..field import simulate
 from ..field.cycle import FieldConfig, FieldRunner
-from ..field.schema import parse_frame
+from ..field.schema import FrameRejected, parse_frame
 from ..field.store import Store
 
 VICTIMS = (0, 1, 2)
 FAULTS = simulate.GENERATOR_FAULTS
 DETECTABLE = fault_detect.FAULT_NAMES
+#: X015 was registered and run with the median arrival lag; it keeps that
+#: behaviour (X016 registers and measures the corrected 10th-percentile signal)
+#: so its committed results still reproduce.
+MEDIAN_LAG = 0.5
 #: A dispatch is "backfilled" when its trigger is this much older than the cycle.
 LATE_HOURS = 6.0
 LATE_WORDS = ("late", "stale", "backfill")
 
 
-def ingest(store: Store, docs: Sequence[dict], now) -> dict[str, int]:
+def ingest(store: Store, docs: Sequence[dict], now, *, skip_rejected: bool = False
+           ) -> dict[str, int]:
     """Put frames through parse_frame and the store, with realistic arrival times.
 
     A frame arrives 30 s after it was taken; a frame older than one already seen
     from the same node (a held buffer being flushed) arrives at the flush time.
     """
     arrivals: dict[str, tuple[pd.Timestamp, pd.Timestamp]] = {}
-    accepted = 0
+    accepted = rejected = 0
     for doc in docs:
         ts = pd.Timestamp(doc["ts"])
         max_ts, flush_at = arrivals.get(doc["node"], (None, None))
@@ -61,10 +66,20 @@ def ingest(store: Store, docs: Sequence[dict], now) -> dict[str, int]:
             if max_ts is None or ts > max_ts:
                 max_ts, flush_at = ts, received
             arrivals[doc["node"]] = (max_ts, flush_at)
-        accepted += int(store.add_frame(parse_frame(doc, now), received_at=received))
+        try:
+            frame = parse_frame(doc, now)
+        except FrameRejected:
+            if not skip_rejected:
+                raise
+            rejected += 1          # ingest refused it (for example a timestamp too far ahead)
+            continue
+        accepted += int(store.add_frame(frame, received_at=received))
     distinct = len({(d["node"], d["seq"], d["ts"]) for d in docs})
-    return {"sent": len(docs), "distinct_sent": distinct, "accepted": accepted,
-            "stored": sum(len(store.readings(n, "2000-01-01T00:00:00Z")) for n in store.nodes())}
+    out = {"sent": len(docs), "distinct_sent": distinct, "accepted": accepted,
+           "stored": sum(len(store.readings(n, "2000-01-01T00:00:00Z")) for n in store.nodes())}
+    if skip_rejected:
+        out["rejected"] = rejected
+    return out
 
 
 def _has_late_marker(obj: Any) -> bool:
@@ -111,7 +126,7 @@ def run(hourly: pd.DataFrame, site, *, nodes: int = 8, hours: int = 72,
         clean_ingest = ingest(clean_store, clean_docs, now)
         clean = _cycle(clean_store, state, now)
         clean_by_node = _by_node(clean)
-        clean_findings = fault_detect.detect(clean_store, now=now)
+        clean_findings = fault_detect.detect(clean_store, now=now, lag_quantile=MEDIAN_LAG)
 
         scenarios: list[dict[str, Any]] = []
         for fault in FAULTS:
@@ -145,7 +160,7 @@ def run(hourly: pd.DataFrame, site, *, nodes: int = 8, hours: int = 72,
                 d_val = len(victim_ids ^ clean_ids) / max(1, len(clean_ids))
                 disturbed = sorted(n for n in set(by_node) | set(clean_by_node)
                                    if n != victim and by_node.get(n, set()) != clean_by_node.get(n, set()))
-                findings = [f.as_dict() for f in fault_detect.detect(store, now=now)]
+                findings = [f.as_dict() for f in fault_detect.detect(store, now=now, lag_quantile=MEDIAN_LAG)]
                 rec: dict[str, Any] = {
                     "fault": fault, "victim": victim, "victim_index": v,
                     "victim_dispatches": len(victim_ids), "clean_dispatches": len(clean_ids),

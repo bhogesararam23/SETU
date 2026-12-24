@@ -1,0 +1,52 @@
+id: X016
+title: Does a corrected fault detector stop misnaming reordered delivery, and hold on faults it was not written against?
+status: measured
+registration: prospective
+question: >-
+  X015 found that the fault detector names duplicated, reordered frames as clock
+  skew: it reads the median gap between a frame's timestamp and its arrival, and
+  reordered delivery raises that median by minutes. A real clock offset shifts the
+  gap of every frame, including the fastest, while reordering leaves most frames
+  at their normal gap, so a low quantile of the gap separates the two. With the
+  lag signal taken from the 10th percentile instead of the median, does the
+  misnaming stop, do the four faults X015 already tested still get named without a
+  false positive, and does detection hold on fault parameters the thresholds were
+  never written against?
+hypotheses:
+  - id: H1
+    statement: With the corrected detector no finding of any kind is raised on the victim in any of the three duplicate_reorder placements.
+    falsified_if: Any finding is raised on the victim in any of the three placements.
+  - id: H2
+    statement: At the X015 fault parameters the corrected detector still names each of the four detectable faults on the right victim (12 of 12 placements) and raises no finding on a healthy node or on the clean run.
+    falsified_if: Recall is below 12 of 12, or any finding is raised on a healthy node or the clean run.
+  - id: H3
+    statement: On fault parameters the detector was not written against, it names the injected fault on the victim in at least 9 of 12 variants and raises no false positive on a healthy node or on the clean run.
+    falsified_if: Fewer than 9 of the 12 variants are named correctly, or any false positive appears.
+unit_of_inference: fault scenario (one fault variant, one victim node, one fleet); every count is deterministic, so no interval or p-value is reported
+analysis:
+  fleet: as X015 - 8 simulated nodes, 72 hours, the offline snapshot, seed 20261010; the victim is node index 0 for the variants and indices 0, 1 and 2 for the X015 parameters
+  detector_change: the lag signal (median of received minus timestamp, compared with the fleet median) becomes the 10th percentile; everything else in faults.detect is unchanged
+  variants: 12 parameter variants not used when the detector's thresholds were written - clock_skew with skew_minutes of -4, -12, +8 and +15; reboot_loop with a restart every 6, 24 and 48 frames; outage_flood with outage_hours of 8, 12 and 36; stuck_vane with the direction fixed at 90 and 330 degrees
+  reproducibility_of_X015: the X015 study keeps the median lag signal (a parameter lag_quantile=0.5) so its committed results still reproduce; the new default is 0.1
+  test: none; counts only
+inputs:
+  fingerprint: 3b267a55eb6ab2bc
+  window: 2026-07-29 04:00 to 2026-10-10 23:00
+command: python -m setu study --only detector_robustness
+boundaries:
+  - The variants change the generator's parameters, not its structure; a failure mode of a different shape would not be tested, and no real node's faults are represented.
+  - The generator, the detector and this study share an author, so a pass is a regression result and says nothing about real nodes.
+  - Reordered delivery is modelled as late arrival of held frames with the arrival time of the newest frame seen; a real link can reorder differently.
+  - One fleet, one window and one seed; the three victim placements for the X015 parameters are replicates, not a sample.
+results: [results/study/detector_robustness.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/detector_robustness.json hypotheses.H1_reordered_delivery_unnamed; no finding of any kind on the victim in all three duplicate_reorder placements (the median-lag detector named them clock_skew in X015)"
+  H2:
+    result: supported
+    evidence: "results/study/detector_robustness.json hypotheses.H2_original_faults_no_regression; 12 of 12 placements named on the right victim, no finding on a healthy node or the clean run. X015 reproduces identically under the pinned median lag"
+  H3:
+    result: supported
+    evidence: "results/study/detector_robustness.json hypotheses.H3_untuned_variants; 11 of 12 variants named, no false positive; missed: clock_skew of +15 minutes, where the ingest also rejected 1 frame as more than ten minutes ahead of the server clock. Important qualification: the study derives each frame's simulated arrival time from the node's own timestamp, so a skewed clock never shifts the simulated arrival lag and every skew variant was detected through the cadence-phase signal alone. +15 minutes is three five-minute cadence steps, so the phase signal sees no offset. This means the lag-quantile change was not exercised by the skew variants, and the miss reflects the arrival model, not necessarily the detector; a real +15 minute skew would be visible in the lag"

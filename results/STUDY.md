@@ -340,3 +340,26 @@ Registered as X015. 8 simulated nodes, 72 h, a clean run (11 dispatches) against
 - No frame lost (H5): holds
 - Detector (H6): recall 1.00 over 12 placements, 0 false positive(s) . The detector was written beside the generator, so this is a regression guard.
 
+## 16. Fault detector after the reordered-delivery correction
+
+Registered as X016. Lag signal from quantile 0.1 of the arrival gap. The generator, detector and study share an author, so this is a regression result. Counts are deterministic; no statistic is reported.
+
+- Reordered delivery (H1): 3 of 3 placements unnamed; findings on victims [[], [], []]
+- Original parameters (H2): 12 of 12 named, 0 false positive(s) 
+- Untuned variants (H3): 11 of 12 named; missed [['clock_skew', {'skew_minutes': 15.0}]]
+
+| Variant | Parameters | Named on victim |
+| --- | --- | --- |
+| clock_skew | {'skew_minutes': -4.0} | clock_skew |
+| clock_skew | {'skew_minutes': -12.0} | clock_skew |
+| clock_skew | {'skew_minutes': 8.0} | clock_skew |
+| clock_skew | {'skew_minutes': 15.0} | none |
+| reboot_loop | {'reboot_every': 6} | reboot_loop |
+| reboot_loop | {'reboot_every': 24} | reboot_loop |
+| reboot_loop | {'reboot_every': 48} | reboot_loop |
+| outage_flood | {'outage_hours': 8.0} | outage_flood |
+| outage_flood | {'outage_hours': 12.0} | outage_flood |
+| outage_flood | {'outage_hours': 36.0} | outage_flood |
+| stuck_vane | {'stuck_vane_deg': 90.0} | stuck_vane |
+| stuck_vane | {'stuck_vane_deg': 330.0} | stuck_vane |
+
