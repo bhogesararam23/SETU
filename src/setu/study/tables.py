@@ -184,6 +184,13 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
             ["skew_minutes", "frames_sent", "frames_stored", "stored_fraction", "named_on_victim"],
             [[r["skew_minutes"], r["sent"], r["stored"], r["stored_fraction"], ";".join(r["named"])]
              for r in am["skew"]])
+    rc = results.get("reconciliation")
+    if rc:
+        out["reconciliation_outage.csv"] = _csv(
+            ["victim", "healthy_nodes_disturbed", "issued_before_burst_not_in_clean", "superseded",
+             "unreplaced", "audit_events"],
+            [[o["victim"], len(o["disturbed_nodes"]), len(o["t1_not_in_clean"]), len(o["superseded"]),
+              len(o["unreplaced"]), o["audit_events"]] for o in rc["outage"]])
     rd = results.get("realdata")
     if rd:
         out["realdata_sensors.csv"] = _csv(
