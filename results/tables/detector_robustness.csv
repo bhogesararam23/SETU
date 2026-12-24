@@ -1,0 +1,28 @@
+fault,set,parameters,named_on_victim,victim
+reboot_loop,x015,,reboot_loop,rajkot-00
+reboot_loop,x015,,reboot_loop,rajkot-01
+reboot_loop,x015,,reboot_loop,rajkot-02
+outage_flood,x015,,outage_flood,rajkot-00
+outage_flood,x015,,outage_flood,rajkot-01
+outage_flood,x015,,outage_flood,rajkot-02
+clock_skew,x015,,clock_skew,rajkot-00
+clock_skew,x015,,clock_skew,rajkot-01
+clock_skew,x015,,clock_skew,rajkot-02
+stuck_vane,x015,,stuck_vane,rajkot-00
+stuck_vane,x015,,stuck_vane,rajkot-01
+stuck_vane,x015,,stuck_vane,rajkot-02
+duplicate_reorder,x015,,,rajkot-00
+duplicate_reorder,x015,,,rajkot-01
+duplicate_reorder,x015,,,rajkot-02
+clock_skew,variant,"{""skew_minutes"": -4.0}",clock_skew,rajkot-00
+clock_skew,variant,"{""skew_minutes"": -12.0}",clock_skew,rajkot-00
+clock_skew,variant,"{""skew_minutes"": 8.0}",clock_skew,rajkot-00
+clock_skew,variant,"{""skew_minutes"": 15.0}",,rajkot-00
+reboot_loop,variant,"{""reboot_every"": 6}",reboot_loop,rajkot-00
+reboot_loop,variant,"{""reboot_every"": 24}",reboot_loop,rajkot-00
+reboot_loop,variant,"{""reboot_every"": 48}",reboot_loop,rajkot-00
+outage_flood,variant,"{""outage_hours"": 8.0}",outage_flood,rajkot-00
+outage_flood,variant,"{""outage_hours"": 12.0}",outage_flood,rajkot-00
+outage_flood,variant,"{""outage_hours"": 36.0}",outage_flood,rajkot-00
+stuck_vane,variant,"{""stuck_vane_deg"": 90.0}",stuck_vane,rajkot-00
+stuck_vane,variant,"{""stuck_vane_deg"": 330.0}",stuck_vane,rajkot-00

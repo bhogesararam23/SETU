@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -171,6 +172,12 @@ def build(results: Mapping[str, Any]) -> dict[str, str]:
               len(s["disturbed_nodes"]), s["ingest"]["stored"], s["ingest"]["distinct_sent"],
               ";".join(sorted({f["fault"] for f in s["findings"] if f["node"] == s["victim"]}))]
              for s in ff["scenarios"]])
+    dr = results.get("detector_robustness")
+    if dr:
+        rows = [[s["fault"], "x015", "", ";".join(s["named"]), s["victim"]] for s in dr["original_parameters"]]
+        rows += [[v["fault"], "variant", json.dumps(v["params"], sort_keys=True), ";".join(v["named"]), v["victim"]]
+                 for v in dr["variants"]]
+        out["detector_robustness.csv"] = _csv(["fault", "set", "parameters", "named_on_victim", "victim"], rows)
     rd = results.get("realdata")
     if rd:
         out["realdata_sensors.csv"] = _csv(
