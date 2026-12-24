@@ -218,7 +218,13 @@ left for a reader to discover.
   timestamp, so a skewed clock never shifts the simulated arrival lag: every skew
   scenario is detected through the cadence-phase signal alone, and a +15 minute
   skew (three cadence steps) was missed (#38). The lag-quantile change was
-  therefore not exercised by the skew cases. Counts are from one fleet of eight, one window
+  therefore not exercised by the skew cases. X017 corrected both (arrival from true
+  time, a live server clock): the lag signal then names -4, -12 and +8 minute skews
+  with the right size and direction. It also showed that a node running 15 minutes
+  ahead is refused outright (0 of 864 frames stored, ingest limit of ten minutes
+  ahead of the server clock) and leaves no trace, so it looks offline rather than
+  skewed (#40). The arrival model (true time plus 30 s, held frames flushed with the
+  newest) is still an assumption about a link. Counts are from one fleet of eight, one window
   and three victim placements per fault.
 - **Provisional nodes are not calibrated nodes.** Until a co-located reference
   series exists for a node, it is humidity-corrected and harmonised to its peers
