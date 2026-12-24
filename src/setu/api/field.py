@@ -157,7 +157,7 @@ def register(app: FastAPI, svc: FieldServices) -> None:
     # ------------------------------------------------------------ dispatches
     @app.get("/api/v1/dispatches", tags=["field"],
              summary="Live dispatches, highest priority first")
-    def dispatches(status: Literal["pending", "approved", "rejected",
+    def dispatches(status: Literal["pending", "approved", "rejected", "superseded",
                                    "completed", "cancelled"] | None = None,
                    limit: int = 100, _: Principal = Depends(need("viewer"))):
         if not 1 <= limit <= 500:

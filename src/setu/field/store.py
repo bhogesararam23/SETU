@@ -329,6 +329,32 @@ class Store:
             ids = [r[0] for r in self._db.execute(q, args)]
         return [self.dispatch(i) for i in ids]
 
+    def supersede(self, old_id: str, new_id: str, reason: str = "") -> bool:
+        """Mark a pending dispatch as replaced by a later one; never delete it.
+
+        Only a `pending` dispatch can be superseded: once a human has approved,
+        rejected or completed it, the system has no standing to replace it. The old
+        row stays (status `superseded`, with the replacement's id in its payload)
+        and the change is audited in the same transaction. Returns False when the
+        old dispatch is not pending, so the caller can see that nothing happened.
+        """
+        with self._tx() as db:
+            row = db.execute("SELECT status, payload FROM dispatches WHERE id=?",
+                             (old_id,)).fetchone()
+            if row is None:
+                raise UnknownDispatch(f"no dispatch {old_id!r}")
+            if row["status"] != "pending":
+                return False
+            payload = json.loads(row["payload"])
+            payload["superseded_by"] = new_id
+            payload["superseded_at"] = _iso()
+            payload["superseded_reason"] = reason[:300]
+            db.execute("UPDATE dispatches SET status='superseded', payload=? WHERE id=?",
+                       (json.dumps(payload, sort_keys=True, default=str), old_id))
+            self._audit(db, "system", "dispatch_superseded",
+                        {"id": old_id, "by": new_id, "reason": reason[:300]})
+        return True
+
     def sign_off(self, dispatch_id: str, actor: str, decision: str,
                  note: str = "") -> dict[str, Any]:
         """Record a human decision. Only legal transitions are accepted."""

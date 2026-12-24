@@ -379,3 +379,19 @@ Registered as X017. Arrival time true emission time + 30 s; server clock live (p
 - Reordered victims named: 10th percentile 0 of 3; median as clock skew 3 of 3 (H3)
 - X015 parameters (H4): 12 of 12 named, 0 false positive(s) 
 
+## 18. Reconciling dispatches when late data arrive
+
+Registered as X018. The outage scenario of X015 run through two cycles, with reconciliation (late after 6 h; supersede a stale pending dispatch, never delete; never supersede an approved one). Counts only; no statistic.
+
+| Victim | Healthy nodes disturbed | Issued before burst, not in clean run | Superseded | Audit events |
+| --- | --- | --- | --- | --- |
+| rajkot-00 | none | 2 | 2 | 2 |
+| rajkot-01 | rajkot-02, rajkot-06 | 3 | 0 | 0 |
+| rajkot-02 | rajkot-06 | 1 | 0 | 0 |
+
+- Healthy nodes match the clean run (H1): NO [['rajkot-01', ['rajkot-02', 'rajkot-06']], ['rajkot-02', ['rajkot-06']]]
+- Superseded, kept, linked and audited (H2): NO
+- Late flag and no notification (H3): yes (39 late of 39 checked; wrong none)
+- Single-cycle scenarios unchanged from X015 (H4): yes (12 scenarios; differences none)
+- Approved dispatch survives (H5): yes {'approved': 'rajkot-01-signal_retiming-20261009T1930Z', 'lever': 'signal_retiming', 'node': 'rajkot-01', 'second_dispatches_in_dwell': [], 'status_after': 'approved'}
+

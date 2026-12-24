@@ -378,6 +378,40 @@
         101,
         2027
       ]
+    },
+    "reconciliation": {
+      "command": "python -m setu study --only reconciliation",
+      "environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "SETU_OFFLINE": "1"
+      },
+      "generated_at": "2026-12-24T11:27:24Z",
+      "git": {
+        "branch": "feature/dispatch-reconciliation",
+        "commit": "4a2bba0d6389c4e3e7a0bc90751499628577798c",
+        "dirty": false
+      },
+      "input_fingerprint": "3b267a55eb6ab2bc",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1"
+      },
+      "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "seeds": [
+        20261010,
+        7,
+        19,
+        101,
+        2027
+      ]
     }
   }
 }

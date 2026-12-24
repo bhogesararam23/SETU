@@ -3,6 +3,21 @@
 Notable changes, newest first. The version in `pyproject.toml` is the one the
 container image and the service report.
 
+## 0.7.0 - dispatch reconciliation (partial)
+
+- **Reconciliation across cycles (X018, refs #35).** A pending dispatch from an earlier
+  cycle is superseded (kept, with the replacement's id and an audit event, never
+  deleted) when a later cycle produces a different dispatch for the same node and
+  lever inside the dwell; an approved dispatch is never touched; a dispatch created
+  more than `late_after_hours` (6) after its trigger carries `evidence.late` and is not
+  queued for notification. `Store.supersede`, the `superseded` status filter and
+  summary counters are new; no schema change.
+- **What it does not fix.** When the corrected data produce no dispatch at all for
+  something an incomplete cycle issued, nothing withdraws it (X018 H1 and H2
+  falsified on two of three placements). Left to a follow-up that studies flapping
+  first.
+- Single-cycle behaviour is unchanged (12 scenarios match X015).
+
 ## 0.6.3 - arrival model and live clock
 
 - **Arrival time from true time, and a live server clock (X017, #38).** The

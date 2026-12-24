@@ -65,6 +65,10 @@ class FieldConfig:
     min_node_hours: int = 12
     #: Queue a webhook delivery with every new dispatch.
     notify: bool = False
+    #: A dispatch whose trigger is older than this when it is created is flagged
+    #: late (evidence.late) and is not queued for notification: the event it names
+    #: has already passed, which a crew should not be paged about (X018).
+    late_after_hours: float = 6.0
 
 
 def _local(index: pd.DatetimeIndex, site: Site) -> pd.DatetimeIndex:
@@ -130,6 +134,8 @@ class FieldRunner:
         self.cache = cache or HttpCache()
         self._cal_models: dict[str, tuple[int, Any]] = {}
         self._attr: dict | None = None
+        self._created: set[str] = set()
+        self._late = self._superseded = 0
 
     # ----------------------------------------------------------- calibration
     def _calibrate(self, node: str, raw: pd.DataFrame, peers: list[pd.DataFrame]
@@ -164,6 +170,8 @@ class FieldRunner:
     def run_cycle(self, now: datetime | None = None) -> dict[str, Any]:
         t0 = time.monotonic()
         now = now or datetime.now(UTC)
+        self._created: set[str] = set()
+        self._late = self._superseded = 0
         cfg, site = self.cfg, self.site
         summary: dict[str, Any] = {"started": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                    "threshold_ugm3": cfg.threshold,
@@ -250,7 +258,7 @@ class FieldRunner:
             at_utc = _utc(obs.at, site)
             if hasattr(out, "lever"):
                 new_dispatches += self._persist(out, obs, state_of=summary["nodes"],
-                                                at_utc=at_utc)
+                                                at_utc=at_utc, now=now)
             elif marker is None or at_utc > marker:
                 new_supp.append({**out.as_dict(), "at": at_utc})
         self.store.add_suppressions(new_supp)
@@ -258,12 +266,28 @@ class FieldRunner:
             self._set_high_water(max(_utc(o.at, site) for o in observations))
         summary.update(observations=len(observations),
                        new_dispatches=new_dispatches,
+                       late_dispatches=self._late, superseded_dispatches=self._superseded,
                        suppressed_new=len(new_supp))
         return self._finish(summary, t0)
 
     # ---------------------------------------------------------------- helpers
-    def _persist(self, action, obs: Observation, state_of: dict, at_utc) -> int:
-        """Store an engine action under a stable id, unless one is still open."""
+    def _persist(self, action, obs: Observation, state_of: dict, at_utc, now=None) -> int:
+        """Store an engine action under a stable id, reconciling earlier cycles.
+
+        The replay makes the engine the source of truth for the events inside its
+        window, but earlier cycles may have issued dispatches from incomplete data.
+        Inside one dwell a lever can fire only once, so an existing dispatch for the
+        same node and lever with a different id is stale by construction:
+
+        * one a human has acted on (approved or beyond) is left alone and no second
+          dispatch is created;
+        * one still pending from an earlier cycle is superseded (kept, marked, with
+          an audit event) by the new one;
+        * one created earlier in this very cycle is left alone, as before.
+
+        A dispatch created more than `late_after_hours` after its trigger is flagged
+        late and not queued for notification (X018).
+        """
         at = at_utc.strftime("%Y%m%dT%H%MZ")
         d = action.as_dict()
         d["id"] = f"{action.node}-{action.lever}-{at}"
@@ -274,13 +298,32 @@ class FieldRunner:
                          "provenance": "field",
                          "calibration": state_of.get(action.node, {}).get("state"),
                          "value_low": obs.low, "value_high": obs.high}
+        late = False
+        if now is not None:
+            age_h = (pd.Timestamp(now) - pd.Timestamp(at_utc)).total_seconds() / 3600.0
+            late = age_h > self.cfg.late_after_hours
+            if late:
+                d["evidence"]["late"] = {"age_hours": round(age_h, 2),
+                                         "threshold_hours": self.cfg.late_after_hours}
+        dwell = pd.Timedelta(self.table.gates.min_dwell_minutes, unit="min")
+        stale: list[str] = []
         for open_ in self.store.dispatches("pending") + self.store.dispatches("approved"):
-            if open_["node"] == action.node and open_["lever"] == action.lever:
-                prior = pd.Timestamp(open_["dispatched_at"])
-                dwell = pd.Timedelta(self.table.gates.min_dwell_minutes, unit="min")
-                if abs(at_utc - prior) < dwell and open_["id"] != d["id"]:
-                    return 0
-        return int(self.store.add_dispatch(d, notify=self.cfg.notify))
+            if open_["node"] != action.node or open_["lever"] != action.lever:
+                continue
+            if open_["id"] == d["id"] or abs(at_utc - pd.Timestamp(open_["dispatched_at"])) >= dwell:
+                continue
+            if open_["status"] == "approved" or open_["id"] in self._created:
+                return 0                       # a human acted, or this cycle already issued one
+            stale.append(open_["id"])
+        created = self.store.add_dispatch(d, notify=self.cfg.notify and not late)
+        if created:
+            self._created.add(d["id"])
+            self._late += int(late)
+            for old in stale:
+                if self.store.supersede(old, d["id"], "a later cycle produced a different "
+                                                      "dispatch for this node and lever"):
+                    self._superseded += 1
+        return int(created)
 
     def _high_water(self) -> pd.Timestamp | None:
         last = self.store.last_cycle()
