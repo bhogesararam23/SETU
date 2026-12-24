@@ -3,6 +3,21 @@
 Notable changes, newest first. The version in `pyproject.toml` is the one the
 container image and the service report.
 
+## 0.6.2 - fault detector correction
+
+- **Detector no longer reads reordered delivery as clock skew (X016, #36).** The
+  lag signal is the 10th percentile of the arrival gap (`LAG_QUANTILE`), not the
+  median. Registered before the change: no finding on any reordered victim, 12 of 12
+  at the X015 parameters with no false positive, and 11 of 12 on parameter variants
+  the thresholds were not written against, also with none. X015 keeps the median
+  (a parameter) and reproduces identically.
+- The one miss, a +15 minute skew, comes from the simulator deriving arrival time
+  from the node's own timestamp; the lag-quantile change was not exercised by the
+  skew cases (#38).
+- The fleet generator takes a `stuck_vane_deg` parameter; the study counts frames
+  the ingest refuses as too far ahead of the server clock.
+- Closes #36.
+
 ## 0.6.1 - fleet fault effects
 
 - **Fleet fault effects (X015),** registered before any study code existed. One
