@@ -1,0 +1,534 @@
+{
+  "approved_case": {
+    "approved": "rajkot-01-signal_retiming-20261009T1930Z",
+    "lever": "signal_retiming",
+    "node": "rajkot-01",
+    "second_dispatches_in_dwell": [],
+    "status_after": "approved"
+  },
+  "fleet": {
+    "clean_dispatches": 11,
+    "hours": 72,
+    "late_after_hours": 6.0,
+    "nodes": 8,
+    "seed": 20261010,
+    "victims": [
+      0,
+      1,
+      2
+    ]
+  },
+  "hypotheses": {
+    "H1_healthy_nodes_match_clean": {
+      "disturbed": [
+        [
+          "rajkot-01",
+          [
+            "rajkot-02",
+            "rajkot-06"
+          ]
+        ],
+        [
+          "rajkot-02",
+          [
+            "rajkot-06"
+          ]
+        ]
+      ],
+      "holds": false
+    },
+    "H2_supersede_not_delete": {
+      "holds": false,
+      "per_placement": [
+        {
+          "audit": 2,
+          "expected": 2,
+          "linked": true,
+          "missing": [],
+          "superseded": 2,
+          "victim": "rajkot-00"
+        },
+        {
+          "audit": 0,
+          "expected": 3,
+          "linked": true,
+          "missing": [],
+          "superseded": 0,
+          "victim": "rajkot-01"
+        },
+        {
+          "audit": 0,
+          "expected": 1,
+          "linked": true,
+          "missing": [],
+          "superseded": 0,
+          "victim": "rajkot-02"
+        }
+      ]
+    },
+    "H3_late_flag_and_no_notice": {
+      "dispatches_checked": 39,
+      "holds": true,
+      "late": 39,
+      "wrong": []
+    },
+    "H4_single_cycle_unchanged": {
+      "differences": [],
+      "holds": true,
+      "scenarios": 12
+    },
+    "H5_approved_survives": {
+      "case": {
+        "approved": "rajkot-01-signal_retiming-20261009T1930Z",
+        "lever": "signal_retiming",
+        "node": "rajkot-01",
+        "second_dispatches_in_dwell": [],
+        "status_after": "approved"
+      },
+      "holds": true
+    }
+  },
+  "late_checks": [
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-01-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-06-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-01-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-02-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-02-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 23.92,
+      "flagged": true,
+      "id": "rajkot-01-signal_retiming-20261009T1830Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-06-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 38.92,
+      "flagged": true,
+      "id": "rajkot-00-vacuum_sweeping-20261009T0330Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-00-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-04-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 45.92,
+      "flagged": true,
+      "id": "rajkot-00-vacuum_sweeping-20261008T2030Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 22.92,
+      "flagged": true,
+      "id": "rajkot-01-signal_retiming-20261009T1930Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 18.92,
+      "flagged": true,
+      "id": "rajkot-03-signal_retiming-20261009T2330Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-01-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-06-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-01-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-02-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-06-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 38.92,
+      "flagged": true,
+      "id": "rajkot-00-vacuum_sweeping-20261009T0330Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-02-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 23.92,
+      "flagged": true,
+      "id": "rajkot-01-signal_retiming-20261009T1830Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 24.92,
+      "flagged": true,
+      "id": "rajkot-02-signal_retiming-20261009T1730Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 23.92,
+      "flagged": true,
+      "id": "rajkot-06-signal_retiming-20261009T1830Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-04-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 45.92,
+      "flagged": true,
+      "id": "rajkot-00-vacuum_sweeping-20261008T2030Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 18.92,
+      "flagged": true,
+      "id": "rajkot-03-signal_retiming-20261009T2330Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 22.92,
+      "flagged": true,
+      "id": "rajkot-02-signal_retiming-20261009T1930Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-01-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-06-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-01-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 39.92,
+      "flagged": true,
+      "id": "rajkot-02-vacuum_sweeping-20261009T0230Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-06-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 38.92,
+      "flagged": true,
+      "id": "rajkot-00-vacuum_sweeping-20261009T0330Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-02-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 23.92,
+      "flagged": true,
+      "id": "rajkot-01-signal_retiming-20261009T1830Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 23.92,
+      "flagged": true,
+      "id": "rajkot-06-signal_retiming-20261009T1830Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 44.92,
+      "flagged": true,
+      "id": "rajkot-04-vacuum_sweeping-20261008T2130Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 45.92,
+      "flagged": true,
+      "id": "rajkot-00-vacuum_sweeping-20261008T2030Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    },
+    {
+      "age_hours": 18.92,
+      "flagged": true,
+      "id": "rajkot-03-signal_retiming-20261009T2330Z",
+      "late_by_rule": true,
+      "notification_queued": false
+    }
+  ],
+  "note": "Only the outage path involves two cycles; flapping when background data or the model change between cycles is not tested. Counts are deterministic; the generator, cycle and study share an author.",
+  "outage": [
+    {
+      "audit_events": 2,
+      "disturbed_nodes": [],
+      "summary_superseded": 2,
+      "superseded": [
+        "rajkot-00-vacuum_sweeping-20261008T2130Z",
+        "rajkot-01-signal_retiming-20261009T1930Z"
+      ],
+      "superseded_have_link": true,
+      "t1_dispatches": 10,
+      "t1_ids_missing_afterwards": [],
+      "t1_not_in_clean": [
+        "rajkot-00-vacuum_sweeping-20261008T2130Z",
+        "rajkot-01-signal_retiming-20261009T1930Z"
+      ],
+      "unreplaced": [],
+      "victim": "rajkot-00"
+    },
+    {
+      "audit_events": 0,
+      "disturbed_nodes": [
+        "rajkot-02",
+        "rajkot-06"
+      ],
+      "summary_superseded": 0,
+      "superseded": [],
+      "superseded_have_link": true,
+      "t1_dispatches": 11,
+      "t1_ids_missing_afterwards": [],
+      "t1_not_in_clean": [
+        "rajkot-02-signal_retiming-20261009T1730Z",
+        "rajkot-02-signal_retiming-20261009T1930Z",
+        "rajkot-06-signal_retiming-20261009T1830Z"
+      ],
+      "unreplaced": [
+        "rajkot-02-signal_retiming-20261009T1730Z",
+        "rajkot-02-signal_retiming-20261009T1930Z",
+        "rajkot-06-signal_retiming-20261009T1830Z"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "audit_events": 0,
+      "disturbed_nodes": [
+        "rajkot-06"
+      ],
+      "summary_superseded": 0,
+      "superseded": [],
+      "superseded_have_link": true,
+      "t1_dispatches": 12,
+      "t1_ids_missing_afterwards": [],
+      "t1_not_in_clean": [
+        "rajkot-06-signal_retiming-20261009T1830Z"
+      ],
+      "unreplaced": [
+        "rajkot-06-signal_retiming-20261009T1830Z"
+      ],
+      "victim": "rajkot-02"
+    }
+  ],
+  "single_cycle": [
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "reboot_loop",
+      "removed": [],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "reboot_loop",
+      "removed": [],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "reboot_loop",
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2
+    },
+    {
+      "added": [
+        "rajkot-00-vacuum_sweeping-20261009T0230Z"
+      ],
+      "disturbed_nodes": [],
+      "fault": "clock_skew",
+      "removed": [
+        "rajkot-00-vacuum_sweeping-20261009T0330Z"
+      ],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2
+    },
+    {
+      "added": [
+        "rajkot-01-vacuum_sweeping-20261008T2030Z"
+      ],
+      "disturbed_nodes": [],
+      "fault": "clock_skew",
+      "removed": [
+        "rajkot-01-vacuum_sweeping-20261008T2130Z"
+      ],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "clock_skew",
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "stuck_vane",
+      "removed": [],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "stuck_vane",
+      "removed": [],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "stuck_vane",
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "duplicate_reorder",
+      "removed": [],
+      "victim": "rajkot-00",
+      "victim_dispatches": 2
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "duplicate_reorder",
+      "removed": [],
+      "victim": "rajkot-01",
+      "victim_dispatches": 3
+    },
+    {
+      "added": [],
+      "disturbed_nodes": [],
+      "fault": "duplicate_reorder",
+      "removed": [],
+      "victim": "rajkot-02",
+      "victim_dispatches": 2
+    }
+  ]
+}
