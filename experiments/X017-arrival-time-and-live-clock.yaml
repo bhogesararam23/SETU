@@ -1,6 +1,6 @@
 id: X017
 title: With arrival time independent of the node's clock and a live server clock, is a clock-skewed node detected, or does it vanish?
-status: preregistered
+status: measured
 registration: prospective
 question: >-
   X015 and X016 derived each frame's simulated arrival time from the node's own
@@ -35,6 +35,7 @@ analysis:
   preserved: X015 and X016 keep their original arrival model behind a parameter and reproduce byte-identically
   test: none; counts only
 inputs:
+  fingerprint: 3b267a55eb6ab2bc
   window: 2026-07-29 04:00 to 2026-10-10 23:00
 command: python -m setu study --only arrival_model
 boundaries:
@@ -42,3 +43,18 @@ boundaries:
   - The generator, the detector and the study share an author, so detection counts are regression results and say nothing about real nodes.
   - One fleet, one window and one seed; placements on indices 0, 1 and 2 are replicates, not a sample.
   - The ingest's ten-minute future limit and seven-day past limit are the code's current constants; the study reports what they do and does not say what they should be.
+results: [results/study/arrival_model.json]
+provenance: results/study/provenance.json
+outcomes:
+  H1:
+    result: supported
+    evidence: "results/study/arrival_model.json hypotheses.H1; skews of -4, -12 and +8 minutes (all 864 frames stored) are each named clock_skew on the victim. A post-hoc check of the finding text shows the lag signal fired in all three, with the right direction and size ('timestamps arrive 12.0 min behind the rest of the fleet'), so the 10th-percentile lag signal introduced in X016 is now exercised and works. The +15 minute skew is not eligible (0 frames stored), which is H2"
+  H2:
+    result: supported
+    evidence: "results/study/arrival_model.json hypotheses.H2; the +15 minute node stores 0 of 864 frames (all 864 rejected by the ingest against its live clock, which refuses timestamps more than ten minutes ahead), the +8 minute node stores 864 of 864. A node running far enough ahead is refused at the door with no trace in the store, so the detector has nothing to name and the node looks offline, not skewed"
+  H3:
+    result: supported
+    evidence: "results/study/arrival_model.json hypotheses.H3; the 10th-percentile lag signal names none of the three duplicate_reorder victims and the median signal names all three as clock_skew, so the X016 correction matters under the corrected arrival model too"
+  H4:
+    result: supported
+    evidence: "results/study/arrival_model.json hypotheses.H4; 12 of 12 placements named at the X015 parameters, no finding on a healthy node or the clean run in any scenario of the study"
