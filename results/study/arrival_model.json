@@ -1,0 +1,227 @@
+{
+  "clean_findings": [],
+  "duplicate_reorder": [
+    {
+      "elsewhere": [],
+      "named_q10": [],
+      "named_q50": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "elsewhere": [],
+      "named_q10": [],
+      "named_q50": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "elsewhere": [],
+      "named_q10": [],
+      "named_q50": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-02"
+    }
+  ],
+  "fleet": {
+    "arrival": "true emission time + 30 s",
+    "clock": "live (per-frame)",
+    "hours": 72,
+    "nodes": 8,
+    "seed": 20261010
+  },
+  "hypotheses": {
+    "H1_lag_signal_names_stored_skews": {
+      "eligible": [
+        -4.0,
+        -12.0,
+        8.0
+      ],
+      "holds": true,
+      "named": [
+        -4.0,
+        -12.0,
+        8.0
+      ]
+    },
+    "H2_far_ahead_node_vanishes": {
+      "holds": true,
+      "stored_fraction_plus15": 0.0,
+      "stored_fraction_plus8": 1.0
+    },
+    "H3_quantile_separates_reordering": {
+      "holds": true,
+      "named_by_median_as_skew": 3,
+      "named_by_q10": 0
+    },
+    "H4_no_regression_no_false_positive": {
+      "false_positives": [],
+      "hits": 12,
+      "holds": true,
+      "placements": 12,
+      "recall": 1.0
+    }
+  },
+  "note": "The arrival model is an assumption about a link; the generator, detector and study share an author. Counts are deterministic and carry no statistic.",
+  "original_parameters": [
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "reboot_loop",
+      "named": [
+        "reboot_loop"
+      ],
+      "victim": "rajkot-02"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "outage_flood",
+      "named": [
+        "outage_flood"
+      ],
+      "victim": "rajkot-02"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "clock_skew",
+      "named": [
+        "clock_skew"
+      ],
+      "victim": "rajkot-02"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "stuck_vane",
+      "named": [
+        "stuck_vane"
+      ],
+      "victim": "rajkot-00"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "stuck_vane",
+      "named": [
+        "stuck_vane"
+      ],
+      "victim": "rajkot-01"
+    },
+    {
+      "correct": true,
+      "elsewhere": [],
+      "fault": "stuck_vane",
+      "named": [
+        "stuck_vane"
+      ],
+      "victim": "rajkot-02"
+    }
+  ],
+  "skew": [
+    {
+      "elsewhere": [],
+      "named": [
+        "clock_skew"
+      ],
+      "rejected_at_ingest": 0,
+      "sent": 864,
+      "skew_minutes": -4.0,
+      "stored": 864,
+      "stored_fraction": 1.0,
+      "victim": "rajkot-00"
+    },
+    {
+      "elsewhere": [],
+      "named": [
+        "clock_skew"
+      ],
+      "rejected_at_ingest": 0,
+      "sent": 864,
+      "skew_minutes": -12.0,
+      "stored": 864,
+      "stored_fraction": 1.0,
+      "victim": "rajkot-00"
+    },
+    {
+      "elsewhere": [],
+      "named": [
+        "clock_skew"
+      ],
+      "rejected_at_ingest": 0,
+      "sent": 864,
+      "skew_minutes": 8.0,
+      "stored": 864,
+      "stored_fraction": 1.0,
+      "victim": "rajkot-00"
+    },
+    {
+      "elsewhere": [],
+      "named": [],
+      "rejected_at_ingest": 864,
+      "sent": 864,
+      "skew_minutes": 15.0,
+      "stored": 0,
+      "stored_fraction": 0.0,
+      "victim": "rajkot-00"
+    }
+  ]
+}

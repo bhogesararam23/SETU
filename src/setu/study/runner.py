@@ -32,7 +32,7 @@ from . import (
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",
            "ood_gate", "drift_monitor", "multi_seed", "forecast_honesty",
-           "pooled_colocation", "fleet_faults", "detector_robustness")
+           "pooled_colocation", "fleet_faults", "detector_robustness", "arrival_model")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -148,6 +148,10 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         stage("fault detector robustness")
         from . import detector_robustness
         out["detector_robustness"] = detector_robustness.run(hourly, site)
+    if "arrival_model" in which:
+        stage("arrival model and live clock")
+        from . import arrival_model
+        out["arrival_model"] = arrival_model.run(hourly, site)
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -690,6 +694,32 @@ def render(r: dict[str, object]) -> str:
         add("| --- | --- | --- |")
         for v in d["variants"]:
             add(f"| {v['fault']} | {v['params']} | {', '.join(v['named']) or 'none'} |")
+        add("")
+
+    if "arrival_model" in r:
+        d = r["arrival_model"]
+        h = d["hypotheses"]
+        add("## 17. Skewed clocks under a realistic arrival model")
+        add("")
+        add(f"Registered as X017. Arrival time {d['fleet']['arrival']}; server clock {d['fleet']['clock']}. "
+            "Detection counts are regression results (generator, detector and study share an author); "
+            "no statistic is reported.")
+        add("")
+        add("| Clock skew (min) | Frames sent | Stored | Stored share | Named on victim |")
+        add("| --- | --- | --- | --- | --- |")
+        for s_ in d["skew"]:
+            add(f"| {s_['skew_minutes']:+g} | {s_['sent']} | {s_['stored']} | "
+                f"{100 * s_['stored_fraction']:.1f}% | {', '.join(s_['named']) or 'none'} |")
+        add("")
+        h1, h2, h3, h4 = (h["H1_lag_signal_names_stored_skews"], h["H2_far_ahead_node_vanishes"],
+                          h["H3_quantile_separates_reordering"], h["H4_no_regression_no_false_positive"])
+        add(f"- Skews with enough stored frames that were named (H1): {h1['named']} of {h1['eligible']}")
+        add(f"- Stored share at +15 and +8 minutes (H2): {100 * h2['stored_fraction_plus15']:.1f}% and "
+            f"{100 * h2['stored_fraction_plus8']:.1f}%")
+        add(f"- Reordered victims named: 10th percentile {h3['named_by_q10']} of 3; median as clock skew "
+            f"{h3['named_by_median_as_skew']} of 3 (H3)")
+        add(f"- X015 parameters (H4): {h4['hits']} of {h4['placements']} named, "
+            f"{len(h4['false_positives'])} false positive(s) {h4['false_positives'] or ''}")
         add("")
 
     return "\n".join(L) + "\n"

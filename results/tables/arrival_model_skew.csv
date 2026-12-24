@@ -1,0 +1,5 @@
+skew_minutes,frames_sent,frames_stored,stored_fraction,named_on_victim
+-4,864,864,1,clock_skew
+-12,864,864,1,clock_skew
+8,864,864,1,clock_skew
+15,864,0,0,

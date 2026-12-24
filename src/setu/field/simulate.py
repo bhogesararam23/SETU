@@ -68,7 +68,34 @@ def cumulative(row: pd.Series, jitter: float = 1.0) -> dict[str, float]:
     return {k: round(v, 1) for k, v in above.items()}
 
 
-def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
+def frames_for(*args, **kwargs) -> Iterator[dict]:
+    """Node frames as the wire carries them: see `_frames` for the arguments.
+
+    The stream carries no information about when each frame was truly emitted,
+    because a real node's wire format does not.
+    """
+    for doc in _frames(*args, **kwargs):
+        doc.pop(TRUE_TS_KEY, None)
+        yield doc
+
+
+def frames_with_true_time(*args, **kwargs) -> Iterator[tuple[dict, str]]:
+    """The same frames paired with their true (unskewed) emission time.
+
+    For simulating the server side: a clock-skewed node's own timestamp is wrong,
+    but the server received the frame at the true time plus the link delay, so
+    the arrival time of a frame must come from here, never from `doc["ts"]`.
+    """
+    for doc in _frames(*args, **kwargs):
+        true_ts = doc.pop(TRUE_TS_KEY)
+        yield doc, true_ts
+
+
+#: Private key carrying a frame's true emission time through the fault transforms.
+TRUE_TS_KEY = "_true_ts"
+
+
+def _frames(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                step_min: int = 5, seed: int = 20261010,
                end: pd.Timestamp | None = None, hours: int | None = None,
                faults: Mapping[int, str] | None = None,
@@ -126,6 +153,7 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                 doc = {
                     "schema": "setu.node.v1", "node": f"{site.id}-{idx:02d}",
                     "seq": seq, "ts": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    TRUE_TS_KEY: at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "uptime_s": seq * step_min * 60, "battery_mv": 3900,
                     "health": 0b01111,
                     "raw": {c: round(float(row[c]) * jit, 3)

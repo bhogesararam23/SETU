@@ -47,17 +47,26 @@ LATE_HOURS = 6.0
 LATE_WORDS = ("late", "stale", "backfill")
 
 
-def ingest(store: Store, docs: Sequence[dict], now, *, skip_rejected: bool = False
+def ingest(store: Store, docs: Sequence[dict], now, *, skip_rejected: bool = False,
+           true_ts: Sequence[str] | None = None, live_clock: bool = False
            ) -> dict[str, int]:
     """Put frames through parse_frame and the store, with realistic arrival times.
 
     A frame arrives 30 s after it was taken; a frame older than one already seen
     from the same node (a held buffer being flushed) arrives at the flush time.
+
+    By default "taken" is the frame's own timestamp, which is what X015 and X016
+    used. That makes a clock-skewed node's arrival lag blind to its skew. With
+    `true_ts` (one true emission time per frame, in order) arrival comes from true
+    time instead, as it would on a real link (X017). With `live_clock` each frame
+    is parsed against its own arrival time, as a running server would, so the
+    ingest's limit on timestamps ahead of the server clock applies per frame;
+    otherwise every frame is parsed against `now`.
     """
     arrivals: dict[str, tuple[pd.Timestamp, pd.Timestamp]] = {}
     accepted = rejected = 0
-    for doc in docs:
-        ts = pd.Timestamp(doc["ts"])
+    for i, doc in enumerate(docs):
+        ts = pd.Timestamp(true_ts[i] if true_ts is not None else doc["ts"])
         max_ts, flush_at = arrivals.get(doc["node"], (None, None))
         if max_ts is not None and ts < max_ts:
             received = flush_at
@@ -67,7 +76,7 @@ def ingest(store: Store, docs: Sequence[dict], now, *, skip_rejected: bool = Fal
                 max_ts, flush_at = ts, received
             arrivals[doc["node"]] = (max_ts, flush_at)
         try:
-            frame = parse_frame(doc, now)
+            frame = parse_frame(doc, received.to_pydatetime() if live_clock else now)
         except FrameRejected:
             if not skip_rejected:
                 raise

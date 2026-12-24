@@ -261,3 +261,59 @@ def test_the_old_median_signal_is_still_available_and_misnames_reordering(backgr
 def test_the_stuck_vane_direction_is_a_generator_parameter(background):
     docs = _docs(background, hours=8, nodes=1, faults={0: "stuck_vane"}, stuck_vane_deg=90.0)
     assert {d["met"]["wind_dir_deg"] for d in docs} == {90.0}
+
+
+def test_true_emission_time_survives_a_clock_skew_but_not_onto_the_wire(background):
+    site, hourly, end = background
+    pairs = list(simulate.frames_with_true_time(hourly, site, node_count=1, hours=3, end=end,
+                                                faults={0: "clock_skew"}, skew_minutes=-8.0))
+    assert pairs
+    for doc, true_ts in pairs:
+        assert "_true_ts" not in doc
+        assert (pd.Timestamp(true_ts) - pd.Timestamp(doc["ts"])).total_seconds() == 480.0
+
+
+def test_the_public_stream_is_unchanged_by_carrying_the_true_time(background):
+    site, hourly, end = background
+    plain = list(simulate.frames_for(hourly, site, node_count=2, hours=3, end=end))
+    paired = [d for d, _ in simulate.frames_with_true_time(hourly, site, node_count=2, hours=3, end=end)]
+    assert plain == paired and all("_true_ts" not in d for d in plain)
+
+
+def test_true_time_follows_a_frame_through_every_fault(background):
+    site, hourly, end = background
+    for fault in simulate.GENERATOR_FAULTS:
+        pairs = list(simulate.frames_with_true_time(hourly, site, node_count=1, hours=12,
+                                                    end=end, faults={0: fault}))
+        assert pairs and all(isinstance(t, str) and t.endswith("Z") for _, t in pairs), fault
+
+
+def test_arrival_from_true_time_makes_a_skewed_nodes_lag_shift(background):
+    from setu.field.store import Store
+    from setu.study.fleet_faults import ingest
+    site, hourly, end = background
+    now = end.tz_localize(site.timezone).tz_convert("UTC").to_pydatetime() + timedelta(minutes=55)
+    pairs = list(simulate.frames_with_true_time(hourly, site, node_count=2, hours=24, end=end,
+                                                faults={0: "clock_skew"}, skew_minutes=-8.0))
+
+    def median_lag(true_ts):
+        store = Store(":memory:")
+        ingest(store, [d for d, _ in pairs], now, true_ts=true_ts)
+        df = store.readings("rajkot-00", "2000-01-01T00:00:00Z")
+        return float((pd.to_datetime(df["received_at"], utc=True) - df.index).dt.total_seconds().median())
+
+    assert median_lag(None) == pytest.approx(30.0)                      # blind: derived from its own ts
+    assert median_lag([t for _, t in pairs]) == pytest.approx(30.0 + 480.0)
+
+
+def test_a_live_clock_refuses_a_node_far_ahead_of_the_server(background):
+    from setu.field.store import Store
+    from setu.study.fleet_faults import ingest
+    site, hourly, end = background
+    now = end.tz_localize(site.timezone).tz_convert("UTC").to_pydatetime() + timedelta(minutes=55)
+    pairs = list(simulate.frames_with_true_time(hourly, site, node_count=1, hours=24, end=end,
+                                                faults={0: "clock_skew"}, skew_minutes=15.0))
+    docs, true_ts = [d for d, _ in pairs], [t for _, t in pairs]
+    live = ingest(Store(":memory:"), docs, now, skip_rejected=True, true_ts=true_ts, live_clock=True)
+    batch = ingest(Store(":memory:"), docs, now, skip_rejected=True, true_ts=true_ts)
+    assert live["rejected"] > 0.9 * len(docs) and batch["rejected"] < 0.05 * len(docs)

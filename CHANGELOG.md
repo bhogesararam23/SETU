@@ -3,6 +3,19 @@
 Notable changes, newest first. The version in `pyproject.toml` is the one the
 container image and the service report.
 
+## 0.6.3 - arrival model and live clock
+
+- **Arrival time from true time, and a live server clock (X017, #38).** The
+  generator keeps each frame's true emission time beside it (`frames_with_true_time`);
+  the public stream is unchanged. Registered before any code: the lag signal now sees
+  clock skew (-4, -12 and +8 minute nodes named with the right size and direction);
+  the 10th-percentile correction of X016 still separates reordering from skew (the
+  median names all three reordered victims); no regression and no false positive.
+- **A node 15 minutes ahead is refused entirely** (0 of 864 frames stored) and leaves
+  no trace; it looks offline, not skewed (#40).
+- X015 and X016 keep their original arrival model and reproduce byte-identically.
+- Closes #38.
+
 ## 0.6.2 - fault detector correction
 
 - **Detector no longer reads reordered delivery as clock skew (X016, #36).** The
