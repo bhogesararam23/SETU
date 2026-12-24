@@ -70,8 +70,17 @@ def _circular_diff(a: float, b: float, period: float) -> float:
     return min(d, period - d)
 
 
+#: Which quantile of a node's arrival lag (received minus timestamp) is compared
+#: with the fleet's. The median was used first, and it reads reordered delivery
+#: (a minority of frames arriving minutes late) as a clock offset. A real offset
+#: shifts every frame's lag, the fastest included, so a low quantile separates
+#: the two (X016).
+LAG_QUANTILE = 0.1
+
+
 def detect(store: Store, *, now: datetime | None = None,
-           window_days: int = WINDOW_DAYS) -> list[FaultFinding]:
+           window_days: int = WINDOW_DAYS,
+           lag_quantile: float = LAG_QUANTILE) -> list[FaultFinding]:
     """Find the faults visible in each node's stored frames."""
     now = now or datetime.now(UTC)
     # Anchor the window at the newest stored frame, not at the wall clock: a
@@ -95,7 +104,7 @@ def detect(store: Store, *, now: datetime | None = None,
     phases: dict[str, float] = {}
     for node, df in frames.items():
         received = _parse_times(df["received_at"])
-        lags[node] = float((received - df.index).dt.total_seconds().median())
+        lags[node] = float((received - df.index).dt.total_seconds().quantile(lag_quantile))
         secs = df.index.asi8 / 1e9
         phases[node] = float(pd.Series(secs % CADENCE_SECONDS).median())
     fleet_lag = float(pd.Series(lags).median()) if len(lags) >= 2 else None

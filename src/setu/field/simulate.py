@@ -73,8 +73,8 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                end: pd.Timestamp | None = None, hours: int | None = None,
                faults: Mapping[int, str] | None = None,
                skew_minutes: float = DEFAULT_SKEW_MINUTES,
-               outage_hours: float = 24.0, reboot_every: int = 12
-               ) -> Iterator[dict]:
+               outage_hours: float = 24.0, reboot_every: int = 12,
+               stuck_vane_deg: float = STUCK_VANE_DEG) -> Iterator[dict]:
     """Yield node frames, oldest first, for `node_count` instrumented nodes.
 
     `hourly` is local-naive Open-Meteo background. Each hour of twin output is
@@ -153,7 +153,7 @@ def frames_for(hourly: pd.DataFrame, site: Site, node_count: int = 8,
                 doc["ts"] = at.strftime("%Y-%m-%dT%H:%M:%SZ")
         elif kind == "stuck_vane":
             for doc in held:
-                doc["met"]["wind_dir_deg"] = STUCK_VANE_DEG
+                doc["met"]["wind_dir_deg"] = stuck_vane_deg
         elif kind == "outage_flood":
             held = _outage_then_flood(held, outage_hours)
         elif kind == "duplicate_reorder":

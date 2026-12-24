@@ -227,3 +227,37 @@ def test_a_duplicated_frame_is_stored_once(background):
                    for d in docs)
     distinct = len({(d["node"], d["seq"], d["ts"]) for d in docs})
     assert accepted == distinct < len(docs)
+
+
+def test_reordered_delivery_is_not_read_as_a_clock_offset(background):
+    """#36: reordering raises a node's median arrival lag by minutes; a clock offset
+    shifts every frame's lag. The lag signal is a low quantile, so only the latter
+    is named."""
+    from setu.field.store import Store
+    site, hourly, end = background
+    now = end.tz_localize(site.timezone).tz_convert("UTC").to_pydatetime() + timedelta(minutes=55)
+
+    def named(faults):
+        store = Store(":memory:")
+        from setu.study.fleet_faults import ingest
+        ingest(store, _docs(background, hours=48, nodes=4, faults=faults), now)
+        return {(f.node, f.fault) for f in detect(store, now=now)}
+
+    assert ("rajkot-00", "clock_skew") not in named({0: "duplicate_reorder"})
+    assert ("rajkot-00", "clock_skew") in named({0: "clock_skew"})
+
+
+def test_the_old_median_signal_is_still_available_and_misnames_reordering(background):
+    from setu.field.store import Store
+    from setu.study.fleet_faults import ingest
+    site, hourly, end = background
+    now = end.tz_localize(site.timezone).tz_convert("UTC").to_pydatetime() + timedelta(minutes=55)
+    store = Store(":memory:")
+    ingest(store, _docs(background, hours=48, nodes=4, faults={0: "duplicate_reorder"}), now)
+    old = {(f.node, f.fault) for f in detect(store, now=now, lag_quantile=0.5)}
+    assert ("rajkot-00", "clock_skew") in old
+
+
+def test_the_stuck_vane_direction_is_a_generator_parameter(background):
+    docs = _docs(background, hours=8, nodes=1, faults={0: "stuck_vane"}, stuck_vane_deg=90.0)
+    assert {d["met"]["wind_dir_deg"] for d in docs} == {90.0}
