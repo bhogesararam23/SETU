@@ -32,7 +32,7 @@ from . import (
 STUDIES = ("calibration", "attribution", "sensitivity", "robustness",
            "controls", "misspecification", "hardware", "realdata", "inlet",
            "ood_gate", "drift_monitor", "multi_seed", "forecast_honesty",
-           "pooled_colocation", "fleet_faults", "detector_robustness", "arrival_model")
+           "pooled_colocation", "fleet_faults", "detector_robustness", "arrival_model", "reconciliation")
 DEFAULT_SEEDS = (20261010, 7, 19, 101, 2027)
 
 
@@ -152,6 +152,11 @@ def run_all(*, which: Sequence[str] = STUDIES, nodes: int = 16, days: int = 92,
         stage("arrival model and live clock")
         from . import arrival_model
         out["arrival_model"] = arrival_model.run(hourly, site)
+    if "reconciliation" in which:
+        stage("dispatch reconciliation")
+        from . import reconciliation
+        prior = load(RESULTS_DIR)
+        out["reconciliation"] = reconciliation.run(hourly, site, committed=prior.get("fleet_faults"))
     out["provenance"]["seconds"] = round(time.monotonic() - started, 1)
     return out
 
@@ -720,6 +725,34 @@ def render(r: dict[str, object]) -> str:
             f"{h3['named_by_median_as_skew']} of 3 (H3)")
         add(f"- X015 parameters (H4): {h4['hits']} of {h4['placements']} named, "
             f"{len(h4['false_positives'])} false positive(s) {h4['false_positives'] or ''}")
+        add("")
+
+    if "reconciliation" in r:
+        d = r["reconciliation"]
+        h = d["hypotheses"]
+        add("## 18. Reconciling dispatches when late data arrive")
+        add("")
+        add(f"Registered as X018. The outage scenario of X015 run through two cycles, with "
+            f"reconciliation (late after {d['fleet']['late_after_hours']:g} h; supersede a stale pending "
+            "dispatch, never delete; never supersede an approved one). Counts only; no statistic.")
+        add("")
+        add("| Victim | Healthy nodes disturbed | Issued before burst, not in clean run | Superseded | Audit events |")
+        add("| --- | --- | --- | --- | --- |")
+        for o in d["outage"]:
+            add(f"| {o['victim']} | {', '.join(o['disturbed_nodes']) or 'none'} | {len(o['t1_not_in_clean'])} | "
+                f"{len(o['superseded'])} | {o['audit_events']} |")
+        add("")
+        add(f"- Healthy nodes match the clean run (H1): {'yes' if h['H1_healthy_nodes_match_clean']['holds'] else 'NO'} "
+            f"{h['H1_healthy_nodes_match_clean']['disturbed'] or ''}")
+        add(f"- Superseded, kept, linked and audited (H2): {'yes' if h['H2_supersede_not_delete']['holds'] else 'NO'}")
+        l3 = h["H3_late_flag_and_no_notice"]
+        add(f"- Late flag and no notification (H3): {'yes' if l3['holds'] else 'NO'} "
+            f"({l3['late']} late of {l3['dispatches_checked']} checked; wrong {l3['wrong'] or 'none'})")
+        l4 = h["H4_single_cycle_unchanged"]
+        add(f"- Single-cycle scenarios unchanged from X015 (H4): {'yes' if l4['holds'] else 'NO'} "
+            f"({l4['scenarios']} scenarios; differences {l4['differences'] or 'none'})")
+        l5 = h["H5_approved_survives"]
+        add(f"- Approved dispatch survives (H5): {'yes' if l5['holds'] else 'NO'} {l5['case'] or ''}")
         add("")
 
     return "\n".join(L) + "\n"
